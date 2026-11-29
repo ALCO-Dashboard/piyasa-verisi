@@ -345,6 +345,13 @@ PP_GUNLUK = {           # anahtar: EVDS serisi (iş günü)
     "fon_bist": "TP.APIFON1.KOT.A", "fon_tldepo": "TP.APIFON1.KOT.B", "fon_glp": "TP.APIFON1.KOT.C",
     "st_top": "TP.APIFON2.TOP", "st_iha": "TP.APIFON2.IHA", "st_kot": "TP.APIFON2.KOT", "st_lik": "TP.APIFON2.LIK",
     "net": "TP.APIFON3", "aof": "TP.APIFON4",
+    # TL depo alım ihaleleri (bie_pyintbnk): ağırlıklı ortalama faiz (%) ve kabul edilen tutar (bin TL)
+    "dp_oni_r": "TP.PY.P06.ONI", "dp_oni_t": "TP.PY.P07.ONI", "dp_1h_r": "TP.PY.P06.1HI", "dp_1h_t": "TP.PY.P07.1HI",
+    "dp_2h_r": "TP.PY.P06.2HI", "dp_2h_t": "TP.PY.P07.2HI", "dp_4h_r": "TP.PY.P06.4HI", "dp_4h_t": "TP.PY.P07.4HI",
+    "dp_8h_r": "TP.PY.P06.8HI", "dp_8h_t": "TP.PY.P07.8HI", "dp_kv_r": "TP.PY.P06.KVI", "dp_kv_t": "TP.PY.P07.KVI",
+    "dp_kv2_r": "TP.PY.P06.KV2", "dp_kv2_t": "TP.PY.P07.KV2",
+    # kotasyonla gecelik depo (TCMB borç alma): faiz ve tutar
+    "dp_on_r": "TP.PY.P06.ON", "dp_on_t": "TP.PY.P07.ON",
     "usdtry": "TP.DK.USD.A.YTL",
     # TCMB taraflı swap stokları (milyon USD)
     "sw_usd_piy": "TP.SWAPTEKTAR.SWAPKSTOKUSDTUTAR", "sw_usd_bist": "TP.SWAPTEKTAR.BISWAPSTOKUSDTUTAR",
@@ -426,7 +433,8 @@ def politika(P, anahtar):
     bugun = dt.date.today()
     # 1) günlük EVDS serileri: ilk çalışmada 2022 sonundan, sonra son 90 gün
     g = P.setdefault("daily", {"dates": [], "series": {}})
-    bas = PP_BASLANGIC if not g["dates"] else dt.date.fromisoformat(g["dates"][-1]) - dt.timedelta(days=90)
+    # yeni eklenen bir seri varsa tüm geçmiş yeniden çekilir
+    bas = PP_BASLANGIC if not g["dates"] or any(k not in g["series"] for k in PP_GUNLUK) else dt.date.fromisoformat(g["dates"][-1]) - dt.timedelta(days=90)
     yeni = evds_cek(s, list(PP_GUNLUK.values()), bas, bugun)
     if not yeni and not g["dates"]:
         raise RuntimeError("para politikası serileri boş geldi")
@@ -461,6 +469,32 @@ def politika(P, anahtar):
             log(f"   politika faizi: {len(faiz)} değişiklik, son {faiz[-1]}")
     except Exception as e:
         log(f"   politika faizi okunamadı: {type(e).__name__}: {e}")
+    # 3a) repo işlemleri (fonlama): TCMB açık piyasa işlemleri sayfaları — ihale ve kotasyon; valör, vade, tutar (bin TL), ağırlıklı ortalama faiz
+    APIY = "/wps/wcm/connect/tr/tcmb+tr/main+page+site+area/acik+piyasa+islemleri/"
+    islem = []
+    for yol_, tur_, ti, ri in (("ihale+ile+gerceklestirilen+repo+islemleri+verileri+2", "ihale", 7, 9),
+                               ("kotasyon+yontemiyle+gerceklestirilen+repo+islemleri+verileri+3", None, 6, 8)):
+        try:
+            h = tcmb_get(w, APIY + yol_)
+            n0 = len(islem)
+            for tr in re.findall(r"<tr[^>]*>([\s\S]*?)</tr>", h, re.I):
+                c = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", td).replace("&nbsp;", " ")).strip() for td in re.findall(r"<t[dh][^>]*>([\s\S]*?)</t[dh]>", tr, re.I)]
+                if len(c) <= ri or not all(re.match(r"^\d{2}\.\d{2}\.\d{4}$", c[k]) for k in (1, 3, 4)):
+                    continue
+                iso = lambda x: f"{x[6:10]}-{x[3:5]}-{x[0:2]}"
+                if iso(c[4]) < PP_BASLANGIC.isoformat():
+                    continue
+                try:
+                    tutar, oran = float(c[ti].replace(",", "")), float(c[ri].replace(",", ""))
+                except ValueError:
+                    continue
+                if tutar > 0:
+                    islem.append([iso(c[1]), iso(c[3]), iso(c[4]), round(tutar), oran, tur_ or c[2].replace(" ", "")])
+            log(f"   repo {yol_.split('+')[0]}: {len(islem) - n0} işlem")
+        except Exception as e:
+            log(f"   repo işlemleri okunamadı ({yol_}): {type(e).__name__}: {e}")
+    if islem:
+        P["repo_islem"] = sorted(islem)
     # 3b) gecelik (O/N) borç alma / verme ve geç likidite penceresi oranları: fonlama ve sterilizasyonun ağırlıklı oranı için
     for anahtar_, yol_ in (("koridor", "faiz-oranlari"), ("glp", "Gec+Likidite+Penceresi+%28LON%29")):
         try:
