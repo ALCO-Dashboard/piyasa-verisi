@@ -1,10 +1,12 @@
 import requests, re, time
 s = requests.Session(); s.headers["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/126.0"
-B = "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb+tr/main+page+site+area/acik+piyasa+islemleri/"
-r = s.get(B + "ihale+ile+gerceklestirilen+repo+islemleri+verileri+2", timeout=60); t = r.text
-rows = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " | ", q)).strip() for q in re.findall(r"<tr[^>]*>([\s\S]*?)</tr>", t)]
-for q in rows[5:14]: print("    ", q[:300])
-print("...")
-for q in [x for x in rows if "11.2026" in x or "11/2026" in x][:30]: print("  N ", q[:300])
-# sayfadaki tüm bağlantılar (alt sayfalar)
-for l in sorted(set(re.findall(r'href="(/wps/wcm/connect/tr/tcmb\+tr/main\+page\+site\+area/acik\+piyasa[^"#]*)"', t, re.I))): print("  L", l)
+H = "https://www.tcmb.gov.tr"
+for u in ["/wps/wcm/connect/TR/TCMB+TR/Main+Page+Site+Area/Acik+Piyasa+Islemleri", "/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Temel+Faaliyetler/Piyasalar/Acik+Piyasa+Islemleri"]:
+    t = s.get(H + u, timeout=60).text
+    print("==", u)
+    for m in re.finditer(r'<a[^>]+href="([^"#]+)"[^>]*>([\s\S]{0,200}?)</a>', t):
+        l, txt = m.group(1), re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m.group(2))).strip()
+        if re.search(r"(?i)acik\+piyasa|depo|ihale|repo", l + txt) and "twitter" not in l and "linkedin" not in l: print("   ", txt[:80], "→", l)
+    time.sleep(1.5)
+for x in ["Ihale+ile+Gerceklestirilen+TL+Depo+Alim+Islemleri+Verileri", "TL+Depo+Alim+Ihaleleri", "Ihale+ile+Gerceklestirilen+Depo+Alim+Islemleri+Verileri", "Depo+Alim+Ihaleleri+Verileri"]:
+    r = s.get(H + "/wps/wcm/connect/TR/TCMB+TR/Main+Page+Site+Area/Acik+Piyasa+Islemleri/" + x, timeout=60); print(r.status_code, x, len(re.findall("<tr", r.text))); time.sleep(1.2)
