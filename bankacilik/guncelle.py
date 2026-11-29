@@ -345,6 +345,13 @@ PP_GUNLUK = {           # anahtar: EVDS serisi (iş günü)
     "fon_bist": "TP.APIFON1.KOT.A", "fon_tldepo": "TP.APIFON1.KOT.B", "fon_glp": "TP.APIFON1.KOT.C",
     "st_top": "TP.APIFON2.TOP", "st_iha": "TP.APIFON2.IHA", "st_kot": "TP.APIFON2.KOT", "st_lik": "TP.APIFON2.LIK",
     "net": "TP.APIFON3", "aof": "TP.APIFON4",
+    # TL depo alım ihaleleri (bie_pyintbnk): ağırlıklı ortalama faiz (%) ve kabul edilen tutar (bin TL)
+    "dp_oni_r": "TP.PY.P06.ONI", "dp_oni_t": "TP.PY.P07.ONI", "dp_1h_r": "TP.PY.P06.1HI", "dp_1h_t": "TP.PY.P07.1HI",
+    "dp_2h_r": "TP.PY.P06.2HI", "dp_2h_t": "TP.PY.P07.2HI", "dp_4h_r": "TP.PY.P06.4HI", "dp_4h_t": "TP.PY.P07.4HI",
+    "dp_8h_r": "TP.PY.P06.8HI", "dp_8h_t": "TP.PY.P07.8HI", "dp_kv_r": "TP.PY.P06.KVI", "dp_kv_t": "TP.PY.P07.KVI",
+    "dp_kv2_r": "TP.PY.P06.KV2", "dp_kv2_t": "TP.PY.P07.KV2",
+    # kotasyonla gecelik depo (TCMB borç alma): faiz ve tutar
+    "dp_on_r": "TP.PY.P06.ON", "dp_on_t": "TP.PY.P07.ON",
     "usdtry": "TP.DK.USD.A.YTL",
     # TCMB taraflı swap stokları (milyon USD)
     "sw_usd_piy": "TP.SWAPTEKTAR.SWAPKSTOKUSDTUTAR", "sw_usd_bist": "TP.SWAPTEKTAR.BISWAPSTOKUSDTUTAR",
@@ -420,13 +427,49 @@ def tr_tarih(metin):
     return f"{m.group(3)}-{AYLAR_TR[m.group(2).lower()]:02d}-{int(m.group(1)):02d}"
 
 
+def swap_ihale_oku():
+    """bloomberg klasöründeki Excel'in "TCMB Swap" sayfası: her satır bir TCMB swap ihalesi (oranlar ondalık: 0,3681 = %36,81)."""
+    bb = os.path.join(os.path.dirname(KOK), "bloomberg")
+    sys.path.insert(0, bb)
+    import oku as bbg
+    yol = bbg.dosya_bul(bb)
+    if not yol:
+        return []
+    wb = bbg.ac(yol, os.environ.get("BBG_ANAHTAR", ""))
+    if "TCMB Swap" not in wb.sheetnames:
+        return []
+    rows = list(wb["TCMB Swap"].iter_rows(values_only=True))
+    bas = [re.sub(r"\s+", " ", str(x or "")).strip().upper() for x in rows[0]]
+    def kol(*adlar):
+        for a in adlar:
+            for j, b in enumerate(bas):
+                if b.startswith(a):
+                    return j
+        return None
+    j = {k: kol(*v) for k, v in {"tarih": ("IHALE TARIHI",), "valor": ("VALOR",), "vade": ("VADE TARIHI",), "dc": ("DOVIZ",),
+                                 "vt": ("VADE TURU",), "yon": ("IHALE TURU",), "tutar": ("GERCEKLESEN",), "oran": ("ORTALAMA",)}.items()}
+    if any(v is None for v in j.values()):
+        raise RuntimeError(f"beklenen sütunlar yok: {[k for k, v in j.items() if v is None]}")
+    gun = lambda x: x.date().isoformat() if isinstance(x, dt.datetime) else x.isoformat() if isinstance(x, dt.date) else None
+    L = []
+    for r in rows[1:]:
+        t, o = gun(r[j["tarih"]]), r[j["oran"]]
+        if not t or not isinstance(o, (int, float)):
+            continue
+        L.append([t, gun(r[j["valor"]]), gun(r[j["vade"]]), str(r[j["dc"]] or "").strip().upper(), str(r[j["vt"]] or "").strip().upper(),
+                  str(r[j["yon"]] or "").strip().lower(), r[j["tutar"]] if isinstance(r[j["tutar"]], (int, float)) else None,
+                  round(o * 100 if o < 1.5 else o, 4)])
+    return sorted(L)
+
+
 def politika(P, anahtar):
     s = requests.Session()
     s.headers.update({"key": anahtar, "User-Agent": UA})
     bugun = dt.date.today()
     # 1) günlük EVDS serileri: ilk çalışmada 2022 sonundan, sonra son 90 gün
     g = P.setdefault("daily", {"dates": [], "series": {}})
-    bas = PP_BASLANGIC if not g["dates"] else dt.date.fromisoformat(g["dates"][-1]) - dt.timedelta(days=90)
+    # yeni eklenen bir seri varsa tüm geçmiş yeniden çekilir
+    bas = PP_BASLANGIC if not g["dates"] or any(k not in g["series"] for k in PP_GUNLUK) else dt.date.fromisoformat(g["dates"][-1]) - dt.timedelta(days=90)
     yeni = evds_cek(s, list(PP_GUNLUK.values()), bas, bugun)
     if not yeni and not g["dates"]:
         raise RuntimeError("para politikası serileri boş geldi")
@@ -461,6 +504,59 @@ def politika(P, anahtar):
             log(f"   politika faizi: {len(faiz)} değişiklik, son {faiz[-1]}")
     except Exception as e:
         log(f"   politika faizi okunamadı: {type(e).__name__}: {e}")
+    # 3a) repo işlemleri (fonlama): TCMB açık piyasa işlemleri sayfaları — ihale ve kotasyon; valör, vade, tutar (bin TL), ağırlıklı ortalama faiz
+    APIY = "/wps/wcm/connect/tr/tcmb+tr/main+page+site+area/acik+piyasa+islemleri/"
+    islem = []
+    for yol_, tur_, ti, ri in (("ihale+ile+gerceklestirilen+repo+islemleri+verileri+2", "ihale", 7, 9),
+                               ("kotasyon+yontemiyle+gerceklestirilen+repo+islemleri+verileri+3", None, 6, 8)):
+        try:
+            h = tcmb_get(w, APIY + yol_)
+            n0 = len(islem)
+            for tr in re.findall(r"<tr[^>]*>([\s\S]*?)</tr>", h, re.I):
+                c = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", td).replace("&nbsp;", " ")).strip() for td in re.findall(r"<t[dh][^>]*>([\s\S]*?)</t[dh]>", tr, re.I)]
+                if len(c) <= ri or not all(re.match(r"^\d{2}\.\d{2}\.\d{4}$", c[k]) for k in (1, 3, 4)):
+                    continue
+                iso = lambda x: f"{x[6:10]}-{x[3:5]}-{x[0:2]}"
+                if iso(c[4]) < PP_BASLANGIC.isoformat():
+                    continue
+                try:
+                    tutar, oran = float(c[ti].replace(",", "")), float(c[ri].replace(",", ""))
+                except ValueError:
+                    continue
+                if tutar > 0:
+                    islem.append([iso(c[1]), iso(c[3]), iso(c[4]), round(tutar), oran, tur_ or c[2].replace(" ", "")])
+            log(f"   repo {yol_.split('+')[0]}: {len(islem) - n0} işlem")
+        except Exception as e:
+            log(f"   repo işlemleri okunamadı ({yol_}): {type(e).__name__}: {e}")
+    if islem:
+        P["repo_islem"] = sorted(islem)
+    # 3b) gecelik (O/N) borç alma / verme ve geç likidite penceresi oranları: fonlama ve sterilizasyonun ağırlıklı oranı için
+    for anahtar_, yol_ in (("koridor", "faiz-oranlari"), ("glp", "Gec+Likidite+Penceresi+%28LON%29")):
+        try:
+            h = tcmb_get(w, "/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Temel+Faaliyetler/Para+Politikasi/Merkez+Bankasi+Faiz+Oranlari/" + yol_)
+            L = []
+            for row in hucreler(h):
+                m = re.match(r"^(\d{2})\.(\d{2})\.(\d{2}|\d{4})$", row[0][0]) if row else None
+                if not m or len(row) < 3:
+                    continue
+                yil = m.group(3) if len(m.group(3)) == 4 else "20" + m.group(3)
+                try:
+                    L.append({"tarih": f"{yil}-{m.group(2)}-{m.group(1)}", "alma": float(row[1][0].replace(",", ".")), "verme": float(row[2][0].replace(",", "."))})
+                except ValueError:
+                    pass
+            if len(L) > 10:
+                P[anahtar_] = sorted(L, key=lambda x: x["tarih"])
+                log(f"   {anahtar_}: {len(L)} değişiklik, son {P[anahtar_][-1]}")
+        except Exception as e:
+            log(f"   {anahtar_} okunamadı: {type(e).__name__}: {e}")
+    # 3c) TCMB swap ihaleleri (BBG Data Excel › "TCMB Swap"): ihale tarihi, valör, vade, döviz, vade türü, yön, gerçekleşen tutar, ortalama oran (%)
+    try:
+        sw = swap_ihale_oku()
+        if sw:
+            P["swap_ihale"] = sw
+            log(f"   TCMB swap ihaleleri: {len(sw)} ihale, son {sw[-1][0]}")
+    except Exception as e:
+        log(f"   TCMB swap ihaleleri okunamadı: {type(e).__name__}: {e}")
     ppk = P.setdefault("ppk", {})
     for yil in range(2023, bugun.year + 2):
         try:
