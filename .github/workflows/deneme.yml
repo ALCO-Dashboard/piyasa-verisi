@@ -7,11 +7,11 @@ permissions:
 jobs:
   d:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
       - run: |
-          mkdir -p out && pip install requests >/dev/null 2>&1
+          mkdir -p out && pip install requests playwright >/dev/null 2>&1 && python -m playwright install chromium >/dev/null 2>&1
           python3 t/p.py 2>&1 | tee out/log.txt
       - if: always()
         run: |
