@@ -134,6 +134,18 @@ table.mx{border-collapse:collapse;width:100%;font-size:12.5px;min-width:640px}
 .mx tr.t td{font-weight:650;border-top:1px solid var(--line)}
 .mx .hc{background:var(--accent-soft)}
 .mx td.na{color:var(--muted)}
+.mxblk+.mxblk{margin-top:6px}
+.mx-h .sub{font-weight:400;color:var(--muted)}
+.mx-h .seg{margin-left:auto}
+table.fz{min-width:760px}
+.fz thead tr.g th{border-bottom:0;padding-bottom:0;text-align:center;color:var(--ink-2)}
+.fz thead tr.g th small{display:inline;margin-left:4px;color:var(--muted)}
+.fz th.gs,.fz td.gs{border-left:1px solid var(--line-2)}
+.fz td.pay{min-width:118px}
+.fz .pb{display:inline-block;vertical-align:middle;width:56px;height:7px;border-radius:4px;background:var(--line-2);margin-right:6px;overflow:hidden}
+.fz .pb i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.fz tr.hl td{background:var(--accent-soft)}
+.fz td.up,.fz td.dn{font-weight:600}
 .foot{font-size:12px;color:var(--muted);margin-top:8px}
 
 /* kurlar */
@@ -769,20 +781,56 @@ function renderBS(){
 }
 
 
+/* odak tablosu: tutar, pay ve haftalık / ay sonu / yılbaşı değişimi tek tabloda (sunuma tek seçimle eklenir).
+   Birden fazla hesap türü + tek para birimi seçiliyse satırlar hesap türü; aksi halde satırlar para birimi (TL karşılığı). */
+function fzTable(L,d,c){
+  const k=K(), C=S.cur, groups=L&&L.grp?[L.grp]:k.groups;
+  const CURS=[['tl','TL'],['usd','USD'],['eur','EUR'],['odv','Diğer döviz'],['xau','Altın'],['xag','Gümüş'],['omd','Diğer maden']];
+  const hesap=groups.length>1&&C!=='all', O=hesap&&S.unit==='orig'&&!!ORIG[C];
+  const unit=O?ORIG[C]:'mn TL', ad=groups.length>1?'Toplanan fonlar':groups[0].label;
+  const inC=cc=>C===cc||(C==='yp'&&cc!=='tl')||(C==='fx'&&['usd','eur','odv'].includes(cc))||(C==='mdn'&&['xau','xag','omd'].includes(cc));
+  const rows=hesap? groups.map(g=>({lab:g.label,rn:item(g.k)?.row,fn:dd=>grpCur(g,dd,C,O)}))
+                  : CURS.map(([cc,lab])=>({lab,hl:C!=='all'&&inC(cc),fn:dd=>sumNull(groups.map(g=>grpCur(g,dd,cc,false)))}));
+  const tot=dd=>sumNull(rows.map(r=>r.fn(dd)));
+  const per=[['Haftalık',c.lastWeek],['Son aya göre',c.lastMonth],['Yılbaşına göre',c.yearEnd]].filter(([,b])=>b&&b<d);
+  const T=tot(d);
+  const sgn=v=>v>0.5?'+':v<-0.5?'−':'';
+  const line=(lab,fn,cls,pay)=>{ const v=fn(d);
+    const pc=pay===false?'':`<td class="num pay">${v==null||!T?'—':`<span class="pb"><i style="width:${Math.max(0,Math.min(100,v/T*100)).toFixed(1)}%"></i></span>%${F1.format(v/T*100)}`}</td>`;
+    return `<tr class="${cls||''}"><td>${lab}</td><td class="num">${fN(v)}</td>${pc}${per.map(([,b])=>{ const bv=fn(b), df=v!=null&&bv!=null?v-bv:null, p=pct(v,bv);
+      return `<td class="num gs">${df==null?'—':sgn(df)+F0.format(Math.abs(df))}</td><td class="num ${dir(p)}">${fPct(p)}</td>`; }).join('')}</tr>`; };
+  const body=rows.map(r=>line(`${esc(r.lab)}${r.rn?` <span class="rn">s.${r.rn}</span>`:''}`,r.fn,r.hl?'hl':'')).join('')+line('Toplam',tot,'t',true);
+  // seçili para biriminin toplam içindeki payı (TL karşılığı) ve yılbaşından beri pay değişimi
+  let ek='';
+  if(hesap){ const a=dd=>sumNull(groups.map(g=>grpCur(g,dd,C,false))), b=dd=>sumNull(groups.map(g=>grpCur(g,dd,'all',false)));
+    const sh=dd=>{ const x=a(dd),y=b(dd); return x!=null&&y?x/y:null; }, s0=sh(d), s1=c.yearEnd&&c.yearEnd<d?sh(c.yearEnd):null;
+    if(s0!=null) ek=` <span class="sub">${CUR_NAME[C]}, ${ad.toLocaleLowerCase('tr-TR')} içinde %${F1.format(s0*100)} pay (TL karşılığı)${s1!=null?` · yılbaşına göre ${fPP(s0,s1)}`:''}</span>`; }
+  const baslik=hesap? `${ad} · ${CUR_NAME[C]} · hesap türüne göre` : `${ad} · para birimine göre`;
+  const not=hesap? (O?'Orijinal para cinsinden; kur etkisi içermez.':'TL karşılığı; değişimler kur etkisini içerir.') : 'TL karşılığı; döviz ve maden değişimleri kur etkisini içerir.';
+  return `<div class="mxblk" id="mxFocus"><div class="mx-h">${baslik} · ${fD(d)}${ek}</div><div class="tscroll"><table class="mx fz"><thead>
+    <tr class="g"><th></th><th colspan="2">${fDs(d)}</th>${per.map(([l,b])=>`<th colspan="2" class="gs">${l}<small>${fDs(b)}</small></th>`).join('')}</tr>
+    <tr><th>${hesap?'Hesap türü':'Para birimi'}</th><th>Tutar<small>${unit}</small></th><th>Pay<small>%</small></th>${per.map(()=>`<th class="gs">Fark<small>${unit}</small></th><th>Değişim<small>%</small></th>`).join('')}</tr></thead>
+    <tbody>${body}</tbody></table></div><div class="foot">${not}</div></div>`;
+}
+
 function renderMatrix(L,d,c){
   const host=$('#matrix'), k=K(), C=S.cur;
   const MS=S.mxMode||'val';
-  const seg=`<div class="seg" id="mxSeg" role="group" aria-label="Tablo değeri"><button type="button" data-x="val" aria-pressed="${MS==='val'}">Tutar</button><button type="button" data-x="wk" aria-pressed="${MS==='wk'}">Haftalık %</button><button type="button" data-x="ytd" aria-pressed="${MS==='ytd'}">Yılbaşı %</button></div>`;
-  const cell=(fn,hc)=>{ const v=fn(d); let t; if(MS==='val') t=fN(v); else { const b=fn(MS==='wk'?c.lastWeek:c.yearEnd); t=v==null?'—':fPct(pct(v,b)); } return `<td class="num${v==null?' na':''}${hc?' hc':''}">${t}</td>`; };
+  const MOD=[['val','Tutar'],['pay','Pay %'],['wk','Haftalık %'],['mo','Ay sonu %'],['ytd','Yılbaşı %']];
+  const seg=`<div class="seg" id="mxSeg" role="group" aria-label="Tablo değeri">${MOD.map(([x,t])=>`<button type="button" data-x="${x}" aria-pressed="${MS===x}">${t}</button>`).join('')}</div>`;
+  const bOf=x=>x==='wk'?c.lastWeek:x==='mo'?c.lastMonth:c.yearEnd;
+  // pay: hücrenin sütun toplamı içindeki payı (colTot verilirse)
+  const cell=(fn,hc,colTot)=>{ const v=fn(d); let t; if(MS==='val') t=fN(v); else if(MS==='pay'){ const T=colTot?colTot(d):null; t=v==null||!T?'—':'%'+F1.format(v/T*100); } else { const b=fn(bOf(MS)); t=v==null?'—':fPct(pct(v,b)); } return `<td class="num${v==null?' na':''}${hc?' hc':''}">${t}</td>`; };
   if(L&&(L.id==='fon'||L.grp)||(S.line==='all')){
     const O=S.unit==='orig';
     const cols=[['tl','TL','mn TL'],['usd','USD',O?'mn USD':'mn TL'],['eur','EUR',O?'mn EUR':'mn TL'],['odv','Diğer döviz',O?'mn USD':'mn TL'],['xau','Altın',O?'mn USD':'mn TL'],['xag','Gümüş',O?'mn USD':'mn TL'],['omd','Diğer maden',O?'mn USD':'mn TL'],['all','Toplam','mn TL']];
     const hl=cc=>C===cc||(C==='yp'&&cc!=='tl'&&cc!=='all')||(C==='fx'&&['usd','eur','odv'].includes(cc))||(C==='mdn'&&['xau','xag','omd'].includes(cc));
     const groups=L&&L.grp?[L.grp]:k.groups;
-    const rows=groups.map(g=>`<tr><td>${g.label} <span class="rn">s.${item(g.k)?.row||''}</span></td>${cols.map(([cc])=>cell(dd=>grpCur(g,dd,cc,O&&cc!=='tl'&&cc!=='all'),hl(cc))).join('')}</tr>`).join('');
-    const totRow=groups.length>1?`<tr class="t"><td>Toplam</td>${cols.map(([cc])=>cell(dd=>sumNull(groups.map(g=>grpCur(g,dd,cc,O&&cc!=='tl'&&cc!=='all'))),hl(cc))).join('')}</tr>`:'';
-    const r=rate(d);
-    host.innerHTML=`<div class="mx-h">Toplanan fonlar · hesap türü × para birimi · ${fD(d)} ${seg}</div><div class="tscroll"><table class="mx"><thead><tr><th>Hesap türü</th>${cols.map(([cc,t,u])=>`<th class="${hl(cc)?'hc':''}">${t}<small>${u}</small></th>`).join('')}</tr></thead><tbody>${rows}${totRow}</tbody></table></div>
+    const colFn=cc=>dd=>sumNull(groups.map(g=>grpCur(g,dd,cc,O&&cc!=='tl'&&cc!=='all')));
+    const rows=groups.map(g=>`<tr><td>${g.label} <span class="rn">s.${item(g.k)?.row||''}</span></td>${cols.map(([cc])=>cell(dd=>grpCur(g,dd,cc,O&&cc!=='tl'&&cc!=='all'),hl(cc),colFn(cc))).join('')}</tr>`).join('');
+    const totRow=groups.length>1?`<tr class="t"><td>Toplam</td>${cols.map(([cc])=>MS==='pay'?`<td class="num${hl(cc)?' hc':''}">%100</td>`:cell(colFn(cc),hl(cc))).join('')}</tr>`:'';
+    const r=rate(d), mNot=MS==='pay'?'her para biriminde hesap türlerinin payı':MS==='val'?'tutar':'değişim · '+fD(bOf(MS))+'’e göre';
+    host.innerHTML=fzTable(L,d,c)+`<div class="mxblk" id="mxAll"><div class="mx-h">Tüm para birimleri · hesap türü × para birimi · ${fD(d)} <span class="sub">${mNot}</span> ${seg}</div><div class="tscroll"><table class="mx"><thead><tr><th>Hesap türü</th>${cols.map(([cc,t,u])=>`<th class="${hl(cc)?'hc':''}">${t}<small>${MS==='val'?u:'%'}</small></th>`).join('')}</tr></thead><tbody>${rows}${totRow}</tbody></table></div></div>
       <div class="foot">TL karşılıkları bültendeki YP ve YP-maden TL karşılığının alt kalemlere kurla dağıtılmasıyla bulunur; toplamlar bültenle birebir tutar. Kullanılan kur: USD ${r.usd?F4.format(r.usd):'—'} · EUR ${r.eur?F4.format(r.eur):'—'} (${r.src==='bülten'?'bültenden türetilmiş':esc(r.src)}).</div>`;
   } else if(L&&L.kr){
     const inst={}; kids(L.key).forEach(x=>{ const m=x.label.match(/^(.*?)-\s*(TL|YP)\s*$/i); if(!m) return; const n=m[1].trim(); (inst[n]=inst[n]||{})[m[2].toUpperCase()]=x.k; });
@@ -937,7 +985,7 @@ function renderItem(){
   const tot=raw(d,K().aktif);
   const [a,b]=fBig(v);
   $('#itBox').innerHTML=`<span class="bl">${vd===d?'Bu hafta':MONL[pd(vd).getUTCMonth()]+' sonu'} · ${fD(vd)}</span><span class="bv">${a}</span><span class="bu">${b}${v!=null&&!O&&Math.abs(v)>=1e3?' · '+fN(v)+' mn TL':''}</span>
-    ${C==='all'&&v!=null&&tot&&L.side!=='e'?`<span class="bs2">Aktif toplamın %${F1.format(v/tot*100)}’i</span>`:''}${L.id==='ozk'?'<span class="bs2">Özkaynak aylık raporlanır</span>':''}`;
+    ${C==='all'&&v!=null&&tot&&L.side!=='e'?`<span class="bs2">Aktif toplamın %${F1.format(v/tot*100)}’i</span>`:''}${C!=='all'&&L.fn?(()=>{ const a=lineVal(L,d,C,false), t=lineVal(L,d,'all',false); return a!=null&&t?`<span class="bs2">${esc(L.label)} içinde %${F1.format(a/t*100)} pay${O?' (TL karşılığı)':''}</span>`:''; })():''}${L.id==='ozk'?'<span class="bs2">Özkaynak aylık raporlanır</span>':''}`;
   const rows=[['Haftalık',c.lastWeek],['Son aya göre',c.lastMonth],['Yılbaşına göre',c.yearEnd]];
   $('#itChg').innerHTML=`<table><thead><tr><th>Değişim</th><th>Önceki</th><th>Fark</th><th>%</th></tr></thead><tbody>${rows.map(([lab,bd])=>{
     const ok=bd&&bd<vd; const bv=ok?lineVal(L,bd,C,O):null; const df=(v!=null&&bv!=null)?v-bv:null; const p=pct(v,bv);
@@ -965,8 +1013,12 @@ function drawSmall(host,series,O,HH){
    <g class="axis">${ticks.map(t=>`<text x="${m.l-6}" y="${y(t)}" dy="0.32em" text-anchor="end">${yF(t)}</text>`).join('')}<line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}"/>
    ${xt.map(t=>{const dd=new Date(t);return `<text x="${x(t)}" y="${H-m.b+14}" text-anchor="middle">${MON[dd.getUTCMonth()]} ${String(dd.getUTCFullYear()).slice(2)}</text>`;}).join('')}</g>
    <line id="xh" y1="${m.t}" y2="${H-m.b}" stroke="var(--muted)" stroke-dasharray="3 3" opacity="0"/>`;
-  data.forEach(s=>{ if(data.length===1) svg+=`<path d="${area(s.pts)}" fill="${s.color}" opacity=".10"/>`;
-    svg+=`<path d="${line(s.pts)}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`+s.pts.map((p,i)=>`<circle cx="${x(p.t)}" cy="${y(p.y)}" r="${i===s.pts.length-1?4:2.6}" fill="${s.color}" stroke="var(--panel)" stroke-width="1.5"/>`).join(''); });
+  // haftalık seri: 3 haftadan uzun boşluklar (kayıtlı bülten olmayan dönem) kesik çizgiyle bağlanır, alan boyanmaz
+  const GAP=21*864e5;
+  data.forEach(s=>{ const runs=[[s.pts[0]]]; for(let i=1;i<s.pts.length;i++){ if(s.pts[i].t-s.pts[i-1].t>GAP){ svg+=`<path d="${line([s.pts[i-1],s.pts[i]])}" fill="none" stroke="${s.color}" stroke-width="1.5" stroke-dasharray="4 4" opacity=".6"/>`; runs.push([]); } runs[runs.length-1].push(s.pts[i]); }
+    runs.forEach(R=>{ if(data.length===1&&R.length>1) svg+=`<path d="${area(R)}" fill="${s.color}" opacity=".10"/>`;
+      if(R.length>1) svg+=`<path d="${line(R)}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`; });
+    svg+=s.pts.map((p,i)=>`<circle cx="${x(p.t)}" cy="${y(p.y)}" r="${i===s.pts.length-1?4:2.6}" fill="${s.color}" stroke="var(--panel)" stroke-width="1.5"/>`).join(''); });
   svg+=`<rect id="hit" x="${m.l}" y="0" width="${W-m.l-m.r}" height="${H-m.b}" fill="transparent"/></svg>`;
   host.innerHTML=svg;
   const hit=host.querySelector('#hit'), xh=host.querySelector('#xh'), uniq=[...new Set(all.map(p=>p.d))].sort();
