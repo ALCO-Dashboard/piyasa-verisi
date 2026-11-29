@@ -526,10 +526,16 @@ html.ss-mod .kc .t span:last-child{opacity:0!important}
   let iwEk = 0;
   if (IZOLE) try { const d = Object.getOwnPropertyDescriptor(window, "innerWidth"); if (d && d.get) Object.defineProperty(window, "innerWidth", { configurable: true, enumerable: true, get() { return d.get.call(window) + iwEk; } }); } catch (e) {}
   const yenidenCiz = () => { iwEk = iwEk ? 0 : 64; dispatchEvent(new Event("resize")); };
+  // Genişlik alanın kabına da verilir: bazı sayfalar (Bankacılık TCMB) yeniden çizerken alanı baştan oluşturuyor; yeni alan kabın
+  // genişliğini alsın, grafik eski (daha geniş) ölçüyle çizilip küçülmesin.
+  let genKap = null;
   function genUygula() {
     if (!hedef) return;
     const gen = genZorla || (hedefler.length > 1 ? kokGen : izOge && (izOge.w || (izOge.ogeler && izOge.ogeler.length === 1 && izOge.ogeler[0].w)));
     if (gen) hedef.style.setProperty("width", Math.max(200, gen) + "px", "important"); else hedef.style.removeProperty("width");
+    const kap = hedef.parentElement && hedef.parentElement !== document.documentElement ? hedef.parentElement : null;
+    if (genKap && genKap !== kap) genKap.style.removeProperty("width");
+    genKap = kap; if (kap) { if (gen) kap.style.setProperty("width", Math.max(200, gen) + "px", "important"); else kap.style.removeProperty("width"); }
   }
   // ayrı gösterilen alanlar: kullanıcı bu alanda bir şeye (kutucuk, sekme) tıklayınca durum Sunum sayfasına bildirilir; o da aynı sayfadan gelen diğer alanlara uygular
   if (IZOLE) document.addEventListener("click", e => { if (!e.isTrusted || !hedef) return; setTimeout(() => { try { parent.postMessage({ ssDurum: 1, id: Q.get("sunum"), durum: durumAl() }, location.origin); } catch (x) {} }, 350); }, true);
@@ -557,14 +563,39 @@ html.ss-mod .kc .t span:last-child{opacity:0!important}
       d.setAttribute("data-ss-vkut", ""); d.style.setProperty("height", H + "px", "important"); d.style.setProperty("max-height", H + "px", "important"); d.style.setProperty("overflow", "auto", "important"); d.style.setProperty("box-sizing", "border-box", "important");
     });
   }
-  if (IZOLE) document.addEventListener("click", e => { if (!e.isTrusted) return; [80, 400, 1000].forEach(t => setTimeout(() => { veriModu(); haber(); }, t)); }, true);
+  if (IZOLE) document.addEventListener("click", e => { if (!e.isTrusted) return; [80, 400, 1000].forEach(t => setTimeout(() => { veriModu(); haber(); if (t === 400) yukAyarla(); }, t)); }, true);
   // grafiğin üzerinde gezinirken açılan ipucu kutuları alanı büyütmesin (slayt sürekli yeniden çizilip kasmasın)
   let etkilesim = false;
   if (IZOLE) document.addEventListener("pointermove", () => { etkilesim = true; }, { capture: true, passive: true });
+  // Slayttaki kutunun yüksekliği (ssYuk, sayfa pikseli): alanın ana grafiği uzatılıp kısaltılır, böylece içerik kutuyu
+  // birebir doldurur (yazılar büyümez, yalnız grafik uzar). Sayfalar grafiği çizerken yüksekliği window.ssBoy'dan sorar.
+  let yukHedef = +Q.get("yuk") || 0, yukEk = 0, yukT = 0, anaKey = "";
+  const SB = new Map();
+  // sayfa grafiği yeniden çizerken kabı baştan oluşturabilir: ana grafik öğenin kendisiyle değil kimliğiyle (id, data-*, sınıf) tanınır
+  const grafikKey = g => g.tagName + "#" + g.id + "." + g.className + [...g.attributes].filter(a => a.name.startsWith("data-") && !a.name.startsWith("data-ss")).map(a => a.name + "=" + a.value).join(",");
+  const anaGrafik = () => { let en = null, eb = 0; SB.forEach((H, g) => { if (!g.isConnected || !hedef || !hedef.contains(g) || !g.getClientRects().length) return; const b = g.clientWidth * H; if (b > eb) { eb = b; en = g; } }); return en; };
+  const icAcik = () => hedefler.length > 1 && Object.keys(icAyar).length > 0;
+  if (IZOLE) window.ssBoy = (g, H) => {
+    SB.forEach((_, x) => { if (!x.isConnected) SB.delete(x); }); SB.set(g, H);
+    return yukHedef && yukEk && anaKey && !icAcik() && grafikKey(g) === anaKey ? Math.max(120, Math.round(H + yukEk)) : H;
+  };
+  function yukAyarla(n = 0, onceH = null, onceEk = 0) {
+    clearTimeout(yukT); if (!hedef) return;
+    if (!yukHedef || icAcik()) { if (yukEk) { yukEk = 0; yenidenCiz(); setTimeout(haber, 300); } return; }
+    const g = anaGrafik(); if (!g) return; anaKey = grafikKey(g);
+    const h = hedef.getBoundingClientRect().height, f = yukHedef - h; if (Math.abs(f) < 3 || n > 5) return;
+    if (n > 0 && onceH != null && Math.abs(h - onceH) < 2) { yukEk = onceEk; return; }      // grafik uzamıyorsa (sayfa desteklemiyor) bırak
+    const ek = Math.min(3000, Math.max(120 - (SB.get(g) || 320), Math.round(yukEk + f))); if (ek === yukEk) return;
+    const e0 = yukEk; yukEk = ek; yenidenCiz(); yukT = setTimeout(() => { haber(); yukAyarla(n + 1, h, e0); }, 450);
+  }
+  if (IZOLE) addEventListener("message", e => {
+    const m = e.data; if (!m || e.origin !== location.origin || m.ssYuk == null) return;
+    const y = Math.round(+m.ssYuk) || 0; if (y === yukHedef) return; yukHedef = y; yukAyarla();
+  });
   if (IZOLE) addEventListener("message", e => {
     const m = e.data; if (!m || e.origin !== location.origin || m.ssGen == null) return;
     const g = Math.round(+m.ssGen) || 0; if (g === genZorla) return;
-    genZorla = g; genUygula(); yenidenCiz(); setTimeout(haber, 60); yorumPlan(400);
+    genZorla = g; genUygula(); yenidenCiz(); setTimeout(haber, 60); setTimeout(() => yukAyarla(), 350); yorumPlan(400);
   });
   const ortakAta = els => { let a = els[0]; while (a && !els.every(e => a.contains(e))) a = a.parentElement; return a && a !== document.body && a !== document.documentElement ? a : els[0]; };
   async function izole(o) {
@@ -660,7 +691,7 @@ html.ss-izole #alcoTop,html.ss-izole .ss-bar,html.ss-izole #alcoPrintHead{displa
     const m = e.data; if (!m || e.origin !== location.origin || !m.ssIc) return;
     const yeni = m.ssIc.ic || {}; if (JSON.stringify(yeni) === JSON.stringify(icAyar)) return;
     const oncekiAc = Object.keys(icAyar).length > 0; icAyar = yeni;
-    icUygula(); if (oncekiAc !== Object.keys(icAyar).length > 0 || m.ssIc.ciz) yenidenCiz(); setTimeout(() => { icUygula(); haber(); }, 120); setTimeout(() => { icUygula(); haber(); }, 600);
+    icUygula(); if (oncekiAc !== Object.keys(icAyar).length > 0 || m.ssIc.ciz) yenidenCiz(); setTimeout(() => { icUygula(); haber(); }, 120); setTimeout(() => { icUygula(); haber(); yukAyarla(); }, 600);
   });
   const korunur = s => /^(SCRIPT|STYLE|LINK)$/.test(s.tagName) || s.classList.contains("tip") || s.classList.contains("tt");
   function yerlestir(els) {
@@ -689,7 +720,7 @@ html.ss-izole #alcoTop,html.ss-izole .ss-bar,html.ss-izole #alcoPrintHead{displa
     if (gw !== sonYerGen) { sonYerGen = gw; dispatchEvent(new Event("resize")); }
     if (ro) ro.disconnect();
     ro = new ResizeObserver(() => haber()); ro.observe(el);
-    setTimeout(() => { veriModu(); haber(); }, 50); yorumPlan(1200); setTimeout(() => yorumPlan(0), 4000);     // grafik geç çizilirse bir kez daha
+    setTimeout(() => { veriModu(); haber(); yukAyarla(); }, 50); yorumPlan(1200); setTimeout(() => yorumPlan(0), 4000);     // grafik geç çizilirse bir kez daha
   }
 
   // ---- grafik yorumu: alandaki grafiklerin verisinden kısa, sayıya dayalı yorum (slaytın "Öne çıkanlar" satırlarına gider)

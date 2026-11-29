@@ -655,12 +655,22 @@ function dogalGen(c) {
 const ifrGen = (c, bw, gen) => Math.max(Math.max(gen || 0, dogalGen(c)) + 40, c.ogeler[0].vw || 1400);
 // iframe yüksekliği her ölçümde değişirse sayfa "pencere boyu değişti" sanıp kendini baştan çiziyor, yeni ölçü yine yüksekliği
 // değiştiriyor ve alan sürekli titriyordu (rezerv kutucukları). Yükseklik yalnız gerektiğinde ve paylı büyütülür, nadiren küçültülür.
-// boyutlandırma bitince: sayfa, içeriği çerçevenin en-boy oranına gelecek genişlikte (gen) yeniden çizilir.
-// Grafik yüksekliği genişlikle pek değişmediğinden genişlik, içeriğin oranı çerçeveninkine eşitlenecek kadar değiştirilir.
-function genAyarla(b, Yh) {
-  const B = hucreBoyut(Yh.c), g0 = b.gen || B.w; if (!(B.h > 0) || !(B.w > 0) || !(b.w > 0) || !(b.h > 0)) return;
-  const g = Math.round(Math.max(260, Math.min(4000, g0 * (b.w / b.h) / (B.w / B.h))));
-  if (Math.abs(g - g0) / g0 > .03) b.gen = g;
+// Alanın kutusu slaytın içerik bölgesine sınırlanır: üstte başlık/bölüm yazısının, altta kaynak çizgisinin üzerine binmez.
+const UST_S = 156;
+function kutuSinir(y) {
+  const x = Math.max(0, Math.min(y.x, W - 80)), w = Math.max(60, Math.min(y.w, W - x)), yy = Math.max(UST_S, Math.min(y.y, Y1S - 60));
+  const hVar = y.h > 0, h = Math.max(40, Math.min(hVar ? y.h : Y1S - yy, Y1S - yy));
+  return { x, y: yy, w, h, hVar };
+}
+// Kutuyu dolduran içerik yüksekliği (sayfa pikseli): ölçek k = kutu genişliği / gen; içerik yüksekliği = kutu yüksekliği / k.
+// Sayfa ana grafiği bu yüksekliğe gelecek kadar uzatır/kısaltır (yazılar büyümez).
+function yukBul(y) { if (!y || !y.yuk || !(y.gen > 0)) return 0; const b = kutuSinir(y); return Math.round(b.h * y.gen / b.w); }
+function yukGonder(f, t) { if (!f || f._yuk === t) return; f._yuk = t; try { f.contentWindow.postMessage({ ssYuk: t }, location.origin); } catch (e) {} }
+// Boyutlandırma bitince: yazı boyutu (ölçek) korunur. Yandan/alttan uzatınca sayfa yeni genişlikte çizilir, grafik yüksekliği
+// kutuya göre uzar; köşeden sürükleyince genişlikle birlikte ölçek de değişir. Böylece içerik çizilen kutuyu birebir doldurur.
+function boyAyarla(b, b0, tip, Yh) {
+  const k0 = Yh.k > 0 ? Yh.k : 1, g = Math.round(Math.max(260, Math.min(4000, (tip === "kose" ? b0.w : b.w) / k0)));
+  b.gen = g; b.yuk = 1;
 }
 function ifrYuk(f, bh) { const su = parseFloat(f.style.height) || 0, gerek = bh + 30; if (gerek > su || gerek < su - 700) f.style.height = Math.ceil(gerek + 160) + "px"; }
 const sabitMi = c => (!!ARSIV && !ARSIV.canli) || foto(c.ogeler[0]);       // görüntü olan alan yeniden çizilemez: yalnızca köşeden orantılı boyutlanır
@@ -785,11 +795,12 @@ function yerlesim(s) {
     // elle çizilen kutu (x, y, w, h) esastır: sayfanın ölçüsü açılıştan açılışa biraz değişse de kutu yerinden oynamaz,
     // içerik kutunun içine sığdırılır (taşmaz, slayt dışına çıkmaz)
     if (y) {
-      const kx = Math.max(0, Math.min(y.x, W - 80)), ky = Math.max(0, Math.min(y.y, H - 80)), kw = Math.max(60, Math.min(y.w, W - kx)), kh0 = y.h > 0 ? y.h : 0;
-      const gw = y.gen && !sb ? Math.max(y.gen, B[i].w) : B[i].w, kh = Math.max(40, Math.min(kh0 || (Y1S - ky), H - ky));
+      const { x: kx, y: ky, w: kw, h: kh, hVar } = kutuSinir(y);
+      const gw = y.gen && !sb ? Math.max(y.gen, B[i].w) : B[i].w;
       const k = Math.min(kw / gw, kh / B[i].h), w = B[i].w * k, h = B[i].h * k;
-      const kutu = { x: kx, y: ky, w: kw, h: kh0 ? kh : h };
-      return { ...o, gen: y.gen && !sb ? y.gen : 0, x: kx + (kw - w) / 2, y: ky + (kutu.h - h) / 2, w, h, k, kutu };
+      const kutu = { x: kx, y: ky, w: kw, h: hVar ? kh : h };
+      // içerik kutunun üstüne hizalanır (başlık/bölüm yazısının altında kalır), yatayda ortalanır
+      return { ...o, gen: y.gen && !sb ? y.gen : 0, yuk: sb ? 0 : yukBul(y), x: kx + (kw - w) / 2, y: ky, w, h, k, kutu };
     }
     return { ...o, ...sigdir(K[i], B[i].w, B[i].h) };
   });
@@ -799,7 +810,7 @@ function yerlesim(s) {
 // ---------------------------------------------------------------- canlı slaytlar (iframe'li, kalıcı DOM)
 const sahne = $("#sahne"), DOM = {};
 icOlayKur();
-function iframeSrc(c) { const o = c.ogeler[0], g = yerBul(c.id)?.gen; return `../${o.sayfa}?sunum=${encodeURIComponent(c.id)}&tema=${tema()}&v=${surum}${g ? "&gen=" + Math.round(g) : ""}${canliArsiv() ? `&anlik=1&an=${ARSIV.anlik.an}` : ""}${o.durum?.h || ""}`; }
+function iframeSrc(c) { const o = c.ogeler[0], g = yerBul(c.id)?.gen; return `../${o.sayfa}?sunum=${encodeURIComponent(c.id)}&tema=${tema()}&v=${surum}${g ? "&gen=" + Math.round(g) : ""}${yukBul(yerBul(c.id)) ? "&yuk=" + yukBul(yerBul(c.id)) : ""}${canliArsiv() ? `&anlik=1&an=${ARSIV.anlik.an}` : ""}${o.durum?.h || ""}`; }
 function yerBul(id) { for (const s of D.slaytlar) if (s.yer && s.yer[id]) return s.yer[id]; return null; }
 const ustSerit = () => `<div class="s-cizgi"></div><div class="s-ust"><span><b>DOST KATILIM</b> · Aktif Pasif Yönetimi</span><span>${esc(D.ad || "Piyasa Verileri (ALCO)")} · ${BUGUN}</span></div>`;
 function slaytIcerik(x, no, top) {
@@ -834,7 +845,7 @@ function hucreleriGuncelle(el, s) {
     Object.assign(c.querySelector(".kes").style, { left: h.x - kt.x + "px", top: h.y - kt.y + "px", width: h.w + "px", height: h.h + "px" });
     const ifr = c.querySelector("iframe");
     if (ifr) { ifr.style.transform = `scale(${h.k})`; ifr.style.width = ifrGen(h.c, h.bw, h.gen) + "px"; ifrYuk(ifr, h.bh);
-      clearTimeout(ifr._gT); const g = Math.round(h.gen || 0); ifr._gT = setTimeout(() => { genGonder(ifr, g); icGonder(ifr, h.id); }, sahne.classList.contains("suruk") ? 140 : 0); }
+      clearTimeout(ifr._gT); const g = Math.round(h.gen || 0); ifr._gT = setTimeout(() => { genGonder(ifr, g); icGonder(ifr, h.id); if (!sahne.classList.contains("suruk")) yukGonder(ifr, h.yuk || 0); }, sahne.classList.contains("suruk") ? 140 : 0); }
     c._f = h;
   });
   var_.forEach(c => c.remove());
@@ -1028,6 +1039,7 @@ sahne.addEventListener("pointerdown", e => {
   if (!s.yer[id]) { const r = kutuBul(Y, id); if (!r) return; s.yer[id] = { x: r.x, y: r.y, w: r.w, h: r.h }; }
   const cl = e.target.classList, b0 = { ...s.yer[id] }, pnl = id === "_panel" || id === "_metin";
   if (!pnl && !(b0.h > 0)) { const r = kutuBul(Y, id); if (r) b0.h = r.h; }
+  if (!pnl) { const kb = kutuSinir(b0); Object.assign(b0, { x: kb.x, y: kb.y, w: kb.w, h: kb.h }); }      // slaytta görünen kutudan başla
   const oran = b0.w / b0.h;
   const tip = cl.contains("boy") || cl.contains("el-boy") ? "kose" : cl.contains("boyS") || cl.contains("el-sag") ? "sag" : cl.contains("boyA") || cl.contains("el-alt") ? "alt" : "tasi", boy = tip !== "tasi";
   const Yh = pnl ? null : Y.hucre.find(h => h.id === id);
@@ -1035,7 +1047,7 @@ sahne.addEventListener("pointerdown", e => {
   if (!boy && !pnl) document.body.classList.add("hucreSuruk");
   const kk = parseFloat(getComputedStyle(sahne).getPropertyValue("--k")) || .5, x0 = e.clientX, y0 = e.clientY;
   const yuv = v => Math.round(v / 10) * 10, sin = (v, a, b) => Math.max(a, Math.min(b, v));
-  const X0 = 20, Y0 = 140, X1 = W - 20, Y1 = 1032;
+  const X0 = 20, Y0 = pnl ? 140 : UST_S, X1 = W - 20, Y1 = 1032;
   t.classList.add("tasi"); sahne.classList.add("suruk");
   const tasi = ev => {
     const dx = (ev.clientX - x0) / kk, dy = (ev.clientY - y0) / kk; let b;
@@ -1072,7 +1084,7 @@ sahne.addEventListener("pointerdown", e => {
     t.classList.remove("tasi"); sahne.classList.remove("suruk"); document.body.classList.remove("hucreSuruk"); tasiEt.style.display = "none"; $$("#liste .birak").forEach(z => z.classList.remove("birak"));
     if (hedefSl && ev.type === "pointerup") { s.yer[id] = b0; hucreTasi(s, id, hedefSl); return; }
     $$(".hucre.disari").forEach(z => z.classList.remove("disari"));
-    if (boy && !pnl && Yh && !sabitMi(Yh.c)) genAyarla(s.yer[id], Yh);
+    if (boy && !pnl && Yh && !sabitMi(Yh.c)) boyAyarla(s.yer[id], b0, tip, Yh);
     kaydet(true); ayarCiz();
   };
   addEventListener("pointermove", tasi); addEventListener("pointerup", birak); addEventListener("pointercancel", birak);
