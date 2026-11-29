@@ -15661,7 +15661,7 @@
   },
   {
    "ad": "APKO Haftalık",
-   "t": 1795790269039,
+   "t": 1795991464857,
    "sunum": {
     "v": 1,
     "ad": "",
@@ -15681,15 +15681,15 @@
     },
     "slaytlar": [
      {
-      "id": "o3ugtj1rou",
+      "id": "iw8m47p3dk",
       "baslik": "Piyasa Oranları ve Hacim",
       "not": "",
-      "oc": null,
+      "oc": false,
       "kaynak": null,
       "duzen": "oto",
       "ogeler": [
        {
-        "id": "7j4qjmarou",
+        "id": "hl80m6n3dk",
         "sayfa": "makro/",
         "ad": "₺1.240 mr",
         "yolAd": "Makro ve Piyasa › Piyasa Verileri › Kâr/Faiz/Swap Oranları",
@@ -16213,7 +16213,7 @@
         "kucuk": true
        },
        {
-        "id": "ujrlru1rou",
+        "id": "zmebblv3dk",
         "sayfa": "makro/",
         "ad": "₺75 mr",
         "yolAd": "Makro ve Piyasa › Piyasa Verileri › Kâr/Faiz/Swap Oranları",
@@ -16737,7 +16737,7 @@
         "kucuk": true
        },
        {
-        "id": "pouiuq1rou",
+        "id": "eek5ht83dk",
         "sayfa": "makro/",
         "ad": "Takasbank O/N · gecelik",
         "yolAd": "Makro ve Piyasa › Piyasa Verileri › Kâr/Faiz/Swap Oranları",
@@ -17261,7 +17261,7 @@
         "kucuk": true
        },
        {
-        "id": "xh4ytj9rou",
+        "id": "fhxbpoa3dk",
         "sayfa": "makro/",
         "ad": "TL Implied",
         "yolAd": "Makro ve Piyasa › Piyasa Verileri › Kâr/Faiz/Swap Oranları",
@@ -17787,7 +17787,7 @@
         "kucuk": true
        },
        {
-        "id": "7dfh7e5rou",
+        "id": "j13both3dk",
         "sayfa": "makro/",
         "ad": "Gecelik oranlar · karşılaştırma",
         "yolAd": "Makro ve Piyasa › Piyasa Verileri › Kâr/Faiz/Swap Oranları",
@@ -18315,12 +18315,12 @@
       "kilit": true,
       "panel": "sag",
       "yer": {
-       "g-7j4qjmarou": {
+       "g-hl80m6n3dk": {
         "x": 30,
         "y": 148,
-        "w": 1460,
-        "h": 840,
-        "gen": 1262
+        "w": 1870,
+        "h": 870,
+        "gen": 1614
        },
        "_panel": {
         "x": 1500,
@@ -18331,15 +18331,15 @@
       }
      },
      {
-      "id": "gr80py7rou",
+      "id": "7w32til3dk",
       "baslik": "TCMB - Piyasa Fonlama Verileri",
       "not": "",
-      "oc": null,
+      "oc": false,
       "kaynak": null,
       "duzen": "oto",
       "ogeler": [
        {
-        "id": "apdezgrrou",
+        "id": "0x0lpn53dk",
         "sayfa": "bankacilik/",
         "ad": "Para Piyasaları ile Fonlama",
         "yolAd": "Bankacılık Verileri › TCMB › Para Politikası",
@@ -18690,7 +18690,7 @@
         "kucuk": true
        },
        {
-        "id": "yrxj2v7rou",
+        "id": "02cxn4m3dk",
         "sayfa": "bankacilik/",
         "ad": "Toplam Sterilizasyon",
         "yolAd": "Bankacılık Verileri › TCMB › Para Politikası",
@@ -19041,7 +19041,7 @@
         "kucuk": true
        },
        {
-        "id": "akesd2arou",
+        "id": "qagkn0j3dk",
         "sayfa": "bankacilik/",
         "ad": "Net Fonlama",
         "yolAd": "Bankacılık Verileri › TCMB › Para Politikası",
@@ -19392,7 +19392,7 @@
         "kucuk": true
        },
        {
-        "id": "qtp9e0nrou",
+        "id": "tkrd98r3dk",
         "sayfa": "bankacilik/",
         "ad": "Toplam Swap Fonlama",
         "yolAd": "Bankacılık Verileri › TCMB › Para Politikası",
@@ -19743,7 +19743,7 @@
         "kucuk": true
        },
        {
-        "id": "x6bfhamrou",
+        "id": "mxwd8n23dk",
         "sayfa": "bankacilik/",
         "ad": "Swap Dahil Net Fonlama",
         "yolAd": "Bankacılık Verileri › TCMB › Para Politikası",
@@ -20094,7 +20094,7 @@
         "kucuk": true
        },
        {
-        "id": "4rsr2ryrou",
+        "id": "9t0suyu3dk",
         "sayfa": "bankacilik/",
         "ad": "TCMB AOF",
         "yolAd": "Bankacılık Verileri › TCMB › Para Politikası",
@@ -20445,7 +20445,7 @@
         "kucuk": true
        },
        {
-        "id": "w8imd5orou",
+        "id": "mjz2l7t3dk",
         "sayfa": "bankacilik/",
         "ad": "Toplam Swap Fonlama (₺ mr) — Günlük",
         "yolAd": "Bankacılık Verileri › TCMB › Para Politikası",
@@ -20803,12 +20803,12 @@
       "ocSinir": 5,
       "panel": "sag",
       "yer": {
-       "g-apdezgrrou": {
+       "g-0x0lpn53dk": {
         "x": 30,
         "y": 170,
-        "w": 1460,
-        "h": 750,
-        "gen": 1149
+        "w": 1870,
+        "h": 862,
+        "gen": 1401
        },
        "_panel": {
         "x": 1510,
@@ -20819,15 +20819,15 @@
       }
      },
      {
-      "id": "o1rgw27rou",
+      "id": "x0wf8yt3dk",
       "baslik": "TCMB - Rezerv Verileri",
       "not": "",
-      "oc": null,
+      "oc": false,
       "kaynak": null,
       "duzen": "oto",
       "ogeler": [
        {
-        "id": "unljvgvrou",
+        "id": "tfjebig3dk",
         "sayfa": "tcmb/",
         "ad": "Rezerv seviyeleri grafiğinde göster",
         "yolAd": "Bankacılık Verileri › TCMB › Rezervler",
@@ -21006,7 +21006,7 @@
         "kucuk": true
        },
        {
-        "id": "9m2if1yrou",
+        "id": "wa0pkt83dk",
         "sayfa": "tcmb/",
         "ad": "Rezerv seviyeleri grafiğinde göster",
         "yolAd": "Bankacılık Verileri › TCMB › Rezervler",
@@ -21185,7 +21185,7 @@
         "kucuk": true
        },
        {
-        "id": "uq7urrxrou",
+        "id": "9psf79x3dk",
         "sayfa": "tcmb/",
         "ad": "Rezerv seviyeleri grafiğinde göster",
         "yolAd": "Bankacılık Verileri › TCMB › Rezervler",
@@ -21364,7 +21364,7 @@
         "kucuk": true
        },
        {
-        "id": "cw568ecrou",
+        "id": "aqeni373dk",
         "sayfa": "tcmb/",
         "ad": "Rezerv seviyeleri grafiğinde göster",
         "yolAd": "Bankacılık Verileri › TCMB › Rezervler",
@@ -21543,7 +21543,7 @@
         "kucuk": true
        },
        {
-        "id": "mq5phcfrou",
+        "id": "keaoo1g3dk",
         "sayfa": "tcmb/",
         "ad": "Rezerv seviyeleri grafiğinde göster",
         "yolAd": "Bankacılık Verileri › TCMB › Rezervler",
@@ -21722,7 +21722,7 @@
         "kucuk": true
        },
        {
-        "id": "d7chji0rou",
+        "id": "47027fe3dk",
         "sayfa": "tcmb/",
         "ad": "Rezerv seviyeleri grafiğinde göster",
         "yolAd": "Bankacılık Verileri › TCMB › Rezervler",
@@ -21901,7 +21901,7 @@
         "kucuk": true
        },
        {
-        "id": "pcl8p4frou",
+        "id": "6bgn0iv3dk",
         "sayfa": "tcmb/",
         "ad": "Rezerv seviyeleri grafiğinde göster",
         "yolAd": "Bankacılık Verileri › TCMB › Rezervler",
@@ -22080,7 +22080,7 @@
         "kucuk": true
        },
        {
-        "id": "w6odbmurou",
+        "id": "jabpnlb3dk",
         "sayfa": "tcmb/",
         "ad": "Rezerv seviyeleri (mr $)",
         "yolAd": "Bankacılık Verileri › TCMB › Rezervler",
@@ -22263,12 +22263,12 @@
       "kilit": true,
       "panel": "sag",
       "yer": {
-       "g-unljvgvrou": {
+       "g-tfjebig3dk": {
         "x": 40,
         "y": 170,
-        "w": 1470,
+        "w": 1860,
         "h": 840,
-        "gen": 1272
+        "gen": 1608
        },
        "_panel": {
         "x": 1520,
@@ -22279,20 +22279,20 @@
       },
       "ocHaric": [],
       "ocEk": [
-       "y:g-unljvgvrou:0"
+       "y:g-tfjebig3dk:0"
       ],
       "ocSinir": 5
      },
      {
-      "id": "0d1ot6xrou",
+      "id": "qr8idq73dl",
       "baslik": "TUIK - Enflasyon Verileri ve Tahminleri",
       "not": "",
-      "oc": null,
+      "oc": false,
       "kaynak": null,
       "duzen": "oto",
       "ogeler": [
        {
-        "id": "vn256r2rou",
+        "id": "5urblbw3dl",
         "sayfa": "makro/",
         "ad": "Enflasyon beklentileri",
         "yolAd": "Makro ve Piyasa › Makro Veriler › Enflasyon",
@@ -22816,7 +22816,7 @@
         "kucuk": false
        },
        {
-        "id": "fy3ys7yrou",
+        "id": "9ljbs7l3dl",
         "sayfa": "makro/",
         "ad": "%29,73",
         "yolAd": "Makro ve Piyasa › Makro Veriler › Enflasyon",
@@ -23340,7 +23340,7 @@
         "kucuk": true
        },
        {
-        "id": "ru7b4pkrou",
+        "id": "lh36aql3dl",
         "sayfa": "makro/",
         "ad": "%1,84",
         "yolAd": "Makro ve Piyasa › Makro Veriler › Enflasyon",
@@ -23864,7 +23864,7 @@
         "kucuk": true
        },
        {
-        "id": "vjsekserou",
+        "id": "teo7c6o3dl",
         "sayfa": "makro/",
         "ad": "%27,38",
         "yolAd": "Makro ve Piyasa › Makro Veriler › Enflasyon",
@@ -24388,7 +24388,7 @@
         "kucuk": true
        },
        {
-        "id": "fudq8mvrou",
+        "id": "ybzahv83dl",
         "sayfa": "makro/",
         "ad": "%2,07",
         "yolAd": "Makro ve Piyasa › Makro Veriler › Enflasyon",
@@ -24912,7 +24912,7 @@
         "kucuk": true
        },
        {
-        "id": "vl9xl5grou",
+        "id": "ztr32u83dl",
         "sayfa": "makro/",
         "ad": "%31,36",
         "yolAd": "Makro ve Piyasa › Makro Veriler › Enflasyon",
@@ -25436,7 +25436,7 @@
         "kucuk": true
        },
        {
-        "id": "pfzf420rou",
+        "id": "wl4g9r63dl",
         "sayfa": "makro/",
         "ad": "%2,63",
         "yolAd": "Makro ve Piyasa › Makro Veriler › Enflasyon",
@@ -25963,56 +25963,56 @@
       "kilit": true,
       "panel": "sag",
       "yer": {
-       "g-vn256r2rou": {
-        "x": 60,
-        "y": 150,
-        "w": 1413.2045454545455,
-        "h": 882,
+       "g-5urblbw3dl": {
+        "x": 50,
+        "y": 160,
+        "w": 1850,
+        "h": 872,
         "ic": {
-         "vn256r2rou": {
+         "5urblbw3dl": {
           "x": 0,
           "y": 177,
           "w": 1032,
           "z": 1.397
          },
-         "fy3ys7yrou": {
+         "9ljbs7l3dl": {
           "x": 0,
           "y": 29,
           "w": 235,
           "z": 1
          },
-         "ru7b4pkrou": {
+         "lh36aql3dl": {
           "x": 247,
           "y": 29,
           "w": 235,
           "z": 1
          },
-         "vjsekserou": {
+         "teo7c6o3dl": {
           "x": 493,
           "y": 29,
           "w": 235,
           "z": 1
          },
-         "fudq8mvrou": {
+         "ybzahv83dl": {
           "x": 740,
           "y": 29,
           "w": 235,
           "z": 1
          },
-         "vl9xl5grou": {
+         "ztr32u83dl": {
           "x": 987,
           "y": 29,
           "w": 235,
           "z": 1
          },
-         "pfzf420rou": {
+         "wl4g9r63dl": {
           "x": 1233,
           "y": 29,
           "w": 235,
           "z": 1
          }
         },
-        "gen": 1307
+        "gen": 1731
        },
        "_panel": {
         "x": 1510,
@@ -26023,15 +26023,15 @@
       }
      },
      {
-      "id": "tyehl3grou",
+      "id": "1hknbi23dl",
       "baslik": "Kredi Faiz ve Kâr Oranları",
       "not": "",
-      "oc": null,
+      "oc": false,
       "kaynak": null,
       "duzen": "oto",
       "ogeler": [
        {
-        "id": "3inyrtzrou",
+        "id": "lhos2qe3dl",
         "sayfa": "bankacilik/",
         "ad": "Kredi faiz ve kâr oranları",
         "yolAd": "Bankacılık Verileri › TCMB › Faiz, Kâr Payı ve Kart",
@@ -27064,12 +27064,12 @@
       ],
       "panel": "sag",
       "yer": {
-       "3inyrtzrou": {
+       "lhos2qe3dl": {
         "x": 20,
-        "y": 152,
-        "w": 1460,
-        "h": 880,
-        "gen": 884
+        "y": 140,
+        "w": 1880,
+        "h": 892,
+        "gen": 1092
        },
        "_panel": {
         "x": 1510,
@@ -27080,15 +27080,15 @@
       }
      },
      {
-      "id": "hr8te2jrou",
+      "id": "873nhye3dl",
       "baslik": "Krediler Hacim ve Büyüme",
       "not": "",
-      "oc": null,
+      "oc": false,
       "kaynak": null,
       "duzen": "oto",
       "ogeler": [
        {
-        "id": "a65rn88rou",
+        "id": "bz9z4tm3dl",
         "sayfa": "bankacilik/",
         "ad": "Krediler",
         "yolAd": "Bankacılık Verileri › BDDK › Haftalık Bülten",
@@ -28121,12 +28121,12 @@
       ],
       "panel": "sag",
       "yer": {
-       "a65rn88rou": {
-        "x": 30,
-        "y": 156.4744744744745,
-        "w": 1490,
-        "h": 875.5255255255255,
-        "gen": 1013
+       "bz9z4tm3dl": {
+        "x": 20,
+        "y": 160,
+        "w": 1880,
+        "h": 872,
+        "gen": 1339
        },
        "_panel": {
         "x": 1530,
@@ -28137,15 +28137,15 @@
       }
      },
      {
-      "id": "qbv9ygarov",
+      "id": "ol3ntj03dl",
       "baslik": "Mevduat Faiz ve Katılma Hesabı Kâr Oranları",
       "not": "",
-      "oc": null,
+      "oc": false,
       "kaynak": null,
       "duzen": "oto",
       "ogeler": [
        {
-        "id": "uoyjkfbrov",
+        "id": "pzqrs3f3dl",
         "sayfa": "bankacilik/",
         "ad": "Mevduat faiz ve katılma hesabı kâr oranları",
         "yolAd": "Bankacılık Verileri › TCMB › Faiz, Kâr Payı ve Kart",
@@ -29178,12 +29178,12 @@
       ],
       "panel": "sag",
       "yer": {
-       "uoyjkfbrov": {
-        "x": 40,
-        "y": 160,
-        "w": 1470,
-        "h": 1042.5981873111782,
-        "gen": 1007
+       "pzqrs3f3dl": {
+        "x": 20,
+        "y": 140,
+        "w": 1880,
+        "h": 890,
+        "gen": 1373
        },
        "_panel": {
         "x": 1530,
@@ -29194,15 +29194,15 @@
       }
      },
      {
-      "id": "9teczk2rov",
+      "id": "9krzfqk3dl",
       "baslik": "Mevduat ve Katılım Fonu Hacim ve Büyüme",
       "not": "",
-      "oc": null,
+      "oc": false,
       "kaynak": null,
       "duzen": "oto",
       "ogeler": [
        {
-        "id": "tiakslyrov",
+        "id": "mjdcw1v3dl",
         "sayfa": "bankacilik/",
         "ad": "Mevduat",
         "yolAd": "Bankacılık Verileri › BDDK › Haftalık Bülten",
@@ -30235,12 +30235,12 @@
       ],
       "panel": "sag",
       "yer": {
-       "tiakslyrov": {
-        "x": 40,
+       "mjdcw1v3dl": {
+        "x": 20,
         "y": 160,
-        "w": 1460,
-        "h": 828.6305732484077,
-        "gen": 936
+        "w": 1880,
+        "h": 860,
+        "gen": 1342
        },
        "_panel": {
         "x": 1530,
@@ -30251,15 +30251,15 @@
       }
      },
      {
-      "id": "v5r58xdrov",
+      "id": "s3j5hoc3dl",
       "baslik": "Katılım Bankaları - Yatırım Vekaleti Piyasa Verisi",
       "not": "",
-      "oc": null,
+      "oc": false,
       "kaynak": null,
       "duzen": "oto",
       "ogeler": [
        {
-        "id": "16ftukvrov",
+        "id": "q4qx9l13dl",
         "sayfa": "bankacilik/",
         "ad": "Yatırım Vekaleti Piyasa Verisi",
         "yolAd": "Bankacılık Verileri › TCMB › Faiz, Kâr Payı ve Kart",
@@ -31292,12 +31292,12 @@
       ],
       "panel": "sag",
       "yer": {
-       "16ftukvrov": {
-        "x": 30,
+       "q4qx9l13dl": {
+        "x": 20,
         "y": 160,
-        "w": 1480,
-        "h": 1054.189723320158,
-        "gen": 754
+        "w": 1880,
+        "h": 860,
+        "gen": 1218
        },
        "_panel": {
         "x": 1540,
@@ -31308,7 +31308,7 @@
       }
      },
      {
-      "id": "f9gxafyrov",
+      "id": "h3ciytx3dl",
       "baslik": "TKBB - Katılım Bankaları Mevduat Verisi",
       "not": "",
       "oc": false,
@@ -31316,7 +31316,7 @@
       "duzen": "oto",
       "ogeler": [
        {
-        "id": "877ueoprov",
+        "id": "0ur7ml63dl",
         "sayfa": "katilim/",
         "ad": "Hesap türü",
         "yolAd": "Bankacılık Verileri › Katılım Bülteni › BİLANÇO",
@@ -31491,7 +31491,7 @@
       ]
      },
      {
-      "id": "nl672xyrov",
+      "id": "1ddsjyt3dl",
       "tur": "metin",
       "baslik": "Yatırım Fonu ve Banka Bilanço Verileri",
       "govde": "\nTEFAS Fon Verisi için [Tıklayınız](https://alco-dashboard.github.io/piyasa-verisi/#tefas)\n\n\n\n\n\nBankacılık Bilanço Verileri için [Tıklayınız](https://alco-dashboard.github.io/piyasa-verisi/#bilanco)",
