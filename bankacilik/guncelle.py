@@ -461,6 +461,25 @@ def politika(P, anahtar):
             log(f"   politika faizi: {len(faiz)} değişiklik, son {faiz[-1]}")
     except Exception as e:
         log(f"   politika faizi okunamadı: {type(e).__name__}: {e}")
+    # 3b) gecelik (O/N) borç alma / verme ve geç likidite penceresi oranları: fonlama ve sterilizasyonun ağırlıklı oranı için
+    for anahtar_, yol_ in (("koridor", "faiz-oranlari"), ("glp", "Gec+Likidite+Penceresi+%28LON%29")):
+        try:
+            h = tcmb_get(w, "/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Temel+Faaliyetler/Para+Politikasi/Merkez+Bankasi+Faiz+Oranlari/" + yol_)
+            L = []
+            for row in hucreler(h):
+                m = re.match(r"^(\d{2})\.(\d{2})\.(\d{2}|\d{4})$", row[0][0]) if row else None
+                if not m or len(row) < 3:
+                    continue
+                yil = m.group(3) if len(m.group(3)) == 4 else "20" + m.group(3)
+                try:
+                    L.append({"tarih": f"{yil}-{m.group(2)}-{m.group(1)}", "alma": float(row[1][0].replace(",", ".")), "verme": float(row[2][0].replace(",", "."))})
+                except ValueError:
+                    pass
+            if len(L) > 10:
+                P[anahtar_] = sorted(L, key=lambda x: x["tarih"])
+                log(f"   {anahtar_}: {len(L)} değişiklik, son {P[anahtar_][-1]}")
+        except Exception as e:
+            log(f"   {anahtar_} okunamadı: {type(e).__name__}: {e}")
     ppk = P.setdefault("ppk", {})
     for yil in range(2023, bugun.year + 2):
         try:

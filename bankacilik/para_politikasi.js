@@ -30,6 +30,16 @@ function ppModel() {
   const F = (P.faiz || []).slice().sort((a, b) => a.tarih < b.tarih ? -1 : 1);
   const rateAt = d => { let r = null; for (const f of F) { if (f.tarih <= d) r = f.oran; else break; } return r; };
   M.pol = dt.map(d => rateAt(d));
+  // TCMB faiz koridoru (gecelik borç alma / verme) ve geç likidite penceresi: işlem türlerinin oranı
+  const adim = L => { const A = (L || []).slice().sort((a, b) => a.tarih < b.tarih ? -1 : 1); return d => { let r = null; for (const f of A) { if (f.tarih <= d) r = f; else break; } return r; }; };
+  const kor = adim(P.koridor), glp = adim(P.glp);
+  // para piyasaları ile fonlama: 1 hafta repo ihalesi → politika faizi · BIST ve TL depo (gecelik borç verme) → üst bant · GLP → GLP borç verme
+  M.fon_or = dt.map((d, i) => { const k = kor(d), g = glp(d), p = M.pol[i], w = [[M.fon_iha[i], p], [(M.fon_bist[i] || 0) + (M.fon_tldepo[i] || 0), k?.verme], [M.fon_glp[i], g?.verme]];
+    let t = 0, h = 0; for (const [x, r] of w) if (ok(x) && x > 0 && ok(r)) { t += x * r; h += x; } return h ? t / h : null; });
+  // sterilizasyon (depo): 1 hafta depo ihalesi → politika faizi · gecelik borç alma (kotasyon) → alt bant
+  M.st_or = dt.map((d, i) => { const k = kor(d), p = M.pol[i], w = [[M.st_iha[i], p], [M.st_kot[i], k?.alma]];
+    let t = 0, h = 0; for (const [x, r] of w) if (ok(x) && x > 0 && ok(r)) { t += x * r; h += x; } return h ? t / h : null; });
+  M.kor = dt.map(d => kor(d));
   let last = n - 1; while (last > 0 && !ok(M.fon[last]) && !ok(M.st[last])) last--;
   return P._m = { dt, M, kur, sw, F, rateAt, last, n };
 }
@@ -45,9 +55,10 @@ const PP_BOX = [
 // kutunun altındaki oran: o kalemin içindeki payı ya da ilişkili oran
 function ppBoxSub(k, m, i) {
   const M = m.M, fon = M.fon[i], st = M.st[i];
-  if (k === "fon") return ok(fon) && ok(st) && fon + st ? `Brüt TCMB işlemlerinin ${ppPct(fon / (fon + st) * 100)}’i` : "";
-  if (k === "st") return ok(fon) && ok(st) && fon + st ? `Brüt TCMB işlemlerinin ${ppPct(st / (fon + st) * 100)}’i` : "";
-  if (k === "net") return ok(fon) && ok(st) && st ? `Fonlama / sterilizasyon: ${ppPct(fon / st * 100)}` : "";
+  if (k === "fon") return ok(M.fon_or[i]) ? `Ağırlıklı oran ${ppPct(M.fon_or[i], 2)}` : "";
+  if (k === "st") { const r = M.st_or[i], a = M.st_iha[i] || 0, b = M.st_kot[i] || 0;
+    return ok(r) ? `Depo ağırlıklı oranı ${ppPct(r, 2)}` + (a && b ? ` (1 hafta ${ppPct(a / (a + b) * 100, 0)} · gecelik ${ppPct(b / (a + b) * 100, 0)})` : "") : ""; }
+  if (k === "net") return ok(M.aof[i]) ? `TCMB AOF ${ppPct(M.aof[i], 2)}` : "";
   if (k === "swap") { const u = M.sw_usd[i], x = M.sw_xau[i], t = Math.abs(u || 0) + Math.abs(x || 0); return t ? `USDTRY ${ppPct(Math.abs(u || 0) / t * 100, 0)} · XAUTRY ${ppPct(Math.abs(x || 0) / t * 100, 0)}` : ""; }
   if (k === "nets") { const a = M.net[i], b = M.swap[i]; return ok(a) && ok(b) && (Math.abs(a) + Math.abs(b)) ? `Swap payı ${ppPct(Math.abs(b) / (Math.abs(a) + Math.abs(b)) * 100)}` : ""; }
   if (k === "aof") { const p = M.pol[i], a = M.aof[i]; return ok(p) && ok(a) ? `Politika faizi ${ppPct(p, 2)} · fark ${sgnOf(a - p, 2)}${nf(2).format(Math.abs(a - p))} puan` : ""; }
