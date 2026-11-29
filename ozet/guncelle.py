@@ -394,8 +394,7 @@ def piyasa(M, B, P, TC, Z, N):
         dw = ch(bi[-1][1], once(bi, 7))
         bk = bbg_seri(B, "Borsa Ve Diğer", ticker="XBANK Index")
         bkw = ch(bk[-1][1], once(bk, 7)) if bk else None
-        K.append(kart("bist", "BIST 100", nf(bi[-1][1], 0), f"bankacılık endeksi <b>{pyuzde(bkw)}</b>/hafta" if ok(bkw) else "", gun_ad(bi[-1][0]),
-                      f"{pyuzde(dw)}/hafta" if ok(dw) else None, yon(dw, True), spark([v for _, v in bi], 60), "piyasa-endeks-borsa", "Bloomberg"))
+        # kart özetten kaldırıldı (kullanıcı isteği); veri öne çıkanlar için tutuluyor
         N["bist"] = dict(v=bi[-1][1], dw=dw, bkw=bkw, seri=bi)
     # CDS
     cds = bbg_seri(B, "CDS", etiket="5Y CDS")
@@ -469,8 +468,7 @@ def piyasa(M, B, P, TC, Z, N):
                           "fazla" if v > 0 else "açık", "iyi" if v > 0 else "kotu",
                           spark([x for x in g["likidite"]], 60), "zk", "TCMB / hesaplama"))
         N["likidite"] = dict(v=v, net=net, bas=dn.get("bas"), bit=dn.get("bit"))
-    if usd_kart:
-        K.append(usd_kart)
+    # USD/TRY kartı özetten kaldırıldı (kullanıcı isteği); veri öne çıkanlar için tutuluyor
     sira = ["aof", "tlref", "tlrefk", "tryimp", "tahvil", "cds", "usdtry", "bist", "altin", "likidite", "rezerv"]
     return sorted(K, key=lambda k: sira.index(k["k"]) if k["k"] in sira else 99)
 
