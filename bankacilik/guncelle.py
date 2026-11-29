@@ -427,6 +427,41 @@ def tr_tarih(metin):
     return f"{m.group(3)}-{AYLAR_TR[m.group(2).lower()]:02d}-{int(m.group(1)):02d}"
 
 
+def swap_ihale_oku():
+    """bloomberg klasöründeki Excel'in "TCMB Swap" sayfası: her satır bir TCMB swap ihalesi (oranlar ondalık: 0,3681 = %36,81)."""
+    bb = os.path.join(os.path.dirname(KOK), "bloomberg")
+    sys.path.insert(0, bb)
+    import oku as bbg
+    yol = bbg.dosya_bul(bb)
+    if not yol:
+        return []
+    wb = bbg.ac(yol, os.environ.get("BBG_ANAHTAR", ""))
+    if "TCMB Swap" not in wb.sheetnames:
+        return []
+    rows = list(wb["TCMB Swap"].iter_rows(values_only=True))
+    bas = [re.sub(r"\s+", " ", str(x or "")).strip().upper() for x in rows[0]]
+    def kol(*adlar):
+        for a in adlar:
+            for j, b in enumerate(bas):
+                if b.startswith(a):
+                    return j
+        return None
+    j = {k: kol(*v) for k, v in {"tarih": ("IHALE TARIHI",), "valor": ("VALOR",), "vade": ("VADE TARIHI",), "dc": ("DOVIZ",),
+                                 "vt": ("VADE TURU",), "yon": ("IHALE TURU",), "tutar": ("GERCEKLESEN",), "oran": ("ORTALAMA",)}.items()}
+    if any(v is None for v in j.values()):
+        raise RuntimeError(f"beklenen sütunlar yok: {[k for k, v in j.items() if v is None]}")
+    gun = lambda x: x.date().isoformat() if isinstance(x, dt.datetime) else x.isoformat() if isinstance(x, dt.date) else None
+    L = []
+    for r in rows[1:]:
+        t, o = gun(r[j["tarih"]]), r[j["oran"]]
+        if not t or not isinstance(o, (int, float)):
+            continue
+        L.append([t, gun(r[j["valor"]]), gun(r[j["vade"]]), str(r[j["dc"]] or "").strip().upper(), str(r[j["vt"]] or "").strip().upper(),
+                  str(r[j["yon"]] or "").strip().lower(), r[j["tutar"]] if isinstance(r[j["tutar"]], (int, float)) else None,
+                  round(o * 100 if o < 1.5 else o, 4)])
+    return sorted(L)
+
+
 def politika(P, anahtar):
     s = requests.Session()
     s.headers.update({"key": anahtar, "User-Agent": UA})
@@ -514,6 +549,14 @@ def politika(P, anahtar):
                 log(f"   {anahtar_}: {len(L)} değişiklik, son {P[anahtar_][-1]}")
         except Exception as e:
             log(f"   {anahtar_} okunamadı: {type(e).__name__}: {e}")
+    # 3c) TCMB swap ihaleleri (BBG Data Excel › "TCMB Swap"): ihale tarihi, valör, vade, döviz, vade türü, yön, gerçekleşen tutar, ortalama oran (%)
+    try:
+        sw = swap_ihale_oku()
+        if sw:
+            P["swap_ihale"] = sw
+            log(f"   TCMB swap ihaleleri: {len(sw)} ihale, son {sw[-1][0]}")
+    except Exception as e:
+        log(f"   TCMB swap ihaleleri okunamadı: {type(e).__name__}: {e}")
     ppk = P.setdefault("ppk", {})
     for yil in range(2023, bugun.year + 2):
         try:

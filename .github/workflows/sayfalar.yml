@@ -69,6 +69,7 @@ jobs:
         env:
           SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
           EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
+          BBG_ANAHTAR: ${{ secrets.BBG_ANAHTAR }}
         run: python bankacilik/guncelle.py --cek --site site
 
       - name: Makro ve piyasa verisini çek

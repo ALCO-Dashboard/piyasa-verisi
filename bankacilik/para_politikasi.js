@@ -63,13 +63,26 @@ const PP_BOX = [
   { k: "nets", lab: "Swap Dahil Net Fonlama", c: 7 }, "|",
   { k: "aof", lab: "TCMB AOF", c: 4, rate: true }];
 // kutunun altındaki oran: o kalemin içindeki payı ya da ilişkili oran
+// son TCMB swap ihaleleri (BBG Excel › TCMB Swap): ihale tarihi en güncel olan; alım (TL fonlama) +, satım (sterilizasyon) −
+function ppSwapOran() {
+  const L = D.p.swap_ihale; if (!L || !L.length) return "";
+  const son = L[L.length - 1][0], ds = t => { const [, a, g] = t.split("-"); return `${g}.${a}`; };
+  const par = [["USD", "1W", "USDTRY 1w"], ["USD", "2W", "2w"], ["USD", "1M", "1m"], ["XAU", "1W", "XAUTRY 1w"]].map(([dc, vt, ad]) => {
+    const R = L.filter(r => r[3] === dc && r[4] === vt); if (!R.length) return null;
+    const t = R[R.length - 1][0], G = R.filter(r => r[0] === t);
+    const w = G.reduce((a, r) => a + (r[6] || 0), 0), o = w ? G.reduce((a, r) => a + (r[6] || 0) * r[7], 0) / w : G[G.length - 1][7];
+    const sg = G[G.length - 1][5].startsWith("sat") ? "−" : "+";
+    return `${ad} ${sg}${ppPct(o, 2)}${t !== son ? ` (${ds(t)})` : ""}`;
+  }).filter(Boolean);
+  return par.length ? `${par.join(" · ")} · ihale ${ds(son)}` : "";
+}
 function ppBoxSub(k, m, i) {
   const M = m.M, fon = M.fon[i], st = M.st[i];
   if (k === "fon") return ok(M.fon_or[i]) ? `Ağırlıklı oran ${ppPct(M.fon_or[i], 2)}` : "";
   if (k === "st") { const r = M.st_or[i], par = Object.entries(M.st_par[i] || {}).sort((x, y) => y[1][1] - x[1][1]).slice(0, 2);
     return ok(r) ? `Depo ağırlıklı oranı ${ppPct(r, 2)}` + (par.length > 1 ? ` (${par.map(([ad, [w, h]]) => `${ad} ${ppPct(w / h, 2)}`).join(" · ")})` : "") : ""; }
   if (k === "net") return ok(M.aof[i]) ? `TCMB AOF ${ppPct(M.aof[i], 2)}` : "";
-  if (k === "swap") { const u = M.sw_usd[i], x = M.sw_xau[i], t = Math.abs(u || 0) + Math.abs(x || 0); return t ? `USDTRY ${ppPct(Math.abs(u || 0) / t * 100, 0)} · XAUTRY ${ppPct(Math.abs(x || 0) / t * 100, 0)}` : ""; }
+  if (k === "swap") return ppSwapOran();
   if (k === "nets") { const a = M.net[i], b = M.swap[i]; return ok(a) && ok(b) && (Math.abs(a) + Math.abs(b)) ? `Swap payı ${ppPct(Math.abs(b) / (Math.abs(a) + Math.abs(b)) * 100)}` : ""; }
   if (k === "aof") { const p = M.pol[i], a = M.aof[i]; return ok(p) && ok(a) ? `Politika faizi ${ppPct(p, 2)} · fark ${sgnOf(a - p, 2)}${nf(2).format(Math.abs(a - p))} puan` : ""; }
   return "";
