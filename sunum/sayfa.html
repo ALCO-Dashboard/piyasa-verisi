@@ -944,7 +944,9 @@ function goster(i, sessiz) {
   aktif = Math.max(0, Math.min(L.length - 1, i));
   L.forEach((x, j) => DOM[x.id]?.classList.toggle("aktif", j === aktif));
   const yakin = [aktif, aktif + 1, aktif + 2, aktif - 1];      // sunarken sonraki iki slayt önden hazır olsun
-  yakin.forEach(j => { const x = L[j]; if (x && DOM[x.id]) yukle(DOM[x.id]); });
+  // önce açık slayt yüklenir; komşular biraz sonra (hepsi birden yüklenince açık slayt da geç geliyordu)
+  if (DOM[L[aktif].id]) yukle(DOM[L[aktif].id]);
+  clearTimeout(goster._t); const a0 = aktif; goster._t = setTimeout(() => { if (aktif !== a0) return; yakin.slice(1).forEach(j => { const x = L[j]; if (x && DOM[x.id]) yukle(DOM[x.id]); }); }, DISA ? 0 : 1500);
   if (!DISA) uzaklariKapat(new Set(yakin.map(j => L[j]?.id).filter(Boolean)));
   $("#sayac").textContent = `${aktif + 1} / ${L.length}`;
   const x = L[aktif];

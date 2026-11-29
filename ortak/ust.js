@@ -28,11 +28,26 @@
       try { parent.postMessage({ ssVeriIste: yol, n }, location.origin); } catch (e) { delete bekleyen[n]; ok(null); return; }
       setTimeout(() => { if (bekleyen[n]) { delete bekleyen[n]; ok(null); } }, 10000);
     });
+    // Sunumda her alan sitenin bir sayfasını ayrı çalıştırıyor; her biri aynı veri dosyalarını (Makro ~2 MB, Bankacılık ~10 MB)
+    // önbelleksiz (?t=…, no-store) baştan indiriyordu. Bir slaytta 7 alan = 7 kez. Dosyalar Sunum sayfasında ortak tutulur:
+    // ilk alan indirir, diğerleri (ve sonraki slaytlar) aynı içeriği kullanır. 10 dakikada bir tazelenir.
+    let OB = null;
+    if (!ANLIK) try { if (parent !== window && parent.location.origin === location.origin) OB = parent.__ssOnbellek || (parent.__ssOnbellek = {}); } catch (e) { OB = null; }
     const of = window.fetch.bind(window);
     window.fetch = async (u, o) => {
       let yol = null;
       try { const url = new URL(typeof u === "string" || u instanceof URL ? u : u.url, location.href); if (url.origin === location.origin && url.pathname.startsWith(kokYol) && /\.json$/i.test(url.pathname)) yol = decodeURIComponent(url.pathname.slice(kokYol.length)); } catch (e) {}
       if (yol && ANLIK) { const t = await iste(yol); if (t != null) return new Response(t, { status: 200, headers: { "Content-Type": "application/json" } }); }
+      if (yol && OB && (!o || !o.method || o.method === "GET")) {
+        let g = OB[yol];
+        if (!g || Date.now() - g.t > 600000) {
+          const temiz = new URL(kokYol + yol.split("/").map(encodeURIComponent).join("/"), location.href).href;
+          g = OB[yol] = { t: Date.now(), p: of(temiz, { cache: "no-cache" }).then(r => r.ok ? r.text() : null).catch(() => null) };
+          g.p.then(t => { if (t == null && OB[yol] === g) delete OB[yol]; });
+        }
+        const t = await g.p;
+        if (t != null) { KAYIT[yol] = 1; return new Response(t, { status: 200, headers: { "Content-Type": "application/json" } }); }
+      }
       const r = await of(u, o);
       if (yol && !ANLIK && r.ok) KAYIT[yol] = 1;      // yalnız yol; içerik kayıt anında Sunum sayfasınca alınır
       return r;
