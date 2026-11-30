@@ -165,6 +165,7 @@
   const UIDISI = "#alcoTop,.ss-ui,html,body,main,header,nav.at-tabs,.wrap,#app,iframe";
   function blokMu(el) {
     if (!el || el.nodeType !== 1 || el.matches(UIDISI)) return false;
+    if (el.matches("[data-ss-bir]")) return el.getClientRects().length > 0;      // sayfanın "tek parça" işaretlediği alan
     const r = el.getBoundingClientRect(); if (r.width < 120 || r.height < 50) return false;
     if (r.width > innerWidth * .99 && r.height > innerHeight * 2.2) return false;      // tüm sayfayı kaplayan sarmalayıcılar
     if (el.matches(BLOK)) return true;
@@ -172,7 +173,8 @@
     const kenar = parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== "none";
     return parseFloat(cs.borderTopLeftRadius) >= 6 && (kenar || cs.boxShadow !== "none") && r.width >= 180 && r.height >= 80;
   }
-  function bloklar(el) { const a = []; for (let x = el; x && x !== document.body; x = x.parentElement) if (blokMu(x)) a.push(x); return a; }
+  // data-ss-bir: içindeki tablo/kutular ayrı ayrı seçilmez, alan başlığı ve sekmeleriyle bir bütün olarak eklenir
+  function bloklar(el) { const bir = el && el.closest && el.closest("[data-ss-bir]"); if (bir) el = bir; const a = []; for (let x = el; x && x !== document.body; x = x.parentElement) if (blokMu(x)) a.push(x); return a; }
   function cssYol(el) {
     const p = [];
     for (let x = el; x && x !== document.body; x = x.parentElement) {
