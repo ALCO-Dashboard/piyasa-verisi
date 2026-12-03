@@ -1,20 +1,26 @@
 name: TCMB veri takvimine göre güncelle
 
-# TCMB Veri Yayımlama Takvimi'ndeki ilgili yayınlardan (EVDS) hemen sonra sayfaları günceller.
-# Her yarım saatte bir yalnızca takvimi kontrol eder (birkaç saniye); yeni yayın varsa tam güncellemeyi çalıştırır.
+# TCMB Veri Yayımlama Takvimi'ndeki ilgili yayınlardan (EVDS) ve TÜİK enflasyon bülteninden hemen sonra sayfaları günceller.
+# Her çeyrek saatte takvimi kontrol eder; yeni yayın varsa tam güncellemeyi başlatır. 75 dk içinde yayın varsa
+# yayın saatine kadar bekler: GitHub zamanlanmış çalışmaları gecikebildiği/atlanabildiği için yayından önce başlayan
+# herhangi bir çalışma yayını yakalar (yeni gelen çalışma bekleyeni iptal edip yerini alır).
 on:
   schedule:
-    - cron: "5,35 7-15 * * 1-5"   # hafta içi 10:05-18:35 (Türkiye saati)
+    - cron: "5,20,35,50 5-15 * * 1-5"   # hafta içi 08:05-18:50 (Türkiye saati), çeyrek saatte bir
   workflow_dispatch:
 
 permissions:
   contents: read
   actions: write
 
+concurrency:
+  group: takvim-bekle
+  cancel-in-progress: true
+
 jobs:
   kontrol:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -25,7 +31,7 @@ jobs:
         id: k
         run: |
           git fetch --depth=1 origin gh-pages && git show FETCH_HEAD:durum.json > /tmp/durum.json || echo '{}' > /tmp/durum.json
-          python ortak/takvim.py /tmp/durum.json
+          python ortak/takvim.py /tmp/durum.json --bekle 75
 
       - name: Güncellemeyi başlat
         if: steps.k.outputs.run == 'true'
