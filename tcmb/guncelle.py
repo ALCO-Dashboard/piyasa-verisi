@@ -8,7 +8,9 @@ Kaynaklar (hepsi TCMB EVDS)
     (bankalar: BL128 teminat, BL137 altın mevduatı, BL0891 zorunlu karşılık; Hazine BL0823; yurt dışı bankalar BL142)
   - Merkez Bankası rezervleri (haftalık, mn $): altın C1, döviz C2, toplam
   - TCMB taraflı swap stokları (iş günü, mn $): alım yönlü / satım yönlü toplam stok
-  - Uluslararası rezervler ve döviz likiditesi tablosu (aylık): K14 yurt içi para karşılığı forward/swap net pozisyonu
+  - Uluslararası rezervler ve döviz likiditesi tablosu (aylık): yurt içi para karşılığı forward/swap pozisyonları,
+    K14 kısa pozisyon (diğer merkez bankalarıyla swaplar + TCMB alım yönlü swap stoku) ve K23 uzun pozisyon
+    (TCMB satım yönlü / ters swap stoku)
   - Altın fiyatı: LBMA AM (TCMB rezerv altınını bu fiyatla değerler). Öncelik sırası:
       1) LBMA AM: goldsilver.com London Fix tablosu (LBMA fiyatları; GitHub'dan erişilebiliyor, LBMA'nın kendi
          sitesi erişimi engelliyor), tcmb/lbma_am.json (LBMA sitesinden elle alınanlar) ve varsa Bloomberg
@@ -17,7 +19,8 @@ Kaynaklar (hepsi TCMB EVDS)
       3) Borsa İstanbul altın USD/ons ağırlıklı ortalama (TP.ALTINPIYASA.AGORT03) — tahmini
 Hesap
   net rezerv          = (A02 − A11 − A13 − A14) / kur
-  swap hariç net      = net rezerv + K14 (son açıklanan ay sonu) − (alım yönlü stok değişimi) + (satım yönlü stok değişimi)
+  swap hariç net      = net rezerv + K14 + K23 (son açıklanan ay sonu) − (alım yönlü stok değişimi) + (satım yönlü stok değişimi)
+                        (ay sonundan bu yana değişim; K14 alım yönlü, K23 satım yönlü stoku ay sonu itibarıyla zaten içerir)
   altın fiyat etkisi  = (rezerv altını − altın yükümlülükleri, ons, önceki günün haftalık miktarı) × (P_t − P_{t−1})
   swap etkisi         = Δ alım yönlü stok − Δ satım yönlü stok
   net müdahale        = Δ net rezerv − altın fiyat etkisi − swap etkisi
@@ -46,7 +49,7 @@ GUNLUK = ["TP.AB.A02", "TP.AB.A11", "TP.AB.A13", "TP.AB.A14", "TP.DK.USD.A.YTL",
 HAFTALIK_GR = {"rezerv": "TP.BL0021", "bnk_teminat": "TP.BL128", "bnk_mevduat": "TP.BL137", "bnk_zk": "TP.BL0891",
                "hazine": "TP.BL0823", "yurtdisi": "TP.BL142"}
 HAFTALIK_USD = {"altin": "TP.AB.C1", "doviz": "TP.AB.C2", "toplam": "TP.AB.TOPLAM"}
-AYLIK = {"k14": "TP.DOVVARNC.K14", "k15": "TP.DOVVARNC.K15", "k19": "TP.DOVVARNC.K19"}
+AYLIK = {"k14": "TP.DOVVARNC.K14", "k15": "TP.DOVVARNC.K15", "k19": "TP.DOVVARNC.K19", "k23": "TP.DOVVARNC.K23"}
 
 
 def log(*a):
@@ -192,7 +195,8 @@ def hesapla(G, H, A, lbma):
     ay_sonu = {}
     for t in gunler:
         ay_sonu[t[:7]] = t
-    k14 = sorted((ay_sonu[m], m, A[m][AYLIK["k14"]]) for m in A if A[m].get(AYLIK["k14"]) is not None and m in ay_sonu)
+    k14 = sorted((ay_sonu[m], m, A[m][AYLIK["k14"]] + (A[m].get(AYLIK["k23"]) or 0.0))
+                 for m in A if A[m].get(AYLIK["k14"]) is not None and m in ay_sonu)
     k14_t = [x[0] for x in k14]
 
     out = {k: [] for k in ("dates", "kur", "a02", "a11", "a13", "a14", "brut", "net", "shn", "altin", "doviz",
