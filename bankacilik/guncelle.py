@@ -293,6 +293,8 @@ def evds(D, anahtar):
         if not g["dates"]:                                             # yeni grup: aynı sıklıktaki grupların başlangıcından
             ilk = [x["dates"][0] for x in D["groups"].values() if x["dates"] and x["freq"] == g["freq"]]
             bas = dt.date(2022, 12, 1) if not ilk else (dt.date(int(min(ilk)[:4]), int(min(ilk)[5:7]), 1))
+        if kod == "kur_eurusd" and (not g["dates"] or g["dates"][0] > "2023-01-01"):
+            bas = dt.date(2022, 12, 1)                                 # EUR çevrimi haftalık YP mevduat verisinin başına (2023) kadar
         seriler = [x["code"] for x in g["series"]]
         try:
             yeni = {}
