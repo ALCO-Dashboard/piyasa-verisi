@@ -265,6 +265,11 @@ EK_GRUPLAR = [
             {"code": "TP.HPBITABLO5.20", "name": "2.2.2.Euro Cinsi Mevduat"},
             {"code": "TP.HPBITABLO5.21", "name": "2.2.3.Diğer Para Cinsi Mevduat"},
             {"code": "TP.HPBITABLO5.22", "name": "2.2.4.Kıymetli Maden Depo Hesapları"}]}),
+    # YP mevduat (kur etkisinden arındırılmış) kartında EUR seçimi: ABD doları karşılığı tutarlar rapor tarihindeki
+    # TCMB EUR/USD çapraz kuruyla EUR'ya çevrilir (menüde görünmez)
+    ("", "", {
+        "code": "kur_eurusd", "name": "TCMB EUR/USD çapraz kuru", "freq": "GÜNLÜK", "unit": "EUR/USD", "series": [
+            {"code": "TP.DK.EUR.C.YTL", "name": "(EUR) Euro (Çapraz) (EUR/USD)"}]}),
 ]
 
 
