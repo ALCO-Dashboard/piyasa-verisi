@@ -160,6 +160,15 @@ svg text.yunit{font-family:var(--sans,inherit);font-size:10.5px;fill:var(--muted
 .fcmp .gb{border-left:1px solid var(--line)}
 .fcmp tr.gh th{text-align:center;font-size:11.5px;color:var(--ink-2)}.fcmp tr.gh .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px}
 .tbl-wrap tr.grp td{background:var(--surface-2);font-weight:700;font-size:12.5px;color:var(--ink-2)}.tbl-wrap tr.grp .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px}
+.ypbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 10px}.ypbar .ypcur{margin-left:auto}
+.ypk{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.ypk .gch{flex:1 1 180px;display:flex;align-items:flex-start;gap:8px;border-radius:12px;padding:8px 14px 8px 12px;text-align:left}
+.ypk .gch .dot{margin-top:5px}
+.ypk .gl{display:flex;flex-direction:column;gap:2px}
+.ypk .gl b{font:600 16px var(--mono);color:var(--ink)}
+.ypk .gl small{font:500 11.5px var(--mono);color:var(--muted)}.ypk .gl small.up{color:var(--up)}.ypk .gl small.down{color:var(--down)}
+.ypk .gl .t{font-size:13px;font-weight:600}
+.seg.sm button{padding:5px 12px;font-size:12.5px}
 .tflt{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:2px 0 10px}
 .tflt .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
 .tflt .seg button{border:0;background:none;padding:7px 18px;font:inherit;font-weight:600;font-size:13.5px;color:var(--ink-2);cursor:pointer}
@@ -476,6 +485,7 @@ const S = {
   tab: "bddk",
   bFreq: store.get("bv.freq") || "w", bA: null, bB: null, bGroups: (store.get("bv.groups") || "katilim").split(","), bCurs: (store.get("bv.curs") || store.get("bv.cur") || "Toplam").split(",").filter(x => ["TP", "YP", "Toplam"].includes(x)), bVeri: !!store.get("bv.veri"), bTables: {},
   bColOverride: {}, bChk: {}, bIdx: {}, bOran: (() => { try { return JSON.parse(store.get("bv.oran") || "{}") || {}; } catch { return {}; } })(), bOpenN: new Set(), bVd: {}, bVdPay: {},
+  yp: (() => { try { return { m: "a", c: "tum", k: ["g", "t", "top"], ...JSON.parse(store.get("bv.yp") || "{}") }; } catch { return { m: "a", c: "tum", k: ["g", "t", "top"] }; } })(),
   tSub: "pp", tRg: {}, tTopics: {}, tAB: {}, tClosed: new Set(["faiz|Banka ve Kredi Kartı İstatistikleri"]), tBank: store.get("bv.tbank") || "katilim", tBankSet: (store.get("bv.tbanks") || store.get("bv.tbank") || "katilim").split(",").filter(Boolean), tA: null, tB: null, tSel: {}, tRange: "1 Yıl", tFrom: "", tTo: "", fMode: {}, fBank: {}, fCur: {}, fTyp: {}, tCur: {}, tTyp: {}, tOpen: new Set(), tData: new Set(), tRate: store.get("bv.trate") || "efektif",
   aSel: [], aIndex: false, aRange: "2Y", aSrc: "all",
 };
@@ -1324,6 +1334,7 @@ function tAB(g) {
   return S.tAB[g.code] = { A, B };
 }
 function tPanel(pr) {
+  if (pr.it.id === "h_ypparite" && !pr._yp) return ypPanel(pr);
   const it = pr.it, own = pr.banks.filter(b => it.g[b]), miss = pr.banks.filter(b => !it.g[b] && !it.g.genel);
   const [g, fb0] = tResolve(it, own[0] || pr.bank), fb = own.length || it.g.genel ? (miss.length ? `${miss.map(gName).join(", ")} için yayımlanmıyor` : null) : fb0;
   const bTag = S.tBankSet.length > 1 && !it.g.genel ? (own.length ? own : [GROUPS.map(x => x.key).find(k => it.g[k])]).map(b => `<span class="btag"><span class="dot" style="background:${gColor(b)}"></span>${esc(gName(b))}</span>`).join("") : "";
@@ -1355,7 +1366,58 @@ function tPanel(pr) {
     <div class="tbl-wrap"><table><thead><tr><th class="chk"></th><th>Seri</th><th>${dShort(g.dates[A])}</th><th>${dShort(g.dates[B])}</th>${g.flow ? `<th title="${dShort(g.dates[A])} sonrasından ${dShort(g.dates[B])} dahil haftalık değişimlerin toplamı">Dönem toplamı</th>` : "<th>Değişim</th><th>%</th>"}</tr></thead><tbody>${rows}</tbody></table></div></details>
   </article>`;
 }
+// ---------------------------------------------------------------- YP mevduat (yurt içi şubeler, kur etkisinden arındırılmış)
+// TCMB haftalık: bie_hpbitablo5 haftalık değişim (1–11 parite etkisinden arındırılmış, 12–22 parite etkisi), bie_hpbitablo4 stok;
+// hepsi milyon ABD doları (EUR/diğer/KM: ABD doları karşılığı). EUR seçilince rapor tarihindeki TCMB EUR/USD çapraz kuruyla EUR'ya çevrilir.
+const YP_KIS = [["g", "Gerçek kişiler"], ["t", "Tüzel kişiler"], ["top", "Toplam"]];
+const YP_CUR = [["tum", "Tümü"], ["usd", "USD"], ["eur", "EUR"], ["dgr", "Diğer"], ["km", "KM"]];
+const YP_KOD = {   // [arındırılmış, parite etkisi, stok] seri numaraları; Toplam = gerçek + tüzel
+  g: { tum: [2, 13, 3], usd: [3, 14, 4], eur: [4, 15, 5], dgr: [5, 16, 6], km: [6, 17, 7] },
+  t: { tum: [7, 18, 8], usd: [8, 19, 9], eur: [9, 20, 10], dgr: [10, 21, 11], km: [11, 22, 12] } };
+function ypVeri() {
+  const g5 = D.e.groups.bie_hpbitablo5, g4 = D.e.groups.bie_hpbitablo4, gk = D.e.groups.kur_eurusd, Y = S.yp;
+  const kurD = gk?.dates || [], kurV = gk?.vals?.["TP.DK.EUR.C.YTL"] || [];
+  const kur = d => { let i = kurD.length - 1; while (i >= 0 && (kurD[i] > d || !ok(kurV[i]))) i--; return i >= 0 ? kurV[i] : null; };   // rapor tarihi (yoksa önceki gün)
+  const eur = Y.c === "eur", cv = (v, d) => !ok(v) ? null : eur ? (kur(d) ? v / kur(d) : null) : v;
+  const at = (g, n, d) => { const i = g?.dates.indexOf(d); const a = g?.vals[(g === g5 ? "TP.HPBITABLO5." : "TP.HPBITABLO4.") + n]; return i >= 0 && a ? a[i] : null; };
+  const one = (k, j, g, d) => { if (k === "top") { const a = one("g", j, g, d), b = one("t", j, g, d); return ok(a) && ok(b) ? a + b : null; } return at(g, YP_KOD[k][Y.c][j], d); };
+  const akim = (k, d) => cv(one(k, Y.m === "a" ? 0 : 1, g5, d), d), stok = (k, d) => cv(one(k, 2, g4, d), d);
+  return { g5, g4, gk, eur, akim, stok, sym: eur ? "€" : "$", birim: eur ? "milyon EUR" : "milyon ABD doları" };
+}
+const ypFmt = (v, sym, sg) => { if (!ok(v)) return "—"; const s = sg ? sgnOf(v, 1) : v < 0 ? "−" : "", a = Math.abs(v);
+  return a >= 1e3 ? `${s}${nf(1).format(a / 1e3)} mr ${sym}` : `${s}${nf(0).format(a)} mn ${sym}`; };
+function ypDonem(g5) {   // seçili dönem: [başlangıç, bitiş] (haftalık sekmenin ortak dönemi); akım toplamı başlangıçtan sonraki haftalar
+  const rs = rSt(), x = clipT(g5.dates.map(d => [d, 1, toTime(d)]), rs.r, rs.a, rs.b);
+  return x.length ? x.map(p => p[0]) : g5.dates.slice(-2);
+}
+function ypPanel(pr) {
+  const V = ypVeri(), Y = S.yp, g = V.g5; if (!g || !V.g4) return "";
+  const ds = ypDonem(g), a = ds[0], b = ds[ds.length - 1], n = g.dates.length;
+  const kart = ([k, ad]) => { let f = 0, any = false; for (const d of ds.slice(1)) { const v = V.akim(k, d); if (ok(v)) { f += v; any = true; } }
+    const st = V.stok(k, b), fd = any ? f : null;
+    return `<button class="chip gch" data-ypk="${k}" aria-pressed="${Y.k.includes(k)}"><span class="dot" style="background:${YP_RENK(k)}"></span><span class="gl"><span class="t">${ad}</span><b>${ypFmt(st, V.sym)}</b><small>stok · ${dShort(b)}</small><small class="${cls(fd, .05)}">${ypFmt(fd, V.sym, 1)} · ${Y.m === "a" ? "arındırılmış değişim" : "parite etkisi"}</small></span></button>`; };
+  const eurNot = V.eur ? (V.gk ? "EUR: ABD doları karşılığı tutarlar rapor tarihindeki TCMB EUR/USD çapraz kuruyla çevrildi" : "EUR/USD kuru henüz yok (sonraki güncellemede gelir)") : "";
+  return `<article class="card" data-g="${g.code}" data-yp="1">
+    <div class="cardhead"><div><h3>Yabancı Para Mevduatı (Yurt İçi Şubeler – Kur Etkisinden Arındırılmış)</h3><div class="kv"><span>Son veri <b>${dShort(g.dates[n - 1])}</b></span><span>Yurt içi yerleşikler · haftalık değişim · ${V.birim}</span></div></div>
+      <div class="seg sm" role="group" aria-label="Gösterim"><button data-ypm="a" aria-pressed="${Y.m === "a"}">Parite etkisinden arındırılmış</button><button data-ypm="p" aria-pressed="${Y.m === "p"}">Parite etkisi</button></div></div>
+    <div class="ypbar">${pRangeHtml(g, rSt())}<div class="seg sm ypcur" role="group" aria-label="Para birimi">${YP_CUR.map(([c, l]) => `<button data-ypc="${c}" aria-pressed="${Y.c === c}">${l}</button>`).join("")}</div></div>
+    <div class="ypk">${YP_KIS.map(kart).join("")}</div>
+    <div class="sub fnot">${dShort(a)} → ${dShort(b)} · stok seçili dönem sonu, değişim dönem içindeki haftalık ${Y.m === "a" ? "parite etkisinden arındırılmış değişimlerin" : "parite etkilerinin"} toplamı${Y.c === "tum" || Y.c === "dgr" || Y.c === "km" ? " · ABD doları karşılığı" : ""}${Y.m === "p" && V.eur ? " · parite etkisinin EUR karşılığı" : ""}${eurNot ? " · " + eurNot : ""}</div>
+    <div data-tchart="${g.code}"></div>
+  </article>`;
+}
+const YP_RENK = k => cssVar({ g: "--c1", t: "--c3", top: "--c4" }[k]) || "#888";
+function drawYp() {
+  const V = ypVeri(), Y = S.yp, g = V.g5, el = $(`#tPanels [data-tchart="${g.code}"]`); if (!el) return;
+  const ds = ypDonem(g), ks = YP_KIS.filter(([k]) => Y.k.includes(k));
+  if (!ks.length) { el.innerHTML = '<div class="empty">Grafikte görmek için yukarıdan kişi grubu seçin.</div>'; return; }
+  const raw = ks.map(([k, ad]) => ({ name: `${ad} · ${Y.m === "a" ? "arındırılmış değişim" : "parite etkisi"}`, color: YP_RENK(k), data: ds.map(d => [d, V.akim(k, d), toTime(d)]) }));
+  const mx = Math.max(0, ...raw.flatMap(s => s.data.map(p => Math.abs(p[1] || 0)))), k_ = mx >= 2e3 ? 1e3 : 1;
+  lineChart(el, { series: raw.map(s => ({ ...s, data: s.data.map(p => [p[0], ok(p[1]) ? p[1] / k_ : null, p[2]]) })), yFmt: v => nf(k_ > 1 ? 1 : 0).format(v), unit: `${k_ > 1 ? "mr" : "mn"} ${V.sym}` });
+  fVeri(el, g.code, raw, V.eur ? "" : "usd");
+}
 function drawTChart(code) {
+  if (code === "bie_hpbitablo5" && $(`#tPanels article[data-yp]`)) return drawYp();
   const g = D.e.groups[code], el = $(`#tPanels [data-tchart="${code}"]`); if (!g || !el) return;
   const sel = (S.tSel[code] || []).filter(c => g.vals[c]).slice(0, 8), pal = PAL(), sc = g.scale;
   const sub = $(`#tPanels [data-tsub="${code}"]`);
@@ -1416,6 +1478,7 @@ function fState(it) {
 // diğer grupların karşılaştırma noktaları birincil grubun tarihlerine göre
 const fIdx = (g, d) => { let j = -1; for (let i = 0; i < g.dates.length; i++) if (g.dates[i] <= d) j = i; else break; return j; };
 function fPanel(it) {
+  if (it.id === "h_ypparite" && D.e.groups.bie_hpbitablo5 && D.e.groups.bie_hpbitablo4) return ypPanel({ it });
   const st = fState(it), { gs, curs, typs } = st, g0 = gs[0].g, key = "f:" + it.id;
   if (!rSt() && !S.tAB[g0.code]) {      // karşılaştırma dönemi grafikte seçili tarih aralığının ilk ve son verisi
     const x = clipT(g0.dates.map((d, i) => [i, 1, toTime(d)]), S.tRange); if (x.length > 1) S.tAB[g0.code] = { A: x[0][0], B: x[x.length - 1][0] }; }
@@ -1468,6 +1531,7 @@ function fPanel(it) {
   </article>`;
 }
 function drawFChart(id) {
+  if (id === "h_ypparite" && $(`#tPanels article[data-yp]`)) return drawYp();
   const it = tSections().flatMap(x => x.items).find(x => x.id === id), key = "f:" + id, el = $(`#tPanels [data-tchart="${key}"]`); if (!it || !el) return;
   const { gs } = fState(it), pal = PAL(), renk = {}, sub = $(`#tPanels [data-tsub="${key}"]`);
   const turlar = F_TUR[id] || [], cokTyp = (S.fTyp[id] || []).length > 1, ham = [], ord = {};
@@ -1572,6 +1636,10 @@ function bindTcmb() {
     renderTcmb();
   });
   $("#tPanels").addEventListener("click", e => {
+    const ym = e.target.closest("button[data-ypm], button[data-ypc], button[data-ypk]");
+    if (ym) { const Y = S.yp, d = ym.dataset;
+      if (d.ypm) Y.m = d.ypm; else if (d.ypc) Y.c = d.ypc; else Y.k = Y.k.includes(d.ypk) ? Y.k.filter(x => x !== d.ypk) : YP_KIS.map(x => x[0]).filter(x => x === d.ypk || Y.k.includes(x));
+      store.set("bv.yp", JSON.stringify(Y)); renderTcmb(); return; }
     const q = e.target.closest("button[data-q]"); if (q) { S.tAB[q.dataset.q].A = +q.dataset.i; renderTcmb(); return; }
     const rt = e.target.closest("button[data-rate]"); if (rt) { S.tRate = rt.dataset.rate; store.set("bv.trate", S.tRate); renderTcmb(); return; }
     const td = e.target.closest("button[data-tdata]"); if (td) { const c = td.dataset.tdata; S.tData.has(c) ? S.tData.delete(c) : S.tData.add(c); c.startsWith("f:") ? drawFChart(c.slice(2)) : drawTChart(c); return; }
