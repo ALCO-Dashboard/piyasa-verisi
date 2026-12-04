@@ -215,6 +215,22 @@ tr.vgrp td{background:var(--surface-2,var(--bg));font-size:12.5px;padding-top:8p
 td .sm.up{color:var(--up)} td .sm.down{color:var(--down)}
 .bctl{display:flex;flex-direction:column;gap:8px;margin:8px 0 12px}
 .bctl .brow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+@media (min-width:900px){
+  .bctl .brow:has(.gch){flex-wrap:nowrap}
+  .bctl .brow .gch{flex:1 1 0;min-width:0;padding:5px 8px 5px 7px;gap:5px}
+  .bctl .brow .gch .gl>span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bctl .brow .gch small{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vtabs.ktur.tek{flex-wrap:nowrap;gap:4px}
+  .vtabs.ktur.tek .chip{flex:1 1 0;min-width:0;padding:3px 4px;font-size:11.5px;white-space:nowrap}
+  .vtabs.ktur.tek .chip>span{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .vtabs.ktur.tek .chip .kor{font-size:10px;letter-spacing:-.02em}
+}
+.acik{margin:12px 0 4px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-size:12.5px;color:var(--ink-2)}
+.acik .at{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.acik p{margin:4px 0}
+.acik .kar{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:2px}
+.acik .ka{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.acik .ka .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.acik .ka b{font:600 12px var(--mono)}.acik .ka small{font:500 11px var(--mono)}.acik .ka small.up{color:var(--up)}.acik .ka small.down{color:var(--down)}
 .bctl .period select{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
 .bctl .chip{font-size:13px;padding:5px 11px}
 .bctl .gch{border-radius:12px;padding:6px 14px 6px 12px;align-items:flex-start;min-width:118px}
@@ -915,12 +931,12 @@ const KISA = [
     ["Tüketici", ["tuketici kredileri"], "Tüketici kredileri", ["tuketici kredileri"]],
     ["Konut", ["tuketici kredileri", "konut"], "Konut", ["tuketici kredileri", "konut"]], ["Taşıt", ["tuketici kredileri", "tasit"], "Taşıt", ["tuketici kredileri", "tasit"]],
     ["İhtiyaç", ["tuketici kredileri", "ihtiyac"], "İhtiyaç", ["tuketici kredileri", "ihtiyac"]],
-    ["Bireysel KK", ["bireysel kredi kartlari"], "Bireysel kredi kartları", ["bireysel kredi kartlari"]],
     ["Ticari", ["ticari ve diger krediler"], "Ticari ve diğer krediler", ["ticari ve diger krediler"]],
+    ["KOBİ", ["kobi kredileri"], "KOBİ kredileri (bilgi)", ["kobi kredileri"]],
+    ["Bireysel KK", ["bireysel kredi kartlari"], "Bireysel kredi kartları", ["bireysel kredi kartlari"]],
     ["Taksitli Ticari", ["taksitli ticari"], "Taksitli ticari krediler (bilgi)", ["taksitli ticari krediler"]],
     ["Kurumsal KK", ["kurumsal kredi kartlari"], "Kurumsal kredi kartları (bilgi)", ["kurumsal kredi kartlari"]],
-    ["KOBİ", ["kobi kredileri"], "KOBİ kredileri (bilgi)", ["kobi kredileri"]],
-    ["Karşılık", ["takipteki alacaklar ozel karsiligi"], "Özel karşılık / takipteki alacaklar (karşılık oranı)", "karsilik"]]]
+    ["Karşılık", ["takipteki alacaklar ozel karsiligi"], "Özel karşılık / takipteki alacaklar (karşılık oranı)", "karsilik", "gizli"]]]
 ];
 const kNorm = n => trLower(String(n || "")).replace(/^[a-zçğıöşü]\)\s*/, "").replace(/[çğıöşü]/g, c => ({ ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u" })[c]).replace(/[^a-z0-9]+/g, " ").trim();
 function kisaBul(tr, yol) {
@@ -952,6 +968,18 @@ function oranVal(M, t, n, g, c, i) {
   const kc = cu ? Math.max(0, e.kt.cols.findIndex(x => trLower(x).trim() === trLower(cu).trim())) : colFor(e.kt);
   const k = nodeVal(M, e.kt, e.k, g, kc, i); return ok(k) && k + v ? v / (k + v) * 100 : null;
 }
+// Açıklama kutusu (oran modunda): oranın tanımı ve seçili grupların karşılık oranı
+function orAcik(M, t, c) {
+  if (!oranAcik(M, t)) return "";
+  const es = oranEs(M, t), kk = Object.keys(es).find(k => es[k].karsilik), A = S.bA, B = S.bB, cur = t.cols[c] || "";
+  const kn = kk && treeOf(M, t).byKey[kk];
+  const kar = kn ? S.bGroups.map(g => { const a = oranVal(M, t, kn, g, c, A), b = oranVal(M, t, kn, g, c, B), d = ok(a) && ok(b) ? b - a : null;
+    return `<span class="ka"><span class="dot" style="background:${gColor(g)}"></span>${esc(gName(g))} <b>${fmtOr(a)} → ${fmtOr(b)}</b> <small class="${clsOr(M, t, kn, d)}">${fmtOrD(d)}</small></span>`; }).join("") : "";
+  return `<div class="acik"><div class="at">Açıklama</div>
+    <p>Takipteki alacak oranı = takipteki alacak stoku / (canlı kredi stoku + takipteki alacak stoku); aynı tarih, kredi türü ve para birimi${cur ? ` (${esc(cur)})` : ""}. Canlı kredi tutarları Krediler tablosundan.</p>
+    ${kar ? `<p>Karşılık oranı = özel karşılık / takipteki alacak · ${dShort(M.dates[A])} → ${dShort(M.dates[B])}:</p><div class="kar">${kar}</div>` : ""}
+    ${/^yp$/i.test(cur.trim()) ? `<p>YP'de takipteki alacak çok küçük (sektörde ~12 mr TL), oran %0,1 civarı: anlamlı oran Toplam veya TP'de.</p>` : ""}</div>`;
+}
 // takipteki oranında artış kötü (kırmızı), karşılık oranında artış iyi
 const clsOr = (M, t, n, d) => cls(oranEs(M, t)[n.key]?.karsilik ? d : ok(d) ? -d : d, .005);
 const fmtOr = v => ok(v) ? "%" + nf(2).format(v) : "—";
@@ -964,12 +992,12 @@ function dugAd(tr, n) {
 }
 function kisaSecim(M, t, chk) {
   const tanim = KISA.find(([re]) => re.test(t.name)); if (!tanim) return "";
-  const tr = treeOf(M, t), L = tanim[1].map(([ad, yol, uzun]) => ({ ad, uzun, n: kisaBul(tr, yol) })).filter(x => x.n);
+  const tr = treeOf(M, t), L = tanim[1].filter(x => !x[4]).map(([ad, yol, uzun]) => ({ ad, uzun, n: kisaBul(tr, yol) })).filter(x => x.n);
   if (L.length < 2) return "";
   const or = oranAcik(M, t), g0 = S.bGroups[0], c = colFor(t);
   const alt = x => { if (!or) return ""; const v = oranVal(M, t, x.n, g0, c, S.bB), a = oranVal(M, t, x.n, g0, c, S.bA), d = ok(v) && ok(a) ? v - a : null;
     return `<small class="kor ${clsOr(M, t, x.n, d)}" title="${esc(gName(g0))} · ${dShort(M.dates[S.bA])} → ${dShort(M.dates[S.bB])} · ${fmtOrD(d)}">${fmtOr(a)} → ${fmtOr(v)}</small>`; };
-  return `<div class="vtabs ktur${or ? " oran" : ""}" role="group" aria-label="Kredi türü">${L.map(x => `<button class="chip" data-kt="${t.key}" data-n="${esc(x.n.key)}" title="${esc(x.uzun || x.n.name)}" aria-pressed="${chk.length === 1 && chk[0] === x.n.key}"><span>${esc(x.ad)}</span>${alt(x)}</button>`).join("")}</div>`;
+  return `<div class="vtabs ktur${or ? " oran" : ""}${oranTanim(t) ? " tek" : ""}" role="group" aria-label="Kredi türü">${L.map(x => `<button class="chip" data-kt="${t.key}" data-n="${esc(x.n.key)}" title="${esc(x.uzun || x.n.name)}" aria-pressed="${chk.length === 1 && chk[0] === x.n.key}"><span>${esc(x.ad)}</span>${alt(x)}</button>`).join("")}</div>`;
 }
 function bddkCard(M, t) {
   const A = S.bA, B = S.bB, groups = S.bGroups, multi = groups.length > 1, g0 = groups[0], vd = isVade(t), c = vd ? vTot(t) : colFor(t);
@@ -978,7 +1006,8 @@ function bddkCard(M, t) {
   const kh = nodeKind(M, t, hn, c), V = (n, g, i) => nodeVal(M, t, n, g, c, i);
   let head;
   const orM = !vd && oranAcik(M, t) && !!oranEs(M, t)[hn.key], OR = (g, i) => oranVal(M, t, hn, g, c, i);
-  if (!multi && orM) {
+  if (oranTanim(t)) head = "";
+  else if (!multi && orM) {
     const a = OR(g0, A), b = OR(g0, B), d = ok(a) && ok(b) ? b - a : null;
     head = `<div class="headline"><span class="big">${fmtOr(b)}</span><span class="pc ${clsOr(M, t, hn, d)}">(${fmtOrD(d)})</span><span class="lvl">${esc(dugAd(tr, hn))} · ${oranEs(M, t)[hn.key].karsilik ? "karşılık oranı" : "takipteki oranı"} · ${dShort(M.dates[A])} <b>${fmtOr(a)}</b> → ${dShort(M.dates[B])} <b>${fmtOr(b)}</b></span></div>`;
   } else if (!multi) {
@@ -1047,6 +1076,7 @@ function bddkCard(M, t) {
     ${vd ? (() => { const vm = vMode(M, t); return `<div class="chartbox" style="position:static"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="sub" data-csub="${t.key}"></span><label class="note"><input type="checkbox" data-vpay="${t.key}"${S.bVdPay[tid] ? " checked" : ""}> Eksende pay (%)</label></div><div data-chart="${t.key}"></div>
       <div class="vtabs" role="group" aria-label="Vade dilimi">${[["dag", "Vade dağılımı"], ...vCols(t).map(([cc, i]) => [String(i), cc])].map(([k, l]) => `<button class="chip" data-vd="${t.key}" data-k="${k}" aria-pressed="${String(vm) === k}">${esc(l)}</button>`).join("")}</div><div data-chart2="${t.key}"></div></div>`; })()
     : `<div class="chartbox" style="position:static"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="sub" data-csub="${t.key}"></span><span class="idxw"><label class="note"><input type="checkbox" data-idx="${t.key}"${S.bIdx[tid] ? " checked" : ""}${oranAcik(M, t) ? " disabled" : ""}> Endeks (dönem başı = 100)</label>${oranTanim(t) ? `<span class="seg sm" role="group" aria-label="Gösterim"><button data-oran="${t.key}" data-v="" aria-pressed="${!oranAcik(M, t)}">Tutar</button><button data-oran="${t.key}" data-v="1" aria-pressed="${oranAcik(M, t)}" title="Takipteki / (canlı kredi + takipteki); Karşılık: özel karşılık / takipteki">Oran</button></span>` : ""}</span></div><div data-chart="${t.key}"></div></div>`}
+    ${orAcik(M, t, c)}
     <div class="bveri"><label><input type="checkbox" data-bveri${veri ? " checked" : ""}> Veri</label></div>
     ${veri ? `<div class="bdata"><div class="tbl-wrap lt"><table><thead>${th}</thead><tbody>${body}</tbody></table></div>${tools}</div>` : ""}
   </article>`;
@@ -1116,8 +1146,7 @@ function drawCardChart(M, t) {
       series.push({ name, color: mg ? gColor(g) : mc ? cssVar(CURC[cu]) || pal[ci] : pal[ri % 8], dash: mg ? DASH[(mc ? ci : ri) % 4] : mc ? DASH[ri % 4] : false,
         data: idx.map(i => [M.dates[i], oranVal(M, t, n, g, cc, i), toTime(M.dates[i])]) }); })));
     series = series.slice(0, 8);
-    sub.textContent = series.length ? "Takipteki alacak oranı = takipteki alacak stoku / (canlı kredi stoku + takipteki alacak stoku), aynı tarih, kredi türü ve para birimi · Karşılık = özel karşılık / takipteki"
-      + (cl.some(([cu]) => cu === "YP") ? " · YP'de takipteki alacak çok küçük (sektör ~12 mr TL), oran %0,1 civarı: anlamlı oran Toplam veya TP'de" : "") : "";
+    sub.textContent = "";
     if (!series.length) { el.innerHTML = '<div class="empty">Oran için yukarıdaki kredi türlerinden birini seçin.</div>'; return; }
     lineChart(el, { series, height: 340, yFmt: v => nf(2).format(v), gapDays: M.freq === "w" ? 15 : 0, unit: "%" });
     return;
