@@ -298,9 +298,15 @@ def evds(D, anahtar):
         seriler = [x["code"] for x in g["series"]]
         try:
             yeni = {}
-            for i in range(0, len(seriler), 40):                       # uzun URL'yi parçala
+            # EVDS bir istekte en çok ~1000 gözlem döndürür: günlük serilerde tarih aralığı 600 günlük parçalara bölünür
+            gunluk = g["freq"].upper().startswith("GÜNLÜK") or g["freq"].upper().startswith("GUNLUK")
+            araliklar, t0 = [], bas
+            while t0 <= bugun:
+                t1 = min(bugun, t0 + dt.timedelta(days=600)) if gunluk else bugun
+                araliklar.append((t0, t1)); t0 = t1 + dt.timedelta(days=1)
+            for (a0, a1), i in ((x, i) for x in araliklar for i in range(0, len(seriler), 40)):   # uzun URL'yi parçala
                 parca = seriler[i:i + 40]
-                url = (EVDS + f"series={'-'.join(parca)}&startDate={bas:%d-%m-%Y}&endDate={bugun:%d-%m-%Y}&type=json")
+                url = (EVDS + f"series={'-'.join(parca)}&startDate={a0:%d-%m-%Y}&endDate={a1:%d-%m-%Y}&type=json")
                 r = s.get(url, timeout=90, allow_redirects=False)
                 if r.status_code == 403:
                     raise RuntimeError("EVDS anahtarı reddedildi (EVDS_API_KEY)")
