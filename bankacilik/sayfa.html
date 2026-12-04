@@ -194,7 +194,7 @@ tbody tr.sel{background:var(--accent-wash)}
 tr.detail td{background:var(--surface-2);cursor:default;white-space:normal}
 td.na{color:var(--muted)}
 td .sm{color:var(--muted);font-size:11px;margin-left:6px}
-.idxw{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.idxw{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-left:auto}
 .seg.sm button{padding:4px 12px;font-size:12.5px}
 .vtabs.ktur.oran .chip{flex-direction:column;align-items:center;gap:1px;padding:4px 12px;border-radius:12px;line-height:1.2}
 .vtabs.ktur .chip .kor{font:500 11.5px var(--mono);color:var(--ink-2)}
@@ -958,7 +958,7 @@ function kisaSecim(M, t, chk) {
   if (L.length < 2) return "";
   const or = oranAcik(M, t), g0 = S.bGroups[0], c = colFor(t);
   const alt = x => { if (!or) return ""; const v = oranVal(M, t, x.n, g0, c, S.bB), a = oranVal(M, t, x.n, g0, c, S.bA), d = ok(v) && ok(a) ? v - a : null;
-    return `<small class="kor ${clsOr(M, t, x.n, d)}" title="${esc(gName(g0))} · ${dShort(M.dates[S.bB])} · ${dShort(M.dates[S.bA])}'e göre ${fmtOrD(d)}">${fmtOr(v)}</small>`; };
+    return `<small class="kor ${clsOr(M, t, x.n, d)}" title="${esc(gName(g0))} · ${dShort(M.dates[S.bA])} → ${dShort(M.dates[S.bB])} · ${fmtOrD(d)}">${fmtOr(a)} → ${fmtOr(v)}</small>`; };
   return `<div class="vtabs ktur${or ? " oran" : ""}" role="group" aria-label="Kredi türü">${L.map(x => `<button class="chip" data-kt="${t.key}" data-n="${esc(x.n.key)}" title="${esc(x.uzun || x.n.name)}" aria-pressed="${chk.length === 1 && chk[0] === x.n.key}"><span>${esc(x.ad)}</span>${alt(x)}</button>`).join("")}</div>`;
 }
 function bddkCard(M, t) {
@@ -970,7 +970,7 @@ function bddkCard(M, t) {
   const orM = !vd && oranAcik(M, t) && !!oranEs(M, t)[hn.key], OR = (g, i) => oranVal(M, t, hn, g, c, i);
   if (!multi && orM) {
     const a = OR(g0, A), b = OR(g0, B), d = ok(a) && ok(b) ? b - a : null;
-    head = `<div class="headline"><span class="big ${clsOr(M, t, hn, d)}">${fmtOrD(d)}</span><span class="lvl">${esc(dugAd(tr, hn))} · ${oranEs(M, t)[hn.key].karsilik ? "karşılık oranı" : "takipteki oranı"} · <b>${fmtOr(a)}</b> → <b>${fmtOr(b)}</b></span></div>`;
+    head = `<div class="headline"><span class="big">${fmtOr(b)}</span><span class="pc ${clsOr(M, t, hn, d)}">(${fmtOrD(d)})</span><span class="lvl">${esc(dugAd(tr, hn))} · ${oranEs(M, t)[hn.key].karsilik ? "karşılık oranı" : "takipteki oranı"} · ${dShort(M.dates[A])} <b>${fmtOr(a)}</b> → ${dShort(M.dates[B])} <b>${fmtOr(b)}</b></span></div>`;
   } else if (!multi) {
     const a = V(hn, g0, A), b = V(hn, g0, B), d = ok(a) && ok(b) ? b - a : null;
     head = `<div class="headline"><span class="big ${cls(d, 1e-9)}">${kh === "pct" ? fmtBp(ok(d) ? d * 100 : null) : fmtVal(d, kh, true)}</span>${kh !== "pct" ? `<span class="pc ${cls(pct(b, a), .05)}">(${fmtPct(pct(b, a), 2)})</span>` : ""}<span class="lvl">${esc(dugAd(tr, hn))} · <b>${fmtVal(a, kh)}</b> → <b>${fmtVal(b, kh)}</b></span></div>`;
@@ -1010,7 +1010,9 @@ function bddkCard(M, t) {
     th = `<tr><th class="chk"></th><th>Kalem</th>${groups.map(g => `<th><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${gColor(g)};margin-right:6px"></span>${esc(gName(g))}<br><span style="font-weight:400;color:var(--muted)">${dShort(M.dates[B])} · değişim</span></th>`).join("")}</tr>`;
     for (const x of vis) {
       const k = nodeKind(M, t, x.n, c), on = chk.includes(x.n.key);
-      body += `<tr class="row lrow${on ? " sel" : ""}${x.depth === 0 ? " root" : ""}" data-t="${t.key}" data-n="${esc(x.n.key)}"><td class="chk"><input type="checkbox" ${on ? "checked" : ""} aria-label="Grafiğe ekle"></td>${nameCell(x)}${groups.map(g => { const a = V(x.n, g, A), b = V(x.n, g, B); const dvv = k === "pct" ? (ok(a) && ok(b) ? (b - a) * 100 : null) : pct(b, a); return `<td>${fmtVal(b, k)}<span class="sm ${cls(dvv, k === "pct" ? .5 : .05)}">${ok(b) ? (k === "pct" ? fmtBp(dvv) : fmtPct(dvv)) : ""}</span></td>`; }).join("")}</tr>`;
+      body += `<tr class="row lrow${on ? " sel" : ""}${x.depth === 0 ? " root" : ""}" data-t="${t.key}" data-n="${esc(x.n.key)}"><td class="chk"><input type="checkbox" ${on ? "checked" : ""} aria-label="Grafiğe ekle"></td>${nameCell(x)}${groups.map(g => { const a = V(x.n, g, A), b = V(x.n, g, B); const dvv = k === "pct" ? (ok(a) && ok(b) ? (b - a) * 100 : null) : pct(b, a); if (!vd && oranAcik(M, t) && oranEs(M, t)[x.n.key]) { const oa = oranVal(M, t, x.n, g, c, A), ob = oranVal(M, t, x.n, g, c, B), od = ok(oa) && ok(ob) ? ob - oa : null;
+          return `<td title="${fmtVal(b, k)}">${fmtOr(oa)} → <b>${fmtOr(ob)}</b><span class="sm ${clsOr(M, t, x.n, od)}">${fmtOrD(od)}</span></td>`; }
+        return `<td>${fmtVal(b, k)}<span class="sm ${cls(dvv, k === "pct" ? .5 : .05)}">${ok(b) ? (k === "pct" ? fmtBp(dvv) : fmtPct(dvv)) : ""}</span></td>`; }).join("")}</tr>`;
     }
   }
   // grafiğe gömülü kontroller (durum ortak: S.bA/S.bB/S.bGroups/S.bCur)
@@ -1018,7 +1020,7 @@ function bddkCard(M, t) {
   const quick = QUICK[M.freq].map(([l, k, q]) => { const i = idxBack(M.dates, B, k, q); const avail = i < B && (k === "ytd" || k === "all" || Math.abs((toTime(M.dates[B]) - toTime(M.dates[i])) / 864e5 - (k === "w" ? q * 7 : q * 30.4)) < (k === "w" ? 8 : 20)); return `<button class="chip" data-bq="${i}" aria-pressed="${i === A}"${avail ? "" : " disabled style=\"opacity:.4;cursor:default\""}>${l}</button>`; }).join("");
   const veri = !!S.bVeri;
   const gchip = g => { let val = "", cl = "";
-    if (orM) { const a = OR(g.key, A), b = OR(g.key, B), d = ok(a) && ok(b) ? b - a : null; val = `${fmtOr(b)} · ${fmtOrD(d)}`; cl = clsOr(M, t, hn, d); }
+    if (orM) { const a = OR(g.key, A), b = OR(g.key, B), d = ok(a) && ok(b) ? b - a : null; val = `${fmtOr(a)} → ${fmtOr(b)} · ${fmtOrD(d)}`; cl = clsOr(M, t, hn, d); }
     else { const a = V(hn, g.key, A), b = V(hn, g.key, B);
       if (kh === "pct") { const d = ok(a) && ok(b) ? (b - a) * 100 : null; val = ok(d) ? fmtBp(d) : "—"; cl = cls(d, .5); }
       else { const d = ok(a) && ok(b) ? b - a : null, p = pct(b, a); val = ok(d) ? `${fmtVal(d, kh, true)} · ${fmtPct(p, 2)}` : "—"; cl = cls(d, 1e-9); } }
@@ -1104,7 +1106,8 @@ function drawCardChart(M, t) {
       series.push({ name, color: mg ? gColor(g) : mc ? cssVar(CURC[cu]) || pal[ci] : pal[ri % 8], dash: mg ? DASH[(mc ? ci : ri) % 4] : mc ? DASH[ri % 4] : false,
         data: idx.map(i => [M.dates[i], oranVal(M, t, n, g, cc, i), toTime(M.dates[i])]) }); })));
     series = series.slice(0, 8);
-    sub.textContent = series.length ? "Takipteki alacak oranı = takipteki / (canlı kredi + takipteki), aynı kredi türü ve para birimi · Karşılık = özel karşılık / takipteki" : "";
+    sub.textContent = series.length ? "Takipteki alacak oranı = takipteki alacak stoku / (canlı kredi stoku + takipteki alacak stoku), aynı tarih, kredi türü ve para birimi · Karşılık = özel karşılık / takipteki"
+      + (cl.some(([cu]) => cu === "YP") ? " · YP'de takipteki alacak çok küçük (sektör ~12 mr TL), oran %0,1 civarı: anlamlı oran Toplam veya TP'de" : "") : "";
     if (!series.length) { el.innerHTML = '<div class="empty">Oran için yukarıdaki kredi türlerinden birini seçin.</div>'; return; }
     lineChart(el, { series, height: 340, yFmt: v => nf(2).format(v), gapDays: M.freq === "w" ? 15 : 0, unit: "%" });
     return;
