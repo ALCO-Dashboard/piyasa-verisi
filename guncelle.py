@@ -35,6 +35,25 @@ SITE = "site"
 OTURUM = requests.Session()
 
 
+
+def _pys_anahtar(ad):
+    """PYŞ adı karşılaştırma anahtarı: boşluk, I/İ ve Türkçe harf farkları ile sondaki PORTFÖY yok sayılır."""
+    a = re.sub(r"\s+", " ", str(ad)).strip().upper().translate(str.maketrans("İŞĞÜÖÇ", "ISGUOC"))
+    return re.sub(r"[^A-Z0-9]", "", re.sub(r"\s*PORTF[OÖ]Y$", "", a))
+
+
+def pys_birlestir(meta, tip):
+    """Aynı şirketin farklı yazılışlarını (RE-PIE / RE-PIE  PORTFÖY, TRIVE / TRİVE, AZİMUT / AZİMUT PORTFÖY, HSBC / HSBC PORTFÖY)
+    tek ada indirir: en çok fonda geçen yazılış (yatırım fonu / BYF'de PORTFÖY ile bitenler öncelikli)."""
+    say = {}
+    for m in meta:
+        ad = re.sub(r"\s+", " ", m[4]).strip()
+        say.setdefault(_pys_anahtar(ad), {}).setdefault(ad, 0)
+        say[_pys_anahtar(ad)][ad] += 1
+    kanon = {k: max(v, key=lambda a: (tip == "EMK" or a.endswith("PORTFÖY"), v[a], a)) for k, v in say.items()}
+    for m in meta:
+        m[4] = kanon[_pys_anahtar(m[4])]
+
 def log(*a):
     print(*a, flush=True)
 
@@ -427,6 +446,7 @@ def sayfa_verisi(depo, kategoriler):
             if tip == "EMK":
                 satir.append(oks)
             meta.append(satir); V.append(v); P.append(p); K.append(k)
+        pys_birlestir(meta, tip)
         sira = {m[0]: i for i, m in enumerate(meta)}
         anahtar, kix, pd_gun, pd_veri = [], {}, [], []
         for d in sorted(depo["pd"][tip]):
