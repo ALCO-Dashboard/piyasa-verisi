@@ -86,9 +86,9 @@ class Getir:
             time.sleep(k)
         self.son = time.time()
 
-    def al(self, url, js=False):
+    def al(self, url, js=False, taze=False):
         a = (url, js)
-        if a in self.onbellek:
+        if a in self.onbellek and not taze:
             return self.onbellek[a]
         self._bekle()
         if not js:
@@ -131,15 +131,18 @@ def oku(tur, tanim, onceki, getir, bugun):
     ok = okuyucu.OKU.get(u["id"])
     hata = None
     if ok and u.get("url"):
-        try:
-            sonuc = ok["f"](getir.al(ok.get("url") or u["url"], ok.get("js", False)), u)
-            if not sonuc:
-                raise ValueError("sayfada oran bulunamadı")
-            u.update(sonuc); u.update(durum="ok", okuma=bugun, kaynak="banka sitesi", hata=None)
-            return u
-        except Exception as e:
-            hata = f"{type(e).__name__}: {str(e)[:160]}"
-            log(f"   {u['id']}: {hata}")
+        for deneme in (1, 2):                  # zaman aşımı / yarım yüklenen sayfa: 15 sn sonra bir kez daha
+            try:
+                sonuc = ok["f"](getir.al(ok.get("url") or u["url"], ok.get("js", False), taze=deneme > 1), u)
+                if not sonuc:
+                    raise ValueError("sayfada oran bulunamadı")
+                u.update(sonuc); u.update(durum="ok", okuma=bugun, kaynak="banka sitesi", hata=None)
+                return u
+            except Exception as e:
+                hata = f"{type(e).__name__}: {str(e)[:160]}"
+                log(f"   {u['id']} (deneme {deneme}): {hata}")
+                if deneme == 1:
+                    time.sleep(15)
     elif u.get("url"):
         hata = "otomatik okuyucu yok"
     else:

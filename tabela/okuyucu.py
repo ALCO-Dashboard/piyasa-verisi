@@ -114,12 +114,13 @@ def ziraatdinamik(t, u):
 
 def ing_turuncu(t, u):
     d = duz(t)
-    yeni = oran(ara(r"%(\d+(?:,\d+)?)['’]?(?:ye|ya|e|a) varan Kampanya Faiz Oran", d).group(1))
-    hg = oran(ara(r"Hoş Geldin Faizi oranları; TL['’]de %(\d+(?:,\d+)?)", d).group(1))
+    yeni = oran(ara(r"%(\d+(?:,\d+)?)['’]?(?:ye|ya|e|a) varan (?:güncel )?(?:Kampanya )?Faiz", d).group(1))
+    m = re.search(r"Hoş Geldin Faizi oranları; TL['’]de %(\d+(?:,\d+)?)", d)
+    hg = oran(m.group(1)) if m else None
     K = copy.deepcopy(u["kademeler"]); ilk = dict(K["oran"][0]["oranlar"])
     for k in K["oran"]:
         for ad, v in (("ING Mobil'den yeni müşteri", yeni), ("Hoş geldin", hg)):
-            if ad in k["oranlar"] and k["oranlar"][ad] == ilk.get(ad):
+            if v is not None and ad in k["oranlar"] and k["oranlar"][ad] == ilk.get(ad):
                 k["oranlar"][ad] = v
     return {"kademeler": K}
 
