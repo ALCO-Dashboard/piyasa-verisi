@@ -4,14 +4,14 @@ permissions: { contents: write }
 jobs:
   d:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
-      - run: pip install requests playwright && python -m playwright install --with-deps chromium
-      - run: python probe.py
+      - run: pip install requests beautifulsoup4 lxml playwright && python -m playwright install --with-deps chromium
+      - run: mkdir -p site && time python tabela/guncelle.py --site site
       - if: always()
         run: |
-          cd out && git init -q && git checkout -q -b tabela-deneme-veri && git add -A
-          git -c user.name=bot -c user.email=bot@x commit -qm veri && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" tabela-deneme-veri
+          cd site && git init -q && git checkout -q -b tabela-deneme-veri2 && git add -A
+          git -c user.name=bot -c user.email=bot@x commit -qm veri && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" tabela-deneme-veri2
