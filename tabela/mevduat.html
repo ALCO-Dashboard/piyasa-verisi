@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mevduat · ALCO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --page:#f4f5f7; --surface:#ffffff; --surface-2:#f8f8f6; --ink:#1a1d26; --ink-2:#4f4e4a; --muted:#85837d;
+  --grid:#e7e6e0; --axis:#c3c2b7; --line:rgba(11,11,11,.10); --accent:#c8102e; --accent-wash:#fdecee;
+  --up:#0b7a0b; --down:#c62828; --warn:#b26b00; --up-wash:#e7f4e7; --down-wash:#fbe9e9; --warn-wash:#fdf1dc;
+  --c1:#2a78d6; --c2:#eb6834; --c3:#1baf7a; --c4:#eda100; --c5:#e87ba4; --c6:#6250d6; --c7:#008300;
+  --mono:"DM Mono","SF Mono",ui-monospace,Menlo,monospace; --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark; --page:#0f1012; --surface:#1a1a19; --surface-2:#222220; --ink:#f0efec; --ink-2:#c3c2b7; --muted:#8f8d86;
+  --grid:#2c2c2a; --axis:#3d3d3a; --line:rgba(255,255,255,.10); --accent:#f0525f; --accent-wash:#3a171b;
+  --up:#3fbf3f; --down:#ef6b6b; --warn:#e0a030; --up-wash:#16301a; --down-wash:#3a1a1a; --warn-wash:#3a2a10;
+  --c1:#3987e5; --c2:#d95926; --c3:#199e70; --c4:#c98500; --c5:#d55181; --c6:#9085e9; --c7:#1f9a1f;}}
+:root[data-theme="dark"]{
+  color-scheme:dark; --page:#0f1012; --surface:#1a1a19; --surface-2:#222220; --ink:#f0efec; --ink-2:#c3c2b7; --muted:#8f8d86;
+  --grid:#2c2c2a; --axis:#3d3d3a; --line:rgba(255,255,255,.10); --accent:#f0525f; --accent-wash:#3a171b;
+  --up:#3fbf3f; --down:#ef6b6b; --warn:#e0a030; --up-wash:#16301a; --down-wash:#3a1a1a; --warn-wash:#3a2a10;
+  --c1:#3987e5; --c2:#d95926; --c3:#199e70; --c4:#c98500; --c5:#d55181; --c6:#9085e9; --c7:#1f9a1f;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+.wrap{max-width:1500px;margin:0 auto;padding-inline:16px}
+.top .wrap{padding-block:20px 0}
+main.wrap{padding-block:16px 48px}
+h2.sec{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:24px 0 10px;display:flex;align-items:center;gap:10px}
+h2.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
+.cardhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+.cardhead h3{margin:0;font-size:15px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.cardhead .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:var(--surface);padding:6px 12px;font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;cursor:pointer;font-size:13px;line-height:1.2;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-wash);font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.hidden{display:none!important}
+#gate{padding:60px 16px;text-align:center;color:var(--muted)}
+.note{font-size:12.5px;color:var(--muted)}
+
+.bas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.bas small{font-size:12px;color:var(--muted)}
+.subtabs{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.subtabs button{border:0;background:none;padding:9px 20px;font-weight:600;font-size:14px;color:var(--ink-2);cursor:pointer}
+.subtabs button+button{border-left:1px solid var(--line)}
+.subtabs button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.bas .sag{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tw{overflow-x:auto}
+.bt{width:100%;border-collapse:collapse;font-size:13.5px}
+.bt th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.bt th.g{text-align:center;color:var(--ink-2);border-bottom:2px solid var(--gc,var(--line))}
+.bt th:first-child,.bt td:first-child{text-align:left}
+.bt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono);white-space:nowrap}
+.bt td:first-child{font-family:var(--sans);white-space:normal;min-width:150px}
+.bt td.p{color:var(--up)}.bt td.n{color:var(--down)}
+.bt td.bl,.bt th.bl{border-left:1px solid var(--line)}
+.bt tr.ozel td{background:var(--surface-2)}
+.bt td small{display:block;font-family:var(--sans);font-size:11px;color:var(--muted)}
+.chart{position:relative;margin-top:12px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.axis text{font-family:var(--mono);font-size:10.5px;fill:var(--muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.detay{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:999px;padding:5px 12px;font:600 12.5px var(--sans,inherit);cursor:pointer;white-space:nowrap;align-self:flex-start}.detay:hover{border-color:var(--accent)}
+.src{font-size:12px;color:var(--muted);margin-top:18px;line-height:1.6}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:6px}
+.ctl .lbl{font-size:12px;color:var(--muted)}
+.yol{font-size:12.5px;color:var(--ink-2);line-height:1.6;margin-top:10px}
+.yol b{color:var(--ink)}
+@media print{.tip{display:none!important}.card{break-inside:avoid}}
+.filt{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px 18px;margin:8px 0 6px}
+.filt>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.filt .orta{justify-self:center}.filt .sag{justify-self:end}
+@media (max-width:980px){.filt{grid-template-columns:1fr}.filt .orta,.filt .sag{justify-self:start}}
+.gw{position:relative}.gw .gos{position:absolute;top:0;right:0;z-index:2}
+.galt{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.galt .legend{margin-top:6px}
+#veriKutu{margin-top:10px}
+details.ac{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+details.ac>summary{list-style:none;display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:999px;padding:5px 12px;font:600 12.5px var(--sans);cursor:pointer}
+details.ac>summary::-webkit-details-marker{display:none}
+details.ac>summary::after{content:" ▾"}details.ac[open]>summary::after{content:" ▴"}
+details.ac>summary:hover{border-color:var(--accent)}
+details.ac>div{margin-top:10px}
+.cardhead .tsec{margin-left:auto}
+.filt .lbl,.tsec .lbl{font-size:12px;color:var(--muted)}
+.grafikler{display:grid;gap:8px}
+.tsec{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tsec select{font:500 13px var(--sans);padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.tsec .chip[disabled]{opacity:.45;cursor:default}
+.vsec{margin:18px 0 10px}
+#vVade button[disabled]{opacity:.4;cursor:default}
+#gTut button[disabled]{cursor:default;opacity:1}
+.ctl .grp{display:inline-flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.alco-ic main.wrap{padding-left:0;padding-right:0}
+/* sunum: grafik + açıklama tek parça; başlık satırı yalnız sunumda görünür */
+.gsun .gbas{display:none;font:600 13px var(--sans);color:var(--ink);margin:0 0 4px}
+.ss-izole .gsun .gbas{display:block}
+</style>
+</head>
+<body>
+<div id="alcoTop"></div><script src="../ortak/ust.js" data-page="tabela" data-root="../"></script>
+<script>try { if (new URLSearchParams(location.search).get("sunum")) document.documentElement.classList.add("ss-izole"); } catch (e) {}</script>
+<script>
+// Oran sekmeleri (Mevduat, Kredi) ve Özet kartı için ortak parçalar: biçimleyiciler, Katılım / Mevduat / Kamu
+// grupları (çoklu seçim), birleşik çizgi grafik (ortak ölçek, ortalama çizgileri), tarih karşılaştırma tablosu,
+// günlük arşiv okuyucu ve gruplu ayrıntı tablosu. Sayfalar CSS değişkenlerini (ozet/sayfa.html ile aynı) tanımlar.
+(function () {
+  const AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const nf = (v, d = 1) => v == null || isNaN(v) ? "—" : (v < 0 ? "−" : "") + Math.abs(v).toLocaleString("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const yz = (v, d = 2) => v == null || isNaN(v) ? "—" : "%" + nf(v, d);
+  const puan = (v, d = 2) => v == null || isNaN(v) ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + nf(Math.abs(v), d);
+  const tl = v => v == null ? "—" : v >= 1e6 ? nf(v / 1e6, v % 1e6 ? 2 : 0) + " mio" : v >= 1e3 ? nf(v / 1e3, 0) + " bin" : nf(v, 0);
+  const gk = d => d ? `${+d.slice(8, 10)} ${AY[+d.slice(5, 7) - 1].slice(0, 3)}${d.slice(0, 4) !== String(new Date().getFullYear()) ? " " + d.slice(0, 4) : ""}` : "";
+  const ort = a => { a = a.filter(v => v != null && !isNaN(v)); return a.length ? a.reduce((x, y) => x + y, 0) / a.length : null; };
+  // Grup renkleri: Katılım yeşil, Mevduat mavi, Kamu kırmızı (her yerde aynı)
+  const GRUP = [["katilim", "Katılım", "--g-kat"], ["mevduat", "Mevduat", "--g-mev"], ["kamu", "Kamu", "--g-kam"]];
+  const grup = u => u.tur === "katilim" ? "katilim" : u.grup === "kamu" ? "kamu" : "mevduat";
+  const renk = g => (GRUP.find(z => z[0] === g) || GRUP[1])[2];
+  const DUR = { ok: ["ok", "sitede okundu"], eski: ["eski", "son okuma"], elle: ["elle", "elle girildi"], yok: ["yok", "veri yok"] };
+  const durum = u => { const [c, t] = DUR[u.durum] || ["", u.durum || ""]; return `<span class="dur ${c}" title="${esc(u.kaynak || "")}${u.hata ? " · " + esc(u.hata) : ""}">${t}${u.okuma && u.durum !== "ok" ? " " + gk(u.okuma) : ""}</span>`; };
+  const kurum = u => `${esc(u.kurum)}<small>${esc(u.urun)}${u.url ? ` · <a class="u" href="${esc(u.url)}" target="_blank" rel="noopener">sayfa ↗</a>` : ""}</small>`;
+  const kisa = s => s.replace(/ Bankası$| Bank$/, "").replace("Türkiye Finans", "T. Finans").replace("ON Dijital (Burgan)", "ON Dijital");
+  // aynı kurumun birden çok ürünü varsa ürün adının ilk kelimesi eklenir
+  const adlar = L => L.map(x => kisa(x.u.kurum) + (L.filter(y => y.u.kurum === x.u.kurum).length > 1 ? " · " + x.u.urun.split(/[ (]/)[0] : ""));
+
+  const css = `
+:root{--g-kat:#1baf7a;--g-mev:#2a78d6;--g-kam:#d62839}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g-kat:#25c28a;--g-mev:#4a93ec;--g-kam:#ef5b6a}}
+:root[data-theme="dark"]{--g-kat:#25c28a;--g-mev:#4a93ec;--g-kam:#ef5b6a}
+.oc{position:relative;min-height:280px}.oc svg{display:block;overflow:visible}
+.oc .ort{font:600 11px var(--sans);fill:var(--ink)}.oc .bl{font:11px var(--sans);fill:var(--ink-2)}.oc .gl{font:600 11px var(--sans)}
+.oc .vl{font:10.5px var(--mono)}.oc .bas{font:600 12.5px var(--sans);fill:var(--ink)}
+.oc .tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;max-width:280px;z-index:5;line-height:1.45}
+.gsec{display:inline-flex;gap:6px;flex-wrap:wrap}
+.gsec button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:6px 13px;font:600 13px var(--sans);cursor:pointer}
+.gsec button i{width:10px;height:10px;border-radius:50%;background:var(--c);opacity:.35}
+.gsec button[aria-pressed="true"]{border-color:var(--c);color:var(--ink);background:color-mix(in srgb,var(--c) 12%,var(--surface))}
+.gsec button[aria-pressed="true"] i{opacity:1}
+.gsec button small{font-weight:400;color:var(--muted)}
+.ot td .k{display:block;font-family:var(--sans);font-size:11px;color:var(--muted);white-space:normal;max-width:240px}
+.ot td.kos{font-family:var(--sans);white-space:normal;font-size:12px;color:var(--ink-2);text-align:left;min-width:170px;max-width:300px}
+.ot th.l{text-align:left}.ot th.sec,.ot td.sec{background:var(--accent-wash)}
+.ot td.ef{font-weight:600;color:var(--ink)}
+.ot tr.grp td{background:var(--surface-2);font:600 12px var(--sans);color:var(--ink);text-align:left;letter-spacing:.01em}
+.ot tr.grp td i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.ot tr.grp td span{font-weight:400;color:var(--muted);margin-left:8px}
+.ot tr.gort td{font-size:12px;color:var(--muted);border-bottom:2px solid var(--line)}
+.ot td.ust{color:var(--up)}.ot td.alt{color:var(--muted)}
+.ot a.u{color:var(--muted);text-decoration:none;font-size:11px}.ot a.u:hover{color:var(--accent)}
+.kt th{white-space:nowrap;font-size:11.5px}.kt th i{display:block;height:3px;border-radius:2px;margin-top:4px;background:var(--c)}
+.kt td:first-child,.kt th:first-child{text-align:left;font-family:var(--sans);position:sticky;left:0;background:var(--surface);z-index:1;white-space:nowrap}
+.kt tr.fark td{font-weight:600;border-top:2px solid var(--line)}.kt td.art{color:var(--up)}.kt td.dus{color:var(--down)}
+.kt th.o,.kt td.o{background:var(--surface-2)}
+.dur{display:inline-block;font:600 10.5px var(--sans);letter-spacing:.02em;padding:1px 6px;border-radius:999px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.dur.ok{background:var(--up-wash);color:var(--up)}.dur.eski{background:var(--warn-wash);color:var(--warn)}.dur.elle{background:var(--surface-2);color:var(--ink-2)}.dur.yok{background:var(--down-wash);color:var(--down)}
+.etk{display:inline-block;font:600 10px var(--sans);padding:1px 5px;border-radius:4px;background:var(--surface-2);color:var(--ink-2);margin-left:4px;vertical-align:1px}
+.etk.yeni{background:var(--warn-wash);color:var(--warn)}`;
+  document.head.appendChild(Object.assign(document.createElement("style"), { textContent: css }));
+
+  // ---- grup seçici (çoklu): sayfa Set'i tutar; en az bir grup seçili kalır
+  const grupDugmeleri = (sec, say = {}) => GRUP.map(([g, ad, c]) => `<button type="button" data-grup="${g}" aria-pressed="${sec.has(g)}" style="--c:var(${c})"><i></i>${ad}${say[g] != null ? ` <small>${say[g]}</small>` : ""}</button>`).join("");
+  const grupTikla = (sec, g) => { if (sec.has(g)) { if (sec.size > 1) sec.delete(g); } else sec.add(g); };
+
+  // ---- ortak Y ölçeği (iki grafik aynı eksende karşılaştırılsın)
+  function olcek(degerler) {
+    const v = degerler.filter(x => x != null && !isNaN(x)); if (!v.length) return null;
+    const enb = Math.max(...v), enk = Math.min(...v), ar = Math.max(enb - enk, enb * .08);
+    const adim = ar <= 1.5 ? .25 : ar <= 4 ? .5 : ar <= 8 ? 1 : ar <= 20 ? 2 : ar <= 50 ? 5 : 10;
+    return { adim, mn: Math.max(0, Math.floor((enk - adim * .5) / adim) * adim), mx: Math.ceil((enb + adim * .5) / adim) * adim };
+  }
+
+  // ---- birleşik çizgi grafik
+  // P: [{ad, g, deger, tip(html)}]. Seçili gruplar tek çizgide birleşir, büyükten küçüğe dizilir; nokta rengi grubu gösterir.
+  // o: {etiket, baslik, olcek, ondalik, sira (ad dizisi: sabit sıra), legend: false}
+  function grafik(box, leg, P0, o = {}) {
+    let P = P0.filter(x => x.deger != null && !isNaN(x.deger));
+    if (o.sira) { const ix = new Map(o.sira.map((a, i) => [a, i])); P = P.filter(p => ix.has(p.ad)).sort((a, b) => ix.get(a.ad) - ix.get(b.ad)); }
+    else P = P.sort((a, b) => b.deger - a.deger);
+    const d = o.ondalik ?? 2;
+    if (!P.length) { box.innerHTML = `${o.baslik ? `<div class="note" style="font-weight:600;color:var(--ink)">${esc(o.baslik)}</div>` : ""}<div class="note" style="padding:40px 0;text-align:center">Bu seçimde gösterilecek oran yok.</div>`; if (leg) leg.innerHTML = ""; return null; }
+    const w = Math.max(320, box.clientWidth || 900), dar = w < 640, ust = o.ust ? o.ust + (o.baslik ? 22 : 0) : (o.baslik ? 42 : 22), h = 278 + ust, m = { l: 38, r: dar ? 8 : 104, t: ust, b: 80 };   // ust: grafiğin içindeki düğmeler için boşluk   // ust: grafiğin içindeki düğmeler için boşluk
+    m.l = Math.max(38, Math.min(120, Math.round(P[0].ad.length * 5.6 * .77 - (w - 140) / P.length / 2 + 14)));
+    const iw = w - m.l - m.r, ih = h - m.t - m.b;
+    const O = o.olcek || olcek(P.map(p => p.deger)), Y = v => m.t + ih - (v - O.mn) / (O.mx - O.mn) * ih;
+    const bw = iw / P.length, X = P.map((p, i) => m.l + bw * (i + .5));
+    const av = ort(P.map(p => p.deger)), gs = GRUP.filter(([g]) => P.some(p => p.g === g)), tek = gs.length === 1;
+    let svg = o.baslik ? `<text class="bas" x="${m.l}" y="${o.ust ? o.ust + 8 : 14}">${esc(o.baslik)}</text>` : "";
+    for (let v = O.mn; v <= O.mx + 1e-9; v += O.adim) svg += `<line x1="${m.l}" x2="${m.l + iw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${nf(v, O.adim < 1 ? 2 : 0)}</text>`;
+    if (!tek) gs.forEach(([g, ad, c]) => {                  // grup ortalamaları (birden çok grup seçiliyse)
+      const ga = ort(P.filter(p => p.g === g).map(p => p.deger));
+      svg += `<line x1="${m.l}" x2="${m.l + iw}" y1="${Y(ga)}" y2="${Y(ga)}" stroke="var(${c})" stroke-width="1.3" stroke-dasharray="2 3" opacity=".85"/>`;
+    });
+    svg += `<line x1="${m.l}" x2="${m.l + iw}" y1="${Y(av)}" y2="${Y(av)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+    svg += `<polyline points="${P.map((p, i) => `${X[i]},${Y(p.deger)}`).join(" ")}" fill="none" stroke="${tek ? `var(${gs[0][2]})` : "var(--axis)"}" stroke-width="${tek ? 2.2 : 1.8}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    P.forEach((p, i) => {
+      const y = Y(p.deger), c = renk(p.g), ustte = p.deger >= av;
+      svg += `<circle cx="${X[i]}" cy="${y}" r="5" fill="${ustte ? `var(${c})` : "var(--surface)"}" stroke="var(${c})" stroke-width="2.2"/>`;
+      const ly = Math.abs(Y(av) - (y - 10)) < 8 ? y + 18 : y - 10;
+      if (bw > 26) svg += `<text class="vl" x="${X[i]}" y="${ly}" text-anchor="middle" paint-order="stroke" stroke="var(--surface)" stroke-width="3" style="fill:var(--ink)">${nf(p.deger, d > 1 && p.deger >= 10 ? 1 : d)}</text>`;
+      svg += `<text class="bl" transform="translate(${X[i]},${m.t + ih + 12}) rotate(-40)" text-anchor="end">${esc(p.ad)}</text>`;
+      svg += `<rect class="b" data-i="${i}" x="${X[i] - bw / 2}" y="${m.t}" width="${bw}" height="${ih}" fill="transparent"/>`;
+    });
+    svg += dar ? `<text class="ort" x="${m.l + iw}" y="${Y(av) - 5}" text-anchor="end" paint-order="stroke" stroke="var(--surface)" stroke-width="3">Ortalama %${nf(av, d)}</text>`
+      : `<text class="ort" x="${m.l + iw + 6}" y="${Y(av) + 4}">Ortalama %${nf(av, d)}</text>`;
+    box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(o.baslik || o.etiket || "Oran")} çizgi grafiği"><g class="axis">${svg}</g></svg><div class="tip"></div>`;
+    if (leg) leg.innerHTML = gs.map(([g, ad, c]) => `<span><i style="background:var(${c})"></i>${ad} · ort. %${nf(ort(P.filter(p => p.g === g).map(p => p.deger)), d)} (${P.filter(p => p.g === g).length})</span>`).join("")
+      + `<span><i style="background:none;border-top:2px dashed var(--ink);height:0;width:16px"></i>Ortalama${tek ? "" : " (renkli noktalı: grup ortalamaları)"} · dolu nokta ortalamanın üstünde, boş nokta altında</span>`;
+    const tip = box.querySelector(".tip");
+    box.querySelector("svg").addEventListener("mouseover", e => {
+      const el = e.target.closest("rect.b"); if (!el) return;
+      const i = +el.dataset.i, p = P[i];
+      tip.innerHTML = p.tip + `<br><span style="color:var(--muted)">Ortalamadan ${puan(p.deger - av)} puan</span>`;
+      tip.style.display = "block";
+      const tw = tip.offsetWidth;
+      tip.style.left = Math.min(Math.max(X[i] - tw / 2, 0), w - tw) + "px"; tip.style.top = Math.max(Y(p.deger) - tip.offsetHeight - 14, 0) + "px";
+    });
+    box.querySelector("svg").addEventListener("mouseleave", () => tip.style.display = "none");
+    return { ortalama: av, sira: P.map(p => p.ad) };
+  }
+
+  // ---- tarih karşılaştırma tablosu: sütunlar bankalar, satırlar güncel / seçili tarih / fark
+  // K: [{ad, g}], S: [{ad, v: [..]}], fark: true → son iki satırın farkı (puan) eklenir
+  function karsilastirma(K0, S0, fark) {
+    const tut = K0.map((_, i) => S0.some(s => s.v[i] != null));          // hiç değeri olmayan banka sütunu atılır
+    const K = K0.filter((_, i) => tut[i]), S = S0.map(s => ({ ad: s.ad, v: s.v.filter((_, i) => tut[i]) }));
+    const sinif = (x, f) => f && x != null ? (x > 0 ? "art" : x < 0 ? "dus" : "") : "";
+    // Ortalama sütunu ilk sırada: çok banka seçiliyken kaydırmadan görünsün
+    const satir = (ad, v, o, cls = "", f = false) => `<tr class="${cls}"><td>${ad}</td><td class="o ${sinif(o, f)}">${f ? puan(o) : yz(o)}</td>${v.map(x => `<td class="${sinif(x, f)}">${f ? puan(x) : yz(x)}</td>`).join("")}</tr>`;
+    const rows = S.map(s => satir(esc(s.ad), s.v, ort(s.v)));
+    if (fark && S.length === 2) {
+      const f = S[0].v.map((x, i) => x != null && S[1].v[i] != null ? x - S[1].v[i] : null);
+      const a0 = ort(S[0].v), a1 = ort(S[1].v);
+      rows.push(satir("Fark (puan)", f, a0 != null && a1 != null ? a0 - a1 : null, "fark", true));
+    }
+    return `<table class="bt kt"><thead><tr><th></th><th class="o">Ortalama</th>${K.map(k => `<th style="--c:var(${renk(k.g)})">${esc(k.ad)}<i></i></th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>`;
+  }
+
+  // ---- günlük arşiv: data/arsiv.json (tarih listesi) + data/arsiv/<tarih>.json; tek dosya sürümünde window.ARSIV gömülü
+  function arsiv(kok) {
+    const gom = window.ARSIV && window.ARSIV[kok], ON = new Map();
+    return {
+      liste: () => gom ? Promise.resolve(Object.keys(gom).sort().reverse())
+        : fetch(`data/arsiv/${kok}.json?t=${Date.now()}`, { cache: "no-store" }).then(r => r.ok ? r.json() : { tarihler: [] }).then(j => j.tarihler || []).catch(() => []),
+      al: t => {
+        if (gom) return Promise.resolve(gom[t] || null);
+        if (!ON.has(t)) ON.set(t, fetch(`data/arsiv/${kok}/${t}.json`).then(r => r.ok ? r.json() : null).catch(() => null));
+        return ON.get(t);
+      }
+    };
+  }
+  // hedef tarihe en yakın (o gün ya da önceki) kayıt
+  // tol: en fazla kaç gün uzaklıktaki kayıt kabul edilir (1 hafta önce için 1 ay önceki kayıt gösterilmesin)
+  const gunFark = (a, b) => Math.abs((new Date(a + "T12:00:00") - new Date(b + "T12:00:00")) / 864e5);
+  const enYakin = (tarihler, hedef, tol = 3) => {
+    const a = tarihler.find(t => t <= hedef), b = tarihler.slice().reverse().find(t => t > hedef);
+    const ad = a ? gunFark(a, hedef) : 1e9, bd = b ? gunFark(b, hedef) : 1e9;
+    const t = ad <= bd ? a : b; return t && Math.min(ad, bd) <= tol ? t : null;
+  };
+  const gunOnce = (t, n) => { const d = new Date(t + "T12:00:00"); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); };
+
+  // L: [{u, g, deger, ...}], K: [{b: başlık, h: x => hücre html, sec?: bool, sinif?: x => sınıf, d?: x => sayı (grup ortalaması için)}]
+  function tablo(L, K, o = {}) {
+    const av = ort(L.map(x => x.deger));
+    const head = `<tr>${K.map(k => `<th class="${k.l ? "l" : ""}${k.sec ? " sec" : ""}">${k.b}</th>`).join("")}</tr>`;
+    const sir = (a, b) => (b.deger ?? -1e9) - (a.deger ?? -1e9);
+    const body = GRUP.map(([g, ad, c]) => {
+      const G = L.filter(x => x.g === g).sort(sir); if (!G.length) return "";
+      const ga = ort(G.map(x => x.deger));
+      const gort = K.some(k => k.d) ? `<tr class="gort">${K.map((k, i) => {
+        if (i === 0) return `<td>${ad} ortalaması</td>`;
+        if (!k.d) return "<td></td>";
+        const a = ort(G.map(k.d)); return `<td class="${k.sec ? "sec" : ""}">${a == null ? "" : yz(a)}</td>`;
+      }).join("")}</tr>` : "";
+      return `<tr class="grp"><td colspan="${K.length}"><i style="background:var(${c})"></i>${ad}<span>${G.length} ürün · ortalama ${esc(o.etiket || "oran")} ${yz(ga)}</span></td></tr>`
+        + G.map(x => `<tr>${K.map(k => `<td class="${k.sec ? "sec " : ""}${k.sinif ? k.sinif(x, av) : ""}">${k.h(x)}</td>`).join("")}</tr>`).join("") + gort;
+    }).join("");
+    return `<table class="bt ot"><thead>${head}</thead><tbody>${body || `<tr><td colspan="${K.length}">Bu seçimde ürün yok.</td></tr>`}</tbody></table>`;
+  }
+  const ustAlt = (v, av) => v == null || av == null ? "" : v >= av ? "ust" : "alt";
+
+  // yalnız genişlik değişince yeniden çiz (yükseklik değişimi — ör. çerçeve boyu — döngüye sokmasın)
+  function genislikDegisince(fn) {
+    let gw = innerWidth, z;
+    addEventListener("resize", () => { if (innerWidth === gw) return; gw = innerWidth; clearTimeout(z); z = setTimeout(fn, 150); });
+  }
+
+  window.Oran = { AY, esc, nf, yz, puan, tl, gk, ort, GRUP, grup, renk, durum, kurum, kisa, adlar, grafik, olcek, karsilastirma,
+    grupDugmeleri, grupTikla, arsiv, enYakin, gunOnce, tablo, ustAlt, genislikDegisince };
+})();
+
+</script>
+<main class="wrap">
+  <div id="gate">Veriler yükleniyor…</div>
+  <div id="app" class="hidden">
+    <div class="card">
+      <div class="cardhead"><div><h3 id="baslik"></h3><div class="sub" id="sub"></div><div class="sub" id="upd"></div></div>
+        <div class="tsec" role="group" aria-labelledby="tL"><span class="lbl" id="tL">Tarih</span><select id="tSec" aria-label="Karşılaştırılacak tarih"></select><span id="tHizli" class="chips"></span></div></div>
+      <div class="ctl" id="ctlV">
+        <span class="lbl" id="vPL">Para birimi</span><div class="seg" id="vPb" role="group" aria-labelledby="vPL"><button data-v="TRY" aria-pressed="true">TRY</button><button data-v="USD" aria-pressed="false">USD</button><button data-v="EUR" aria-pressed="false">EUR</button></div>
+        <div class="grp"><span class="lbl" id="gTL">Tutar</span><div class="chips" id="gTut" role="group" aria-labelledby="gTL"></div></div>
+        <span class="lbl" id="vVL">Vade</span><div class="seg" id="vVade" role="group" aria-labelledby="vVL"></div>
+      </div>
+      <div class="filt">
+        <div><span class="lbl" id="grL">Banka grubu</span><div class="gsec" id="grup" role="group" aria-labelledby="grL"></div></div>
+        <div class="orta vonly"><span class="lbl" id="vKL">Kanal</span><div class="chips" id="vKanal" role="group" aria-labelledby="vKL"></div></div>
+        <div class="sag vonly"><span class="lbl" id="vML">Müşteri</span><div class="chips" id="vMus" role="group" aria-labelledby="vML"></div></div>
+      </div>
+      <div class="gsun" data-ss-bir><div class="gbas" id="gbas"></div>
+      <div class="grafikler">
+        <div class="gw"><div class="seg gos vonly" id="vGos" role="group" aria-label="Gösterim"><button data-v="basit" aria-pressed="true">Basit</button><button data-v="bilesik" aria-pressed="false">Bileşik</button></div><div class="chart oc" id="c1"></div></div>
+        <div id="k2" class="hidden"><div class="chart oc" id="c2"></div></div>
+      </div>
+      <div class="galt"><div class="legend" id="l1"></div><button class="detay" id="veriBtn" type="button" aria-expanded="false">Veri ▾</button></div></div>
+      <div class="tw hidden" id="veriKutu"></div>
+      <details class="ac" id="ayr"><summary>Ayrıntılar</summary><div class="tw" id="tablo"></div></details>
+      <details class="ac"><summary>Açıklama</summary><div class="yol" id="not"></div></details>
+    </div>
+  </div>
+</main>
+<script>
+const O = window.Oran, { AY, esc, nf, yz, tl, gk, ort, grup, durum, kurum, kisa, adlar, grafik, olcek, karsilastirma, tablo, ustAlt } = O;
+const $ = q => document.querySelector(q);
+const KOVA = { "32": "1 ay (32 gün)", "92": "3 ay (92 gün)", "181": "6 ay (181 gün)", "365": "1 yıl (365 gün)" };
+const KANAL = [["dijital", "Dijital"], ["sube", "Şube"], ["tabela", "Şube tabela"]];
+const MUS = [["mevcut", "Herkese açık"], ["yeni", "Yeni müşteri / hoş geldin"]];
+const GT = [1e6, 2e6, 5e6, 10e6, 25e6], STD = /standart|devam|baz|sonras|liste|tabela/i;
+const S = { veri: false, pb: "TRY", g: "vadeli", vade: location.hash === "#gunluk" ? "gunluk" : "32", gos: "basit", kanal: new Set(["dijital", "sube"]), mus: new Set(["mevcut", "yeni"]),
+  seg: "bireysel", t: null, gruplar: new Set(["katilim", "mevduat", "kamu"]), tarih: null, gorunum: "veri" };
+let KAYNAK = "", D, AR, TARIHLER = [], ESKI = null;          // ESKI: seçili tarihin anlık görüntüsü {tarih, bilesik, urunler (id → kayıt)}
+
+// ---- hesaplar
+// yıllık bileşik eşdeğer: vade sonunda ödenen basit oran r (g gün) → (1 + r·g/365)^(365/g) − 1
+const bes = (r, g) => r == null ? null : (Math.pow(1 + r / 100 * g / 365, 365 / g) - 1) * 100;
+// seçili para biriminin vade kovaları: TRY → secili.vadeler, USD / EUR → secili.doviz[pb]
+const vset = u => S.pb === "TRY" ? ((u.secili || {}).vadeler || {}) : (((u.secili || {}).doviz || {})[S.pb] || {});
+const vdeg = u => { const r = vset(u)[S.vade]; return S.gos === "bilesik" ? bes(r, +S.vade) : r; };
+const pbTutar = () => S.pb === "TRY" ? `${tl(D.tutar || 1e6)} TL` : `${tl((D.tutar_doviz || {})[S.pb] || 25000)} ${S.pb}`;
+const ust = k => k.ust == null ? Infinity : k.ust;
+function kademe(L, t) {
+  let ic = (L || []).filter(k => k.alt <= t && t <= ust(k));
+  if (!ic.length) ic = (L || []).filter(k => k.alt <= t && t < ust(k) + 1);
+  return ic.length ? ic.reduce((a, b) => (ust(b) - b.alt) < (ust(a) - a.alt) ? b : a) : null;
+}
+// iş günü bileşiği: B = o tarihin takvimi (araliklar: ardışık iş günleri arası takvim günleri)
+const bilesik = (r, B) => r == null || !B || !B.araliklar ? r : (B.araliklar.reduce((a, d) => a * (1 + r / 100 * d / 365), 1) - 1) * 365 / B.gun * 100;
+// nihai oran: caride kalan kısım faiz / kâr payı almaz → bileşik × işleyen ÷ toplam
+function hesap(u, t, B, T0) {
+  const K = u.kademeler || {}, r = { pasif: null, oran: null };
+  if (u.pasif_oran != null) r.pasif = t * u.pasif_oran; else { const k = kademe(K.pasif, t); if (k) r.pasif = k.pasif; }
+  const ok = kademe(K.oran, u.oran_tutari === "faizli" && r.pasif != null ? Math.max(t - r.pasif, 0) : t);
+  if (ok) { const e = Object.entries(ok.oranlar), m = e.reduce((a, b) => b[1] > a[1] ? b : a); r.oran = m[1]; r.kolon = m[0];
+    const st = e.find(([k]) => STD.test(k)); if (st && st[0] !== m[0]) r.standart = st[1]; }
+  const s = u.secili || {};
+  if (r.oran == null && s.oran != null) { r.oran = s.oran; r.kolon = s.oran_kolon; r.standart = s.standart; }
+  if (r.pasif == null && s.pasif != null && !(K.pasif || []).length && t === T0) r.pasif = s.pasif;
+  r.bilesik = bilesik(r.oran, B);
+  if (r.bilesik != null && r.pasif != null) r.efektif = r.bilesik * Math.max(t - r.pasif, 0) / t;
+  return r;
+}
+
+// ---- seçime göre ürün listesi; deger(u, kaynak) güncel ya da seçili tarihteki değer
+function liste(kaynak) {          // kaynak: null → güncel, yoksa ESKI
+  const vad = S.g === "vadeli";
+  return D.urunler.filter(u => u.tip === S.g && S.gruplar.has(grup(u))
+      && (vad ? S.kanal.has(u.kanal || "sube") && S.mus.has(u.musteri || "mevcut") && (S.pb === "TRY" || Object.keys(vset(u)).length) : (u.segment || "bireysel") === "bireysel"))
+    .map(u => {
+      const x = kaynak ? kaynak.urunler[u.id] : u;
+      if (!x) return { u, g: grup(u), deger: null };
+      const v = { ...u, ...x };
+      if (vad) return { u, v, g: grup(u), deger: vdeg(v) };
+      const r = hesap(v, S.t, kaynak ? kaynak.bilesik : D.bilesik, kaynak ? kaynak.tutar : D.tutar);
+      return { u, v, r, g: grup(u), deger: r.efektif };
+    });
+}
+
+function ipucu(x) {
+  if (S.g === "vadeli") return `<b>${esc(x.u.kurum)}</b> · ${esc(x.u.urun)}<br>${KOVA[S.vade]}: ${yz(x.deger)}${S.gos === "bilesik" ? ` (ilan ${yz(vset(x.v)[S.vade])})` : ""}`;
+  return `<b>${esc(x.u.kurum)}</b> · ${esc(x.u.urun)}<br>İlan edilen ${yz(x.r.oran)} → bileşik ${yz(x.r.bilesik)}<br>Caride kalan ${tl(x.r.pasif)} · işleyen ${tl(Math.max(S.t - x.r.pasif, 0))}<br><b>Nihai oran ${yz(x.r.efektif)}</b>`;
+}
+
+function render() { render0(); const g = $("#gbas"); if (g) g.textContent = `${$("#baslik").textContent} · ${$("#sub").textContent}`; }
+function render0() {
+  // Vade seçimindeki "Günlük": vadesizde / caride kalan şartlı günlük hesaplar (nihai oran); yalnız TRY
+  if (S.pb !== "TRY" && S.vade === "gunluk") S.vade = "32";
+  S.g = S.vade === "gunluk" ? "gunluk" : "vadeli";
+  const vad = S.g === "vadeli";
+  S.t = S.t || D.tutar || 1e6;
+  document.querySelectorAll(".vonly").forEach(e => e.classList.toggle("hidden", !vad));
+  document.querySelectorAll(".gonly").forEach(e => e.classList.toggle("hidden", vad));
+  document.querySelectorAll("#vPb button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S.pb));
+  $("#vVade").innerHTML = `<button data-v="gunluk" aria-pressed="${!vad}"${S.pb !== "TRY" ? ' disabled title="Günlük hesaplar yalnız TL"' : ""}>Günlük</button>`
+    + Object.entries(KOVA).map(([k, ad]) => `<button data-v="${k}" aria-pressed="${k === S.vade}">${ad}</button>`).join("");
+  $("#gTut").innerHTML = vad
+    ? `<button class="chip" aria-pressed="true" disabled title="Vadeli oranlar bu tutar için bankaların tablolarından okunur">${pbTutar()}</button>`
+    : GT.map(v => `<button class="chip" data-t="${v}" aria-pressed="${v === S.t}">${tl(v)} TL</button>`).join("");
+  if (vad) {
+    document.querySelectorAll("#vGos button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S.gos));
+    $("#vKanal").innerHTML = KANAL.map(([k, ad]) => `<button class="chip" data-v="${k}" aria-pressed="${S.kanal.has(k)}">${ad}</button>`).join("");
+    $("#vMus").innerHTML = MUS.map(([k, ad]) => `<button class="chip" data-v="${k}" aria-pressed="${S.mus.has(k)}">${ad}</button>`).join("");
+  } else {
+
+  }
+  const say = {}; D.urunler.filter(u => u.tip === S.g && (!vad || S.pb === "TRY" || Object.keys(vset(u)).length)).forEach(u => say[grup(u)] = (say[grup(u)] || 0) + 1);
+  $("#grup").innerHTML = O.grupDugmeleri(S.gruplar, say);
+  tarihKontrol();
+
+  const B = D.bilesik || {};
+  $("#baslik").textContent = "Mevduat ve kâr payı oranları";
+  $("#sub").textContent = vad ? `${pbTutar()} · ${KOVA[S.vade]} · ${S.gos === "bilesik" ? "yıllık bileşik eşdeğer" : "ilan edilen yıllık brüt oran"}, stopaj öncesi · katılımda son dağıtılan kâr payı`
+    : `${tl(S.t)} TL · günlük hesaplar · nihai oran (${B.gun || 32} günde ${B.is_gunu || "—"} iş günü bileşik, caride kalan faiz almaz)`;
+
+  const L = liste(null), ad = adlar(L);
+  L.forEach((x, i) => x.ad = ad[i]);
+  const L2 = ESKI ? liste(ESKI) : null;
+  if (L2) L2.forEach((x, i) => x.ad = ad[i]);
+  const P = L.map(x => ({ ad: x.ad, g: x.g, deger: x.deger, tip: ipucu(x) }));
+  const P2 = L2 ? L2.map(x => ({ ad: x.ad, g: x.g, deger: x.deger, tip: x.v ? ipucu(x) : "" })) : null;
+  const sc = olcek(P.concat(P2 || []).map(p => p.deger));
+  const etk = vad ? "Oran" : "Nihai oran";
+  const g1 = grafik($("#c1"), $("#l1"), P, { etiket: etk, olcek: sc, ust: vad ? 46 : 0, baslik: ESKI ? `Güncel · ${gk(D.guncelleme.slice(0, 10))}` : null });
+  $("#k2").classList.toggle("hidden", !ESKI);
+  if (ESKI) grafik($("#c2"), null, P2, { etiket: etk, olcek: sc, sira: g1 && g1.sira, baslik: `${gk(ESKI.tarih)} (seçili tarih)` });
+  $("#veriBtn").textContent = S.veri ? "Veri ▴" : "Veri ▾"; $("#veriBtn").setAttribute("aria-expanded", S.veri);
+  $("#veriKutu").classList.toggle("hidden", !S.veri);
+  {
+    const sir = L.filter(x => x.deger != null).sort((a, b) => b.deger - a.deger).concat(L.filter(x => x.deger == null));
+    const ix = sir.map(x => L.indexOf(x));
+    const satirlar = [{ ad: `Güncel (${gk(D.guncelleme.slice(0, 10))})`, v: ix.map(i => L[i].deger) }];
+    if (L2) satirlar.push({ ad: `${gk(ESKI.tarih)}`, v: ix.map(i => L2[i].deger) });
+    $("#veriKutu").innerHTML = karsilastirma(sir.map(x => ({ ad: x.ad, g: x.g })), satirlar, !!L2);
+  }
+  {
+    const K = vad ? [{ b: "Kurum / ürün", h: x => kurum(x.u) + etiket(x.u) }]
+      .concat(Object.keys(KOVA).map(k => ({ b: KOVA[k].replace(/ \(.*/, ""), sec: k === S.vade, d: x => kv(x.u, k), h: x => yz(kv(x.u, k)), sinif: (x, av) => k === S.vade ? "ef " + ustAlt(x.deger, av) : "" })))
+      .concat([{ b: "Koşul", l: 1, h: x => esc(x.u.not || ""), sinif: () => "kos" }, { b: "Veri", h: x => durum(x.u) }])
+      : [{ b: "Kurum / ürün", h: x => kurum(x.u) },
+        { b: "İlan edilen", h: x => `${yz(x.r.oran)}${x.r.kolon ? `<span class="k">${esc(x.r.kolon)}</span>` : ""}`, d: x => x.r.oran },
+        { b: `Bileşik (${B.gun || 32} gün)`, h: x => yz(x.r.bilesik), d: x => x.r.bilesik },
+        { b: "Vadesizde / caride kalan", h: x => x.r.pasif != null ? tl(x.r.pasif) + `<span class="k">%${nf(x.r.pasif / S.t * 100, 1)}</span>` : "—" },
+        { b: "Faiz / Kâr Payı İşleyen", h: x => x.r.pasif != null ? tl(Math.max(S.t - x.r.pasif, 0)) : "—" },
+        { b: "Nihai oran", sec: true, h: x => yz(x.r.efektif), d: x => x.r.efektif, sinif: (x, av) => "ef " + ustAlt(x.deger, av) },
+        { b: "Devam / standart", h: x => yz(x.r.standart) },
+        { b: "Koşul", l: 1, h: x => esc(x.u.not || ""), sinif: () => "kos" }, { b: "Veri", h: x => durum(x.u) }];
+    $("#tablo").innerHTML = tablo(L, K, { etiket: vad ? KOVA[S.vade].replace(/ \(.*/, "") + " oranı" : "nihai oran" });
+  }
+  $("#not").innerHTML = vad
+    ? `<b>Standart.</b> Tutar ${tl(D.tutar || 1e6)} TL, bireysel, TL; vade kovaları TCMB ağırlıklı ortalama mevduat faizi gruplarıyla aynı (1 / 3 / 6 / 12 ay → 32 / 92 / 181 / 365 gün): sayfadaki tabloda bu günü içeren en dar vade aralığı ve tutarı içeren kademe alınır; tablo dışında kalan tutar için tahmin yapılmaz.
+      Oranlar yıllık brüt basit ve stopaj öncesidir. Yıllık bileşik eşdeğer, farklı vadeleri karşılaştırmak için: (1 + oran × gün/365)<sup>365/gün</sup> − 1.
+      Katılım bankalarında getiri vade başında belli değildir; son dağıtılan yıllık brüt kâr payı gösterilir. "Şube tabela" oranları varsayılan olarak gizlidir. Ortalama, seçili bankaların gösterilen oranlarının basit ortalamasıdır. Basit = ilan edilen yıllık brüt oran; Bileşik = yıllık bileşik eşdeğer.
+      USD / EUR: aynı vade kovaları, ${tl((D.tutar_doviz || {}).USD || 25000)} USD / EUR tutarında; yalnız sayfasında döviz oranı yayımlayan ürünler listelenir (döviz mevduatında stopaj %25).`
+    : `<b>Nihai oran.</b> Bileşik = [Π(1 + oran × gün/365) − 1] × 365/${B.gun || 32}: faiz / kâr payı yalnız iş günlerinde eklenir; ${gk(B.baslangic)}–${gk(B.bitis)} arasında hafta sonları ve resmi tatiller düşüldü (arife iş günü sayıldı).
+      Nihai oran = (işleyen tutar × bileşik + caride kalan × %0) ÷ toplam tutar = bileşik × işleyen ÷ toplam. Çoğu yüksek oran yeni müşteriye ve hoş geldin süresine özeldir (Ayrıntılar → Koşul).`;
+  $("#not").innerHTML += `<br><br><b>Kaynak.</b> ${KAYNAK}<br>Grafikte olmayan ürünler (oran ya da caride kalan tutar bilinmiyor): ${L.filter(x => x.deger == null).map(x => esc(x.ad)).join(", ") || "yok"}.`;
+}
+const kv = (u, k) => { const r = vset(u)[k]; return S.gos === "bilesik" ? bes(r, +k) : r; };
+const etiket = u => (u.musteri === "yeni" ? `<span class="etk yeni">yeni müşteri</span>` : "") + (u.kanal ? `<span class="etk">${{ dijital: "dijital", sube: "şube", tabela: "tabela" }[u.kanal] || esc(u.kanal)}</span>` : "");
+
+// ---- tarih seçimi
+const HIZLI = [[7, "1 hafta önce"], [30, "1 ay önce"], [91, "3 ay önce"], ["yb", "Yıl başı"]];
+function tarihKontrol() {
+  const bugun = (D.guncelleme || "").slice(0, 10), eski = TARIHLER.filter(t => t < bugun);
+  $("#tSec").innerHTML = `<option value="">${eski.length ? "— tarih seçin —" : "Geçmiş kayıt henüz yok (arşiv " + gk(TARIHLER[TARIHLER.length - 1] || bugun) + "'de başladı)"}</option>`
+    + eski.map(t => `<option value="${t}"${t === S.tarih ? " selected" : ""}>${+t.slice(8, 10)} ${AY[+t.slice(5, 7) - 1]} ${t.slice(0, 4)}</option>`).join("");
+  $("#tSec").disabled = !eski.length;
+  $("#tHizli").innerHTML = HIZLI.map(([n, ad]) => { const h = n === "yb" ? bugun.slice(0, 4) + "-01-01" : O.gunOnce(bugun, n), t = O.enYakin(eski, h, n === "yb" ? 10 : Math.max(2, Math.round(n / 4)));
+    return `<button class="chip" data-t="${t || ""}"${t ? "" : " disabled"} aria-pressed="${!!t && t === S.tarih}" title="${t ? gk(t) + " kaydı" : "bu tarih için kayıt yok"}">${ad}</button>`; }).join("")
+    + (S.tarih ? `<button class="chip" data-t="">Karşılaştırmayı kaldır</button>` : "");
+}
+function tarihSec(t) {
+  S.tarih = t || null;
+  if (!S.tarih) { ESKI = null; render(); return; }
+  S.veri = true;                                     // tarih seçilince fark tablosu açılır
+  AR.al(S.tarih).then(j => {
+    if (!j || S.tarih !== t) return;
+    ESKI = { tarih: j.tarih, bilesik: j.bilesik, tutar: j.tutar, urunler: Object.fromEntries((j.urunler || []).map(x => [x.id, x])) };
+    render();
+  });
+}
+
+document.addEventListener("click", e => {
+  const c = (q, f) => { const b = e.target.closest(q); if (b) { f(b); return true; } };
+  c("#vPb button", b => { S.pb = b.dataset.v; render(); })
+  || c("#vVade button", b => { if (!b.disabled) { S.vade = b.dataset.v; render(); } })
+  || c("#vGos button", b => { S.gos = b.dataset.v; render(); })
+  || c("#vKanal button", b => { const v = b.dataset.v; S.kanal.has(v) ? S.kanal.delete(v) : S.kanal.add(v); render(); })
+  || c("#vMus button", b => { const v = b.dataset.v; S.mus.has(v) ? S.mus.delete(v) : S.mus.add(v); render(); })
+  || c("#gTut button", b => { if (!b.disabled) { S.t = +b.dataset.t; render(); } })
+  || c("#grup button", b => { O.grupTikla(S.gruplar, b.dataset.grup); render(); })
+  || c("#tHizli button", b => { if (!b.disabled) tarihSec(b.dataset.t); })
+  || c("#veriBtn", () => { S.veri = !S.veri; render(); });
+});
+$("#tSec").addEventListener("change", e => tarihSec(e.target.value));
+O.genislikDegisince(() => D && render());
+
+const veri = window.VERI ? Promise.resolve(window.VERI) : fetch("data/mevduat.json?t=" + Date.now(), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+AR = O.arsiv("mevduat");
+Promise.all([veri, AR.liste()]).then(([d, tl_]) => {
+  D = d; TARIHLER = tl_;
+  const u = new Date(D.guncelleme), sy = D.sayim || {};
+  $("#upd").textContent = isNaN(u) ? "" : `Son okuma: ${u.getDate()} ${AY[u.getMonth()]} ${String(u.getHours()).padStart(2, "0")}:${String(u.getMinutes()).padStart(2, "0")}`;
+  KAYNAK = `Kaynak: bankaların kendi internet sayfaları (Ayrıntılar'da her ürünün "sayfa ↗" bağlantısı). Hafta içi iki kez okunur ve her gün arşivlenir (tarih karşılaştırması bu arşivden). Okunamayan sayfada son başarılı değer, hiç okunamadıysa elle girilen değer gösterilir. ${sy.ok || 0} ürün sitede okundu, ${sy.eski || 0} önceki değer, ${sy.elle || 0} elle girilmiş, ${sy.yok || 0} veri yok.`;
+  $("#gate").classList.add("hidden"); $("#app").classList.remove("hidden");
+  render();
+}).catch(e => { $("#gate").textContent = "Mevduat verisi yüklenemedi (" + e.message + ")."; });
+</script>
+</body>
+</html>

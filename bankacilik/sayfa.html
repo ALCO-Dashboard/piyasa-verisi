@@ -314,6 +314,8 @@ td .sm.up{color:var(--up)} td .sm.down{color:var(--down)}
 .hidden{display:none!important}
 /* TCMB yerleşimi */
 iframe.gomu{display:block;width:100%;height:80vh;border:0;background:transparent}
+.tbgomu{padding:0;overflow:hidden;background:transparent;border:0}
+#tPanels:empty{display:none}
 section[data-pane="katilim"]{margin:0 -16px}
 .tlayout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:14px;align-items:start}
 @media (max-width:900px){.tlayout{grid-template-columns:minmax(0,1fr)}.tnav{position:static;max-height:none}}
@@ -415,7 +417,7 @@ section[data-pane="katilim"]{margin:0 -16px}
     </div>
     <div class="tlayout">
       <nav class="tnav" id="tNav" aria-label="Konular"></nav>
-      <div class="stack" id="tPanels" style="min-width:0"></div>
+      <div class="stack" style="min-width:0"><div class="stack" id="tPanels" style="min-width:0"></div><div class="stack" id="tTabela" style="min-width:0"></div></div>
     </div>
     <div class="stack hidden" id="ppPane"></div>
     <div class="hidden" id="rezPane"><iframe class="gomu" data-src="../tcmb/" title="TCMB Rezervler"></iframe></div>
@@ -1214,6 +1216,10 @@ const TOPICS = {
       { id: "mevduat", name: "Mevduat faiz ve katılma hesabı kâr oranları", modes: { akim: { mevduat: "bie_mt100h", katilim: "bie_mt200h" }, stok: { mevduat: "bie_mt210ags" } } } ] },
     { section: "Yatırım Vekaleti Piyasa Verisi", items: [
       { id: "yv_piyasa", name: "Yatırım vekaleti oranları (özel / kamu)", g: { genel: "yv_piyasa" } } ] },
+    // bankaların kendi sayfalarındaki oranlar (tabela/): ayrı sayfa olarak gömülür
+    { section: "Banka Tabela Fiyatları", items: [
+      { id: "tb_mevduat", name: "Mevduat ve katılma hesabı oranları", gomu: "../tabela/mevduat.html" },
+      { id: "tb_kredi", name: "Kredi ve finansman oranları", gomu: "../tabela/kredi.html" } ] },
     { section: "Banka ve Kredi Kartı İstatistikleri", kapali: true, items: [
       { id: "kartmetre", name: "BKM kartlı ödeme endeksi", g: { genel: "bie_kartmetre" } },
       { id: "kart_tutar", name: "Banka ve kredi kartı harcama tutarı", g: { genel: "bie_kkhartut" } },
@@ -1261,8 +1267,8 @@ const TBANK_NOTE = {
 // akım / stok modlu konular: o moddaki (yoksa diğer moddaki) mevcut EVDS grupları
 const fModes = it => Object.fromEntries(Object.entries(it.modes).map(([m, g]) => [m, Object.fromEntries(Object.entries(g).filter(([, c]) => D.e.groups[c] && D.e.groups[c].dates?.length))]).filter(([, g]) => Object.keys(g).length));
 function tSections() {
-  return (TOPICS[S.tSub] || []).map(sec => ({ ...sec, items: sec.items.map(it => !it.modes && !it.g.genel ? { ...it, modes: { tek: it.g } } : it).map(it => it.modes ? { ...it, modes: fModes(it), g: Object.assign({}, ...Object.values(fModes(it))) }
-    : ({ ...it, g: Object.fromEntries(Object.entries(it.g).filter(([, c]) => D.e.groups[c])) })).filter(it => Object.keys(it.g).length) })).filter(sec => sec.items.length);
+  return (TOPICS[S.tSub] || []).map(sec => ({ ...sec, items: sec.items.map(it => it.gomu ? { ...it, g: {} } : !it.modes && !it.g.genel ? { ...it, modes: { tek: it.g } } : it).map(it => it.gomu ? it : it.modes ? { ...it, modes: fModes(it), g: Object.assign({}, ...Object.values(fModes(it))) }
+    : ({ ...it, g: Object.fromEntries(Object.entries(it.g).filter(([, c]) => D.e.groups[c])) })).filter(it => it.gomu || Object.keys(it.g).length) })).filter(sec => sec.items.length);
 }
 const tHas = (it, bank) => !!(it.g[bank] || it.g.genel);
 function tBanks() { const ks = new Set(tSections().flatMap(s => s.items.flatMap(it => Object.keys(it.g)))); return GROUPS.filter(g => ks.has(g.key)); }
@@ -1623,7 +1629,18 @@ function fVeri(el, key, raw, kind) {
   const w = foot.querySelector(".t5"), th = w.querySelector("thead"), r = w.querySelector("tbody tr");
   if (r) w.style.maxHeight = (th.offsetHeight + r.offsetHeight * 5 + 2) + "px";
 }
+// Banka Tabela Fiyatları: gömülü sayfalar bir kez yüklenir, seçime göre gösterilir (her çizimde yeniden yüklenmesin)
+function tabelaCiz(L) {
+  const kap = $("#tTabela"); if (!kap) return;
+  for (const it of TOPICS.faiz.flatMap(x => x.items).filter(x => x.gomu)) {
+    let a = kap.querySelector(`article[data-tb="${it.id}"]`);
+    if (!a) { a = document.createElement("article"); a.className = "card tbgomu hidden"; a.dataset.tb = it.id;
+      a.innerHTML = `<iframe class="gomu" data-src="${it.gomu}" title="${esc(it.name)}"></iframe>`; kap.appendChild(a); }
+    const ac = L.some(x => x.id === it.id); a.classList.toggle("hidden", !ac); if (ac) gomuAc(a.querySelector("iframe"));
+  }
+}
 function renderTcmb() {
+  tabelaCiz([]);
   $$("#tSub button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === S.tSub));
   const rz = $("#rezPane"); rz.classList.toggle("hidden", S.tSub !== "rezerv");
   const zp = $("#zkPane"); zp.classList.toggle("hidden", S.tSub !== "zk");
@@ -1636,9 +1653,10 @@ function renderTcmb() {
   $("#tBankNote").textContent = TBANK_NOTE[S.tSub] || "";
   const navLabel = it => `${esc(it.name)}${it.g.genel ? '<span class="gen">GENEL</span>' : ""}`;
   $("#tNav").innerHTML = secs.map(s => `<details class="tsec" data-sec="${esc(s.section)}"${S.tClosed.has(S.tSub + "|" + s.section) && !s.items.some(it => sel.includes(it)) ? "" : " open"}><summary>${esc(s.section)}</summary>`
-    + s.items.map(it => { const hv = it.modes || S.tBankSet.some(b => tHas(it, b)); return `<label class="${hv ? "" : "off"}" title="${hv ? "" : esc(S.tBankSet.map(gName).join(", ")) + " için yayımlanmıyor"}"><input type="checkbox" data-t="${it.id}" ${sel.some(x => x.id === it.id) ? "checked" : ""}><span>${navLabel(it)}</span></label>`; }).join("") + `</details>`).join("");
-  const prs = sel.flatMap(it => it.modes ? [{ f: it }] : tPairs([it]));
-  $("#tPanels").innerHTML = prs.length ? prs.map(p => p.f ? fPanel(p.f) : tPanel(p)).join("") : '<div class="card empty">Soldaki menüden konu işaretleyin.</div>';
+    + s.items.map(it => { const hv = it.modes || it.gomu || S.tBankSet.some(b => tHas(it, b)); return `<label class="${hv ? "" : "off"}" title="${hv ? "" : esc(S.tBankSet.map(gName).join(", ")) + " için yayımlanmıyor"}"><input type="checkbox" data-t="${it.id}" ${sel.some(x => x.id === it.id) ? "checked" : ""}><span>${navLabel(it)}</span></label>`; }).join("") + `</details>`).join("");
+  const prs = sel.filter(it => !it.gomu).flatMap(it => it.modes ? [{ f: it }] : tPairs([it]));
+  $("#tPanels").innerHTML = prs.length ? prs.map(p => p.f ? fPanel(p.f) : tPanel(p)).join("") : sel.length ? "" : '<div class="card empty">Soldaki menüden konu işaretleyin.</div>';
+  tabelaCiz(sel.filter(it => it.gomu));
   prs.forEach(p => p.f ? drawFChart(p.f.id) : drawTChart(p.g.code));
 }
 /*PARA_POLITIKASI*/
@@ -1738,7 +1756,8 @@ window.alcoPdf = () => {
 function hashGit() {
   const h = location.hash.slice(1);
   if (h === "ppaof") { PPS.sel = "aof"; S.tSub = "pp"; $('#tabs button[data-tab="tcmb"]').click(); setTimeout(() => $(".ppchart")?.scrollIntoView({ behavior: "smooth", block: "center" }), 400); return true; }   // Özet: TCMB AOF kartı
-  if (["pp", "rezerv", "zk", "haftalik"].includes(h)) { S.tSub = h; $('#tabs button[data-tab="tcmb"]').click(); return true; }
+  if (["pp", "rezerv", "zk", "haftalik", "faiz"].includes(h)) { S.tSub = h; $('#tabs button[data-tab="tcmb"]').click(); return true; }
+  if (h === "tabela" || h === "tabela-kredi") { S.tSub = "faiz"; S.tTopics.faiz = [h === "tabela" ? "tb_mevduat" : "tb_kredi"]; $('#tabs button[data-tab="tcmb"]').click(); return true; }
   if (h === "bddkw" || h === "bddkm") { S.bFreq = h === "bddkw" ? "w" : "m"; S.bA = S.bB = null; $('#tabs button[data-tab="bddk"]').click(); return true; }
   const b = h && $(`#tabs button[data-tab="${h}"]`); if (b) { b.click(); return true; }
   return false;
