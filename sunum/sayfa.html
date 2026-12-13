@@ -669,8 +669,10 @@ function yukGonder(f, t) { if (!f || f._yuk === t) return; f._yuk = t; try { f.c
 // Boyutlandırma bitince: yazı boyutu (ölçek) korunur. Yandan/alttan uzatınca sayfa yeni genişlikte çizilir, grafik yüksekliği
 // kutuya göre uzar; köşeden sürükleyince genişlikle birlikte ölçek de değişir. Böylece içerik çizilen kutuyu birebir doldurur.
 function boyAyarla(b, b0, tip, Yh) {
-  const k0 = Yh.k > 0 ? Yh.k : 1, g = Math.round(Math.max(260, Math.min(4000, (tip === "kose" ? b0.w : b.w) / k0)));
-  b.gen = g; b.yuk = 1;
+  // ölçek: kutu daha önce bu düzene geçtiyse kutu genişliği / gen (içerik geçici olarak sığdırılıp küçülmüş olsa da yazı boyu korunur);
+  // ilk kez boyutlanıyorsa slaytta görünen ölçek
+  const k0 = b0.yuk && b0.gen > 0 && b0.w > 0 ? b0.w / b0.gen : (Yh.k > 0 ? Yh.k : 1);
+  b.gen = Math.round(Math.max(260, Math.min(4000, (tip === "kose" ? b0.w : b.w) / k0))); b.yuk = 1;
 }
 function ifrYuk(f, bh) { const su = parseFloat(f.style.height) || 0, gerek = bh + 30; if (gerek > su || gerek < su - 700) f.style.height = Math.ceil(gerek + 160) + "px"; }
 const sabitMi = c => (!!ARSIV && !ARSIV.canli) || foto(c.ogeler[0]);       // görüntü olan alan yeniden çizilemez: yalnızca köşeden orantılı boyutlanır

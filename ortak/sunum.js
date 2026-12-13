@@ -577,17 +577,19 @@ html.ss-mod .kc .t span:last-child{opacity:0!important}
   const grafikKey = g => g.tagName + "#" + g.id + "." + g.className + [...g.attributes].filter(a => a.name.startsWith("data-") && !a.name.startsWith("data-ss")).map(a => a.name + "=" + a.value).join(",");
   const anaGrafik = () => { let en = null, eb = 0; SB.forEach((H, g) => { if (!g.isConnected || !hedef || !hedef.contains(g) || !g.getClientRects().length) return; const b = g.clientWidth * H; if (b > eb) { eb = b; en = g; } }); return en; };
   const icAcik = () => hedefler.length > 1 && Object.keys(icAyar).length > 0;
+  // grafik kabının en az yüksekliği (ör. min-height:280px) altına inmek işe yaramaz; grafik küçülür, kap boş kalır
+  const enAz = g => { let m = 120; try { m = Math.max(m, parseFloat(getComputedStyle(g).minHeight) || 0); } catch (e) {} return m; };
   if (IZOLE) window.ssBoy = (g, H) => {
     SB.forEach((_, x) => { if (!x.isConnected) SB.delete(x); }); SB.set(g, H);
-    return yukHedef && yukEk && anaKey && !icAcik() && grafikKey(g) === anaKey ? Math.max(120, Math.round(H + yukEk)) : H;
+    return yukHedef && yukEk && anaKey && !icAcik() && grafikKey(g) === anaKey ? Math.max(enAz(g), Math.round(H + yukEk)) : H;
   };
   function yukAyarla(n = 0, onceH = null, onceEk = 0) {
     clearTimeout(yukT); if (!hedef) return;
     if (!yukHedef || icAcik()) { if (yukEk) { yukEk = 0; yenidenCiz(); setTimeout(haber, 300); } return; }
     const g = anaGrafik(); if (!g) return; anaKey = grafikKey(g);
     const h = hedef.getBoundingClientRect().height, f = yukHedef - h; if (Math.abs(f) < 3 || n > 5) return;
-    if (n > 0 && onceH != null && Math.abs(h - onceH) < 2) { yukEk = onceEk; return; }      // grafik uzamıyorsa (sayfa desteklemiyor) bırak
-    const ek = Math.min(3000, Math.max(120 - (SB.get(g) || 320), Math.round(yukEk + f))); if (ek === yukEk) return;
+    if (n > 0 && onceH != null && Math.abs(h - onceH) < 2) { if (yukEk !== onceEk) { yukEk = onceEk; yenidenCiz(); setTimeout(haber, 300); } return; }      // etkisizse geri al
+    const ek = Math.min(3000, Math.max(enAz(g) - (SB.get(g) || 320), Math.round(yukEk + f))); if (ek === yukEk) return;
     const e0 = yukEk; yukEk = ek; yenidenCiz(); yukT = setTimeout(() => { haber(); yukAyarla(n + 1, h, e0); }, 450);
   }
   if (IZOLE) addEventListener("message", e => {
