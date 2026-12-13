@@ -1,0 +1,57 @@
+name: Banka tabela fiyatlarını güncelle
+
+# Bankaların kendi sayfalarındaki mevduat / katılma hesabı ve kredi oranları (TCMB › Faiz, Kâr Payı ve Kart › Banka Tabela Fiyatları).
+# Her gün okunur ve arşivlenir (tarih karşılaştırması bu arşivden); hafta içi öğleden sonra ikinci okuma.
+on:
+  schedule:
+    - cron: "17 6 * * *"      # her gün 09:17 (Türkiye saati)
+    - cron: "17 12 * * 1-5"   # hafta içi 15:17
+  push:
+    branches: [main]
+    paths:
+      - "tabela/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fon-detay-guncelle
+  cancel-in-progress: false
+
+jobs:
+  tabela:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Gerekli paketleri kur
+        run: |
+          pip install requests beautifulsoup4 lxml playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Yayındaki siteyi al
+        run: git clone --depth 1 -b gh-pages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site
+
+      - name: Banka sayfalarını oku
+        run: python tabela/guncelle.py --site site
+
+      - name: Sayfaları kopyala
+        run: cp tabela/mevduat.html tabela/kredi.html site/tabela/ && mkdir -p site/ortak && cp ortak/ust.js ortak/sunum.js site/ortak/
+
+      - name: Sayfayı yayınla
+        if: always()
+        run: |
+          cd site
+          git config user.name "fon-detay-bot"
+          git config user.email "fon-detay-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "Değişiklik yok"; exit 0; }
+          git commit -q -m "Banka tabela fiyatları güncellendi"
+          git pull -q --rebase origin gh-pages || true
+          git push origin gh-pages
