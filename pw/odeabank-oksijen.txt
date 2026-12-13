@@ -1,0 +1,180 @@
+İçeriğe atla
+
+Ürün ve Hizmet Ücretleri
+
+Hesaplama Araçları
+Kampanyalar
+Şube & ATM
+EN
+Odeabank Logo
+Bireysel
+Ticari
+Dijital
+MÜŞTERİ OL
+GİRİŞ YAP
+Odeabank
+Bireysel
+Bireysel Mevduat Ürünleri
+Oksijen Hesap
+Oksijen Hesap Faiz Oranları
+Oksijen Hesap Faiz Oranları​
+​
+Genel Bilgiler
+Oksijen Hesap* - TL
+TL-Tutar
+Aralığı*	Vadesiz
+Alt Limit*	Hoş Geldin
+Faiz Oranı**	Yeni Müşteriye Özel
+Hoş Geldin
+Faiz Oranı**	1. Dönem
+Avantajlı Devam
+Faiz Oranı**	2. Dönem
+Devam
+Faiz Oranı**
+0-25.000	7.500 TL	%40,00	%43,00	%37,00	%35,00
+25.000,01-50.000	7.500 TL	%40,00	%43,00	%37,00	%35,00
+50.000,01-100.000	10.000 TL	%40,00	%43,00	%37,00	%35,00
+100.000,01-250.000	20.000 TL	%40,00	%43,00	%37,00	%35,00
+250.000,01-500.000	40.000 TL	%40,00	%43,00	%37,00	%35,00
+500.000,01-750.000	75.000 TL	%40,00	%43,00	%37,00	%35,00
+750.000,01-1.000.000	125.000 TL	%40,00	%43,00	%37,00	%35,00
+1.000.000,01-2.000.000	200.000 TL	%40,00	%43,00	%37,00	%35,00
+2.000.000,01-3.000.000	350.000 TL	%40,00	%43,00	%37,00	%35,00
+3.000.000,01-4.000.000	450.000 TL	%40,00	%43,00	%37,00	%35,00
+4.000.000,01-5.000.000	600.000 TL	%40,00	%43,00	%37,00	%35,00
+5.000.000,01-6.000.000	750.000 TL	%40,00	%43,00	%37,00	%35,00
+6.000.000,01-7.000.000	900.000 TL	%40,00	%43,00	%37,00	%35,00
+7.000.000,01-10.000.000	1.000.000 TL	%40,00	%43,00	%37,00	%35,00
+10.000.000,01-20.000.000	1.500.000 TL	%40,00	%43,00	%37,00	%35,00
+20.000.000,01-25.000.000	2.000.000 TL	%13,50	%14,50	%13,00	%13,00
+Oksijen Hesap* - USD
+USD-Tutar Aralığı	Vadesiz Alt Limit*	Hoş Geldin Faiz Oranı**	Yeni Müşteriye Özel
+Hoş Geldin Faiz Oranı**	Devam Faiz Oranı
+0-5.000	1.000 USD	%4,00	%5,00	%1,00
+5.001-12.500	1.250 USD	%4,00	%5,00	%1,00
+12.501-25.000	2.500 USD	%4,00	%5,00	%1,00
+25.001-50.000	5.000 USD	%4,00	%5,00	%1,00
+50.001-100.000	10.000 USD	%4,00	%5,00	%1,00
+100.001-150.000	20.000 USD	%4,00	%5,00	%1,00
+150.001-250.000	30.000 USD	%4,00	%5,00	%1,00
+250.001-500.000	50.000 USD	%4,00	%5,00	%1,00
+500.001-1.000.000	100.000 USD	%4,00	%5,00	%1,00
+1.000.001-2.000.000	200.000 USD	%1,00	%2,00	%0,25
+2.000.001-10.000.000	200.000 USD	%0,05	%1,05	%0,05
+Oksijen Hesap* - EUR
+EUR-Tutar Aralığı	Vadesiz Alt Limit*	Hoş Geldin Faiz Oranı**	Yeni Müşteriye Özel
+Hoş Geldin Faiz Oranı**	Devam Faiz Oranı
+0-25.000	1.000 EUR	%2,00	%3,00	%0,25
+25.001-50.000	2.500 EUR	%2,00	%3,00	%0,25
+50.001-100.000	4.000 EUR	%2,00	%3,00	%0,25
+100.001-150.000	5.000 EUR	%2,00	%3,00	%0,25
+150.001-250.000	7.500 EUR	%2,00	%3,00	%0,25
+250.001-1.000.000	10.000 EUR	%2,00	%3,00	%0,25
+1.000.001-2.000.000	10.000 EUR	%0,25	%1,25	%0,25
+2.000.001-10.000.000	10.000 EUR	%0,05	%1,05	%0,05
+
+*Odeabank'ın TL, USD ve EUR para birimleri için ayrı ayrı faiz oranını, vadesiz kullanım tutarını ve şartları değiştirme hakkı saklıdır. Vadeli hesaplara uygulanan yıllık brüt faiz oranı, vadesiz alt limit tutarının üzerinde kalan tüm Oksijen Hesap bakiyesi için günlük olarak geçerli olacaktır. Faiz oranları piyasa hareketlerine ve bakiye aralıklarına göre banka tarafından aşağı veya yukarı yönlü güncellenebilir.
+
+Oksijen Hesap'ta; Vadesiz alt limitler, toplam tutar aralığındaki maksimum tutarı geçen küsuratlı bakiyelerde bir üst tutar aralığından işlem görmektedir. "Tutar aralığı" Oksijen Hesap'a bağlı Vadesiz Hesap'ta gerekli vadesiz alt limitin bulunması durumunda gün sonunda Oksijen Hesap'ta vadeli olarak değerlenecek bakiyeyi ifade eder.
+
+Örneğin, hoş geldin faizinden yararlanan, Oksijen Hesap toplam tutarı 550.000 TL olan bir müşterimizin vadesiz alt limiti 75.000 TL olacaktır. Bağlı oksijen vadeli hesaba aktarılan tutarın 475.000 TL (550.000 TL - 75.000 TL) olması sebebiyle müşterimiz %43,00 hoş geldin faizinden yararlanacaktır.
+
+Oksijen Hesap’ın günlük olarak faiz kazanabilmesi için hesaplanan günlük brüt faizin Türk Lirası Oksijen Hesap için minimum 1 kuruş, yabancı para cinsinden Oksijen Hesap için minimum 1 cent olması gerekmektedir.
+
+**Oksijen Hesap ürünü için sunulan hoş geldin faiz oranları bankamızda ilk kez hesap açacak müşterilerimiz için hesap açılış tarihinden itibaren 100 gün süre ile geçerlidir. 100 günün sonunda hoş geldin faiz süresi sona erer ve TL Oksijen Hesaplarda 30 günlük avantajlı 1. dönem devam faizi otomatik olarak başlar. 1. dönem devam dönemi sona erdikten sonra ise 2. dönem devam faizi dönemine otomatik olarak geçiş yapılır. USD ve EUR döviz cinsi hesaplarda ise tek bir devam dönemi mevcuttur, döviz hesaplarda ilk 100 günlük süre sonunda otomatik olarak devam dönemine geçiş yapılır.
+
+***Odea'dan Yeni Müşterilerine Özel Oksijen Hesap’ta Mevcut Faize Ek Hoş Geldin Faizi Kampanyası
+
+Ek faiz kampanyasından 06.08.2026 tarihi ve sonrasında ilk kez Odeabank müşterisi olan kişiler faydalanabilir.
+
+Kampanya TL, USD ve EUR Oksijen hesaplar için geçerlidir.
+
+Kampanyadan faydalanabilmek için müşteri olduktan sonra ilk 10 gün içerisinde ilgili para cinsinde Oksijen Hesap açılışı gerçekleştirilmelidir.
+
+Daha önce Odeabank müşterisi olan kişiler kampanyadan faydalanamazlar.
+
+Oksijen Hesap, Odeabank şubeleri, iletişim merkezi, mobil uygulaması veya internet bankacılığı aracılığı ile açılabilir.
+
+Ek faiz kampanyası sadece hoş geldin dönemi için geçerli* olup hoş geldin süresinin sona ermesinin ardından faiz oranları tablosunda yer alan sırasıyla 1. Dönem ve 2. Dönem faiz oranları uygulanacaktır.
+
+Kampanya başlangıç tarihi 07.08.2026 olup ek faizden bu tarih itibarıyla faydalanılabilir.
+
+Her bir para cinsinde ek faiz hakkı geçerlidir. Müşterilerimiz tercihlerine göre tek bir para cinsinde veya 3 para cinsinde aynı anda ek faiz hakkından faydalanabilirler.
+
+Banka faiz oranlarını aşağı veya yukarı yönlü olarak değiştirme ve kampanyayı durdurma hakkına sahiptir.
+
+Kampanya başlangıç tarihi ve sonrasında yeni müşteri olan kişiler, müşteri oldukları tarihten itibaren ilk 10 gün içerisinde Oksijen Hesap açmaları halinde, aşağıda belirtilen tarihlere göre ek faiz oranlarından yararlanabilirler.
+
+TL Oksijen Hesaplarda;
+
+• 10.12.2026 tarihi ve sonrasında hesap açanlara +%3 ek faiz,
+
+• 03.11.2026 – 09.12.2026 tarihleri arasında hesap açanlara +%2 ek faiz,
+
+• 17.09.2026 – 02.11.2026 tarihleri arasında hesap açanlara +%1 ek faiz,
+
+• 16.09.2026 tarihinde hesap açanlara +%2 ek faiz,
+
+• 07.08.2026 – 15.09.2026 tarihleri arasında hesap açanlara +%1 ek faiz uygulanır.
+
+USD Oksijen Hesaplarda;
+
+• 12.08.2026 tarihi ve sonrasında hesap açanlara +%1 ek faiz,
+
+• 07.08.2026 – 11.08.2026 tarihleri arasında hesap açanlara +%0,5 ek faiz uygulanır.
+
+EUR Oksijen Hesaplarda;
+
+• 07.08.2026 tarihinde hesap açanlara +%1 ek faiz uygulanır.
+
+Belirtilen tarih aralıkalarında başlangıç ve bitiş tarihleri dahildir.
+
+*Oksijen Hesap ürünü için sunulan hoş geldin faiz oranları bankamızda ilk kez hesap açacak müşterilerimiz için hesap açılış tarihinden itibaren 100 gün süre ile geçerlidir.
+
+444 8 444
+/ Odeabank İletişim Merkezi
+Hakkımızda
+Banka Bilgileri
+Kurumsal Yönetim
+Kurumsal Kütüphane
+İnsan Kaynakları - Odealist
+Yatırımcı İlişkileri
+Sürdürülebilirlik
+Basın Bültenleri
+Raporlar
+Faydalı Bilgiler
+Hesaplama Araçları
+Görüntülü Görüşme ile Hesap Açma
+Güvenlik
+Sözleşmeler
+Ürün ve Hizmet Ücretleri
+Kampanyalar
+Engelsiz Bankacılık
+Yasal Uyarılar
+Terimler Sözlüğü
+Site Haritası
+Ürünlerimiz
+Oksijen Hesap
+Vadeli Mevduat Hesabı
+Hisse Senedi
+Altın Mevduat Hesabı
+Yatırım Fonları
+İhtiyaç Kredisi
+Ek Hesap
+Odeabank Kredi ve Banka Kartları
+Platformlarımız
+O’art
+O’blog
+O’mag
+Odea Radyo
+Bize Ulaşın
+Odeabank Şubeleri ve ATM’leri
+İletişim Formu
+Eşit Masallar Talep Formu
+Gizlilik Politikamız
+Kişisel Verilerin Korunması
+Bilgi Toplum Hizmetleri
+Çerez Politikası
+Zaman Aşımı
+
+© 2024 Odeabank. Tüm hakları saklıdır.

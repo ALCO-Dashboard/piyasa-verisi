@@ -1,0 +1,201 @@
+Menüye Git
+İçeriğe Git
+3
+Hakkımızda
+Yatırımcı İlişkileri
+MobilDeniz
+Şube ve ATM Bul
+Ürün ve Hizmet Ücretleri
+EN
+Kendim İçin
+İşim İçin
+Hesaplar
+Krediler
+Kartlar
+Dijital Bankacılık
+Para Transferi ve Ödemeler
+Yatırım
+Sigorta ve Emeklilik
+Afili Bankacılık
+Özel Bankacılık
+Müşteri Ol
+İnternet Bankacılığı
+Ana Sayfa
+Hesaplar
+Kaptan Hesap
+Kaptan Hesap
+
+DenizBank Kaptan Hesap ile vadesiz mevduat hesabınızı yönetmek artık çok kolay!
+
+Hesap AçMüşteri Ol
+
+Kaptan Hesap nedir?
+Özellikleri
+Faiz Oranları
+Başvuru İşlemleri
+İlginizi Çekebilir
+Sıkça Sorulan Sorular
+Kaptan Hesap nedir?
+
+Kaptan Hesap, günlük faiz kazandıran bir mevduat hesabıdır. Birikimleriniz gün içinde özgürce kullanılabilirken, gün sonunda otomatik olarak gecelik vadeli mevduatta değerlendirilir.
+
+Üstelik yalnızca ilk ay değil, 90 gün boyunca geçerli avantajlı hoş geldin faiz oranlarından yararlanabilirsiniz.
+
+Özellikleri
+
+Kaptan hesap sahip olduğu benzersiz ve avantajlı birçok özelliği ile müşterilerine en kolay bankacılık deneyimini yaşatmayı amaçlar.
+
+Kaptan Hesap’taki bakiyeler otomatik olarak Gecelik Vadeli Mevduat’ta değerlendirilerek kullanım kolaylığı sağlar.
+Kaptan Hesap üzerinden vereceğiniz talimatlar ile fatura, kredi kartı gibi ödemeler otomatik olarak yapılarak, müşteri için oluşabilecek banka trafiği engellenmiş olur.
+Kaptan Hesap açarken TL, USD ve EUR döviz kategorilerinde tercih yapmak mümkündür.
+Vadesiz Mevduat Bakiyesi karşılığına denk gelen tutar, hesaba yatırılan toplam bakiyeden ayrıldıktan sonra kalan bakiye, TL, USD ve EUR tutar aralığında nereye denk geliyor ise, ilgili satırdaki faiz oranı kadar faiz işletilir.
+Kaptan Hesap hoş geldin ve standart faiz uygulamasına sahiptir. Bu faizler için üst limitler, TL’de 20.000.000 TL, USD ve EUR’da 145.000 USD/EUR şeklindedir. Bu tutarların üzerinde olan bakiyenin hesapta bulunması halinde Kaptan Hesap Hoş Geldin ve standart faiz oranları geçerli olmayacaktır.
+Kaptan Hesaba bağlı vadeli hesaptan hafta içi gece saatlerinde ve hafta sonu ve resmi tatil günlerinde para çekilmesi halinde gün sonu bakiyeleri üzerinden faiz hesaplanarak sıradaki ilk işgünü toplu olarak faiz tahakkuk ettirilir.
+Hesap açılış tarihinden itibaren hoş geldin faiz dönemi başlamaktadır.
+Gecelik Vadeli Mevduat için 90 gün boyunca geçerli olan güncel Hoş Geldin faizinden yararlanabilirsiniz. Hoş Geldin süresi içinde, Kaptan Hesap için Hoş Geldin faiz oranı’nın değişmesi halinde mevcut müşterilerimizin faiz oranları da aynı şekilde güncellenecektir. 90 günlük Hoş Geldin süresi sonunda gecelik vadeli mevduatlar için Kaptan Hesap standart faiz oranı geçerli olacaktır. DenizBank Kaptan Hesap faiz oranlarını piyasa koşullarına göre değiştirebilecektir.
+Kaptan Hesap'a bağlı vadeli mevduat bakiyelerini 7/24 tüm işlem kanallarımızdan yapacağı günlük işlemlerinde kullanabilir.
+Faiz Oranları
+Türk Lirası
+Amerikan Doları
+Euro
+TL Bakiye	Vadesiz Bakiye	Hoş Geldin Faiz Oran
+(İlk 90 Gün)*	Standart Faiz Oranı
+(91. gün ve sonrası)*
+10.000 - 99.999 TL	10.000 TL	42.00%	38.00%
+100.000 - 249.999 TL	20.000 TL	42.00%	38.00%
+250.000 - 499.999 TL	40.000 TL	42.00%	38.00%
+500.000 - 749.999 TL	70.000 TL	42.00%	38.00%
+750.000 - 999.999	100.000 TL	42.00%	38.00%
+1.000.000 - 1.499.999 TL	125.000 TL	42.00%	38.00%
+1.500.000 - 1.999.999 TL	150.000 TL	42.00%	38.00%
+2.000.000 - 2.999.999 TL	200.000 TL	42.00%	38.00%
+3.000.000 - 4.999.999 TL	300.000 TL	42.00%	38.00%
+5.000.000 - 7.499.999 TL	600.000 TL	42.00%	38.00%
+7.500.000 - 9.999.999 TL	900.000 TL	42.00%	38.00%
+10.000.000 - 14.999.999  TL	1.250.000 TL	42.00%	38.00%
+15.000.000 - 20.000.000 TL	1.750.000 TL	42.00%	38.00%
+
+* Tablolarda yer alan faiz oranları yıllık ve brüt olarak belirtilmiş olup, ilgili oranlar vadesiz hesapta bırakılan bakiye hariç olan tutara işletilmektedir.
+
+* Bankamız, değişen piyasa koşullarına bağlı olarak faiz oranlarını ve tutar aralıklarını değiştirme hakkına sahiptir.
+
+* TR’de yerleşik gerçek kişi ve bireysel müşteriler için geçerlidir.
+
+ 
+
+Başvuru İşlemleri
+
+Kaptan Hesap'a şubelerimiz, İnternet Bankacılığı ve MobilDeniz üzerinden başvuru yapabilirsiniz. Dijital kanallarımızdan başvuru yapmak için tıklayınız.
+
+İlginizi Çekebilir
+Vadesiz Altın Hesabı
+
+Güvenli bir yatırım için birikimlerinizi DenizBank Altın Hesap’ta değerlendirin!
+
+Vadesiz Döviz Hesabı
+
+Dövizle İşlem Yapana Vadesiz Döviz Hesabı DenizBank’ta!
+
+Vadesiz Türk Lirası Hesabı
+
+Vadesiz Türk Lirası Hesabı ile paranız güvende!
+
+Sıkça Sorulan Sorular
+Kaptan Hesap nedir?
+Hesaptaki bakiyemi ne zaman ve hangi şartlar altında çekebilirim?
+Kaptan Hesap’ta kaç türlü faiz oranı vardır?
+Kaptan Hesap tanımı nasıl iptal edilir?
+Kaptan Hesap tanımlamak ücretli midir?
+Kaptan Hesap nasıl tanımlanır?
+Şube ve ATM Bul
+Hizmet saatleri ve adres bilgileri ile size en yakın Şube ve ATM’yi bulun.
+Yardım Merkezi
+En iyi bankacılık deneyimi için sorularınıza hızlı çözümler elde edin.
+Faydalı Linkler
+MobilDeniz
+Dijital Bankacılık
+Kampanyalar
+Şube ve ATM
+Yatırımcı İlişkileri
+Sürdürülebilirlik
+Blog
+Yardım Merkezi
+Emekli Promosyon
+Başvurular ve Nakit İhtiyaçlar
+Süper Limit
+İhtiyaç Kredisi
+Alışveriş Kredisi
+Tüketici Kredisi
+Eğitim Kredisi
+Taşıt Kredisi
+Konut Kredisi
+Kentsel Dönüşüm Kredisi
+Kaptan Hesap
+E-Mevduat Hesap
+Vadeli Döviz Hesabı
+Vadeli Altın Hesabı
+Vadeli Mevduat Hesabı
+Tasarruf Ettiren Hesap
+Kart Dünyası
+Sanal Kart
+DenizBank Maximum Kredi Kartı
+DenizBank Maximum Black
+DenizBank Maximum Emekli
+Nakit Avans
+Banka Kartları
+Hesaplama Araçları
+Vadeli Mevduat Hesaplama
+İhtiyaç Kredisi Hesaplama
+Taksitli Nakit Avans Hesaplama
+Peşine Taksit Hesaplama
+Kredili Mevduat Hesaplama
+Konut (Ev) Kredisi Hesaplama
+Kişisel Cüzdan
+Yatırım
+Döviz
+Piyasalar
+Hisse Senedi
+Eurobond
+Repo
+Halka Arz
+Forex
+Yatırım Fonları
+VİOP
+Hazine Bonosu / Devlet Tahvili
+ELÜS
+Sigorta ve Ödemeler
+Fatura Ödeme
+Hızlı Geçiş Sistemi (HGS)
+Maaş Ödeme
+Vergi Ödeme
+MTV Ödeme
+Trafik Cezası Ödeme
+İstanbul Kart Yükleme
+Pasaport Defter Bedeli Ödeme
+Trafik Sigortası
+Araç Sigortası (Kasko)
+Konut Sigortası
+Sağlık Sigortası
+Hayat Sigortası
+Zorunlu Deprem Sigortası (DASK)
+Çerez Aydınlatma
+Gizlilik Politikası
+Bilgi Toplumu Hizmetleri
+Engelsiz Bankacılık
+Kişisel Verilerin Korunması
+Güvenlik
+İletişim
+Hakkımızda
+Sözleşme ve Formlar
+© 2026 DenizBank
+Diğer Sitelerimiz
+Intertech
+Deniz Akademi
+DenizFactoring
+DenizLeasing
+DenizFilo
+DenizYatırım
+DenizPortföy
+Deniz GYO
+Denizfx
+Diğer Sitelerimiz

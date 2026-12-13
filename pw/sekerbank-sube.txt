@@ -1,0 +1,28 @@
+Vadeli Oranlar (Şube Oranları )
+CAD
+CHF
+DKK
+EUR
+GBP
+NOK
+TL
+USD
+XAU
+Vade	Oranlar
+1 - 6 (Günlük)	1.5
+7 - 13 (Haftalık)	1.5
+14 - 20 (2 Hafta)	1.75
+21 - 31 (1 Aylık)	1.75
+32 - 49 (32 Günlük)	2
+50 - 91 (3 Aylık)	2
+92 - 119 (92 Günlük)	2
+120 - 149 (4 Aylık)	2
+150 - 180 (6 Aylık)	2
+181 - 270 (9 Aylık)	2
+271 - 364 (271 Günlük)	2
+365 - 365 (1 Yıllık)	2
+366 - 730 (2 Yıllık)	2
+731 - 1095 (3 Yıllık)	2
+1096 - 1460 (4 Yıllık)	2
+1461 - 1825 (5 Yıllık)	2
+1826 - 2190 (6 Yıllık)	2

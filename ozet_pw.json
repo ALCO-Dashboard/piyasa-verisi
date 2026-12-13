@@ -1,0 +1,270 @@
+{
+ "anadolubank-renkli": {
+  "boy": 297415,
+  "yuzde": 128
+ },
+ "denizbank-kaptan": {
+  "boy": 261572,
+  "yuzde": 92
+ },
+ "yapikredi-sinirsiz": {
+  "boy": 395152,
+  "yuzde": 38
+ },
+ "ing-turuncu": {
+  "boy": 742197,
+  "yuzde": 1
+ },
+ "alternatif-vov": {
+  "boy": 521006,
+  "yuzde": 100
+ },
+ "odeabank-oksijen": {
+  "boy": 93410,
+  "yuzde": 124
+ },
+ "ziraatdinamik-kazandiran": {
+  "boy": 227960,
+  "yuzde": 0
+ },
+ "qnb-kgh": {
+  "boy": 90417,
+  "yuzde": 179
+ },
+ "teb-marifetli": {
+  "boy": 14278,
+  "yuzde": 109
+ },
+ "isbank-maksimum": {
+  "boy": 232270,
+  "yuzde": 0
+ },
+ "akbank-serbestplus": {
+  "boy": 245685,
+  "yuzde": 12
+ },
+ "ziraat-gunlukkazanan": {
+  "boy": 74958,
+  "yuzde": 0
+ },
+ "hsbc-modern": {
+  "boy": 145265,
+  "yuzde": 0
+ },
+ "fibabanka-kiraz": {
+  "boy": 511711,
+  "yuzde": 199
+ },
+ "vakifkatilim-gunluk": {
+  "boy": 158906,
+  "yuzde": 1
+ },
+ "tombank-gunluk": {
+  "boy": 24358,
+  "yuzde": 18
+ },
+ "sekerbank-gecegunduz": {
+  "boy": 429786,
+  "yuzde": 426
+ },
+ "garanti-evadeli": {
+  "boy": 260304,
+  "yuzde": 2
+ },
+ "akbank-evadeli": {
+  "boy": 274000,
+  "yuzde": 1
+ },
+ "isbank-vadeli": {
+  "boy": 214227,
+  "yuzde": 30
+ },
+ "halkbank-vadeli": {
+  "boy": 400928,
+  "yuzde": 0
+ },
+ "ziraat-vadeli": {
+  "boy": 79673,
+  "yuzde": 90
+ },
+ "yapikredi-vadeli": {
+  "boy": 381446,
+  "yuzde": 16
+ },
+ "vakifkatilim-karpayi": {
+  "boy": 158662,
+  "yuzde": 0
+ },
+ "enpara-vadeli": {
+  "boy": 163592,
+  "yuzde": 41
+ },
+ "denizbank-vadeli": {
+  "boy": 281030,
+  "yuzde": 524
+ },
+ "denizbank-emevduat": {
+  "boy": 262286,
+  "yuzde": 361
+ },
+ "ing-evadeli": {
+  "boy": 71515,
+  "yuzde": 2
+ },
+ "qnb-evadeli": {
+  "boy": 83117,
+  "yuzde": 166
+ },
+ "qnb-vadeli-sube": {
+  "boy": 88107,
+  "yuzde": 110
+ },
+ "sekerbank-emevduat": {
+  "boy": 368439,
+  "yuzde": 0
+ },
+ "sekerbank-sube": {
+  "boy": 17656,
+  "yuzde": 0
+ },
+ "fibabanka-emevduat": {
+  "boy": 384495,
+  "yuzde": 362
+ },
+ "odeabank-vadeli": {
+  "boy": 149781,
+  "yuzde": 374
+ },
+ "hsbc-evadeli": {
+  "boy": 203965,
+  "yuzde": 46
+ },
+ "alternatif-emevduat": {
+  "boy": 397447,
+  "yuzde": 10
+ },
+ "burgan-vadeli": {
+  "boy": 57975,
+  "yuzde": 25
+ },
+ "on-vadeli": {
+  "boy": 148767,
+  "yuzde": 106
+ },
+ "turkiyefinans-katilma": {
+  "boy": 285400,
+  "yuzde": 8
+ },
+ "albaraka-katilma": {
+  "boy": 266789,
+  "yuzde": 18
+ },
+ "emlakkatilim-katilma": {
+  "boy": 129087,
+  "yuzde": 17
+ },
+ "ziraatkatilim-katilma": {
+  "boy": 254,
+  "yuzde": 0
+ },
+ "ziraat-ihtiyac": {
+  "boy": 65480,
+  "yuzde": 10
+ },
+ "vakifbank-ihtiyac": {
+  "boy": 190696,
+  "yuzde": 5
+ },
+ "garanti-ihtiyac": {
+  "boy": 293060,
+  "yuzde": 3
+ },
+ "isbank-ihtiyac": {
+  "boy": 361066,
+  "yuzde": 20
+ },
+ "akbank-ihtiyac": {
+  "boy": 40323,
+  "yuzde": 5
+ },
+ "yapikredi-ihtiyac": {
+  "boy": 578956,
+  "yuzde": 41
+ },
+ "qnb-ihtiyac": {
+  "boy": 100155,
+  "yuzde": 15
+ },
+ "denizbank-ihtiyac": {
+  "boy": 331372,
+  "yuzde": 4
+ },
+ "ing-ihtiyac": {
+  "boy": 69382,
+  "yuzde": 24
+ },
+ "hsbc-ihtiyac": {
+  "boy": 142277,
+  "yuzde": 14
+ },
+ "sekerbank-ihtiyac": {
+  "boy": 347692,
+  "yuzde": 14
+ },
+ "fibabanka-ihtiyac": {
+  "boy": 309547,
+  "yuzde": 14
+ },
+ "odeabank-ihtiyac": {
+  "boy": 133093,
+  "yuzde": 4
+ },
+ "alternatif-ihtiyac": {
+  "boy": 489709,
+  "yuzde": 76
+ },
+ "on-ihtiyac": {
+  "boy": 155266,
+  "yuzde": 33
+ },
+ "anadolubank-ihtiyac": {
+  "boy": 403405,
+  "yuzde": 4
+ },
+ "burgan-ihtiyac": {
+  "boy": 103941,
+  "yuzde": 144
+ },
+ "turkiyefinans-ihtiyac": {
+  "boy": 235582,
+  "yuzde": 37
+ },
+ "kuveytturk-ihtiyac": {
+  "boy": 259760,
+  "yuzde": 6
+ },
+ "vakifkatilim-ihtiyac": {
+  "boy": 159254,
+  "yuzde": 8
+ },
+ "halkbank-tasit": {
+  "boy": 422547,
+  "yuzde": 0
+ },
+ "isbank-tasit": {
+  "boy": 328911,
+  "yuzde": 27
+ },
+ "vakifbank-konut": {
+  "boy": 189157,
+  "yuzde": 4
+ },
+ "akbank-konut": {
+  "boy": 265652,
+  "yuzde": 7
+ },
+ "qnb-konut": {
+  "boy": 118158,
+  "yuzde": 22
+ }
+}

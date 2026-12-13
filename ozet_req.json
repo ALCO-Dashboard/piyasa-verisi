@@ -1,0 +1,344 @@
+{
+ "anadolubank-renkli": {
+  "kod": 200,
+  "boy": 354391,
+  "yuzde": 128
+ },
+ "denizbank-kaptan": {
+  "hata": "ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+ },
+ "yapikredi-sinirsiz": {
+  "kod": 200,
+  "boy": 396454,
+  "yuzde": 38
+ },
+ "ing-turuncu": {
+  "kod": 200,
+  "boy": 588822,
+  "yuzde": 1
+ },
+ "alternatif-vov": {
+  "kod": 200,
+  "boy": 518907,
+  "yuzde": 100
+ },
+ "odeabank-oksijen": {
+  "kod": 200,
+  "boy": 92058,
+  "yuzde": 124
+ },
+ "ziraatdinamik-kazandiran": {
+  "kod": 200,
+  "boy": 211216,
+  "yuzde": 0
+ },
+ "qnb-kgh": {
+  "kod": 200,
+  "boy": 82672,
+  "yuzde": 179
+ },
+ "teb-marifetli": {
+  "kod": 200,
+  "boy": 14644,
+  "yuzde": 109
+ },
+ "isbank-maksimum": {
+  "kod": 200,
+  "boy": 222365,
+  "yuzde": 0
+ },
+ "akbank-serbestplus": {
+  "kod": 200,
+  "boy": 230762,
+  "yuzde": 7
+ },
+ "ziraat-gunlukkazanan": {
+  "kod": 200,
+  "boy": 53532,
+  "yuzde": 0
+ },
+ "hsbc-modern": {
+  "kod": 200,
+  "boy": 126629,
+  "yuzde": 0
+ },
+ "fibabanka-kiraz": {
+  "kod": 200,
+  "boy": 503730,
+  "yuzde": 198
+ },
+ "vakifkatilim-gunluk": {
+  "kod": 200,
+  "boy": 144566,
+  "yuzde": 1
+ },
+ "tombank-gunluk": {
+  "kod": 200,
+  "boy": 25361,
+  "yuzde": 18
+ },
+ "sekerbank-gecegunduz": {
+  "kod": 200,
+  "boy": 387469,
+  "yuzde": 426
+ },
+ "garanti-evadeli": {
+  "kod": 200,
+  "boy": 210940,
+  "yuzde": 2
+ },
+ "akbank-evadeli": {
+  "kod": 200,
+  "boy": 263737,
+  "yuzde": 1
+ },
+ "isbank-vadeli": {
+  "kod": 200,
+  "boy": 201550,
+  "yuzde": 1
+ },
+ "halkbank-vadeli": {
+  "kod": 200,
+  "boy": 399432,
+  "yuzde": 0
+ },
+ "ziraat-vadeli": {
+  "kod": 200,
+  "boy": 57181,
+  "yuzde": 90
+ },
+ "yapikredi-vadeli": {
+  "kod": 200,
+  "boy": 380100,
+  "yuzde": 0
+ },
+ "vakifkatilim-karpayi": {
+  "kod": 200,
+  "boy": 144081,
+  "yuzde": 0
+ },
+ "enpara-vadeli": {
+  "kod": 200,
+  "boy": 144282,
+  "yuzde": 41
+ },
+ "denizbank-vadeli": {
+  "kod": 200,
+  "boy": 282559,
+  "yuzde": 262
+ },
+ "denizbank-emevduat": {
+  "kod": 200,
+  "boy": 269069,
+  "yuzde": 180
+ },
+ "ing-evadeli": {
+  "kod": 200,
+  "boy": 67769,
+  "yuzde": 2
+ },
+ "qnb-evadeli": {
+  "kod": 200,
+  "boy": 74907,
+  "yuzde": 166
+ },
+ "qnb-vadeli-sube": {
+  "kod": 200,
+  "boy": 79361,
+  "yuzde": 110
+ },
+ "sekerbank-emevduat": {
+  "kod": 200,
+  "boy": 337276,
+  "yuzde": 0
+ },
+ "sekerbank-sube": {
+  "kod": 200,
+  "boy": 16490,
+  "yuzde": 0
+ },
+ "fibabanka-emevduat": {
+  "kod": 200,
+  "boy": 375202,
+  "yuzde": 362
+ },
+ "odeabank-vadeli": {
+  "kod": 200,
+  "boy": 117125,
+  "yuzde": 374
+ },
+ "hsbc-evadeli": {
+  "kod": 200,
+  "boy": 131315,
+  "yuzde": 2
+ },
+ "alternatif-emevduat": {
+  "kod": 200,
+  "boy": 395410,
+  "yuzde": 10
+ },
+ "burgan-vadeli": {
+  "kod": 200,
+  "boy": 52712,
+  "yuzde": 25
+ },
+ "on-vadeli": {
+  "kod": 200,
+  "boy": 69902,
+  "yuzde": 3
+ },
+ "turkiyefinans-katilma": {
+  "kod": 200,
+  "boy": 168347,
+  "yuzde": 0
+ },
+ "turkiyefinans-tanisma": {
+  "ayni": "turkiyefinans-katilma"
+ },
+ "albaraka-katilma": {
+  "kod": 200,
+  "boy": 206226,
+  "yuzde": 11
+ },
+ "emlakkatilim-katilma": {
+  "kod": 200,
+  "boy": 127162,
+  "yuzde": 13
+ },
+ "ziraatkatilim-katilma": {
+  "kod": 200,
+  "boy": 7469,
+  "yuzde": 0
+ },
+ "ziraat-ihtiyac": {
+  "kod": 200,
+  "boy": 45205,
+  "yuzde": 10
+ },
+ "vakifbank-ihtiyac": {
+  "kod": 200,
+  "boy": 176444,
+  "yuzde": 3
+ },
+ "garanti-ihtiyac": {
+  "kod": 200,
+  "boy": 240313,
+  "yuzde": 3
+ },
+ "isbank-ihtiyac": {
+  "kod": 200,
+  "boy": 340788,
+  "yuzde": 17
+ },
+ "akbank-ihtiyac": {
+  "kod": 200,
+  "boy": 6679,
+  "yuzde": 0
+ },
+ "yapikredi-ihtiyac": {
+  "kod": 200,
+  "boy": 598764,
+  "yuzde": 41
+ },
+ "qnb-ihtiyac": {
+  "kod": 200,
+  "boy": 89799,
+  "yuzde": 14
+ },
+ "denizbank-ihtiyac": {
+  "kod": 200,
+  "boy": 338120,
+  "yuzde": 3
+ },
+ "ing-ihtiyac": {
+  "kod": 200,
+  "boy": 64843,
+  "yuzde": 24
+ },
+ "hsbc-ihtiyac": {
+  "kod": 200,
+  "boy": 123411,
+  "yuzde": 14
+ },
+ "sekerbank-ihtiyac": {
+  "kod": 200,
+  "boy": 291312,
+  "yuzde": 14
+ },
+ "fibabanka-ihtiyac": {
+  "kod": 200,
+  "boy": 298344,
+  "yuzde": 12
+ },
+ "odeabank-ihtiyac": {
+  "kod": 200,
+  "boy": 124744,
+  "yuzde": 4
+ },
+ "alternatif-ihtiyac": {
+  "kod": 200,
+  "boy": 487722,
+  "yuzde": 76
+ },
+ "on-ihtiyac": {
+  "kod": 200,
+  "boy": 85845,
+  "yuzde": 33
+ },
+ "anadolubank-ihtiyac": {
+  "kod": 200,
+  "boy": 444276,
+  "yuzde": 4
+ },
+ "burgan-ihtiyac": {
+  "kod": 200,
+  "boy": 99084,
+  "yuzde": 144
+ },
+ "turkiyefinans-ihtiyac": {
+  "kod": 200,
+  "boy": 122868,
+  "yuzde": 33
+ },
+ "kuveytturk-ihtiyac": {
+  "kod": 200,
+  "boy": 136894,
+  "yuzde": 0
+ },
+ "vakifkatilim-ihtiyac": {
+  "kod": 200,
+  "boy": 144613,
+  "yuzde": 8
+ },
+ "ziraat-tasit": {
+  "ayni": "ziraat-ihtiyac"
+ },
+ "halkbank-tasit": {
+  "kod": 200,
+  "boy": 426496,
+  "yuzde": 0
+ },
+ "isbank-tasit": {
+  "kod": 200,
+  "boy": 306820,
+  "yuzde": 23
+ },
+ "ziraat-konut": {
+  "ayni": "ziraat-ihtiyac"
+ },
+ "vakifbank-konut": {
+  "kod": 200,
+  "boy": 175409,
+  "yuzde": 2
+ },
+ "akbank-konut": {
+  "kod": 200,
+  "boy": 239394,
+  "yuzde": 3
+ },
+ "qnb-konut": {
+  "kod": 200,
+  "boy": 92938,
+  "yuzde": 21
+ }
+}

@@ -1,0 +1,129 @@
+Ana içeriğe atla
+Daha yüksek erişilebilirlik modunu aç
+Hakkımızda
+Ürün ve Hizmet Ücretleri
+Kendim İçin
+İşim İçin
+Müşteri Ol
+İnternet Bankacılığı Giriş
+Mevduat
+Kartlar
+Krediler
+Para Transferi
+Ödeme İşlemleri
+Yatırım
+Sigorta
+Yeni Nesil Bankacılık
+Ziraat Dinamik Plus
+Kampanyalar
+Ana Sayfa  Kendim İçin  Mevduat  Vadeli Hesaplar  Dinamik Kazandıran Hesap
+Dinamik Kazandıran Hesap
+Hem Vadesiz Hem Vadeli
+
+
+Dinamik Kazandıran Hesap ile gün içinde finansal işlemlerinizi gerçekleştirirken, birikimleriniz değerlenir!
+
+Dinamik Kazandıran Hesap Faiz Oranları
+
+
+
+
+
+*Dinamik Kazandıran hesabınızdaki toplam bakiyenin 10.000.000 TL'yi aşması durumunda faizlendirilecek maksimum tutar 8.250.000 TL'dir.
+
+
+
+Faizlendirilecek Tutar Aralığı (TL)	Faiz Oranı (%)
+5.000-9.999	45
+10.000-24.999	45
+25.000-49.999	45
+50.000-99.999	45
+100.000-249.999	45
+250.000-499.999	45
+500.000-749.999	45
+750.000-999.999	45
+1.000.000-1.999.999	45
+2.000.000-2.999.999	45
+3.000.000-3.999.999	45
+4.000.000-4.999.999	45
+5.000.000-5.999.999	45
+6.000.000-6.999.999	45
+7.000.000-7.999.999	45
+8.000.000-8.250.000	45
+Dinamik Kazandıran Hesap-Tutar Aralığı (TL)	Faizlendirilmeyecek Tutar (TL)
+10.000-24.999	5.000
+25.000-49.999	7.500
+50.000-99.999	15.000
+100.000-249.999	40.000
+250.000-499.999	90.000
+500.000-749.999	150.000
+750.000-999.999	175.000
+1.000.000-1.999.999	325.000
+2.000.000-2.999.999	525.000
+3.000.000-3.999.999	725.000
+4.000.000-4.999.999	850.000
+5.000.000-5.999.999	950.000
+6.000.000-6.999.999	1.200.000
+7.000.000-7.999.999	1.450.000
+8.000.000-8.999.999	1.600.000
+9.000.000-99.999.999	1.750.000
+
+
+
+Özellikleri
+
+Dinamik Kazandıran Hesap ilişkili bir vadesiz hesabın bağlandığı vadeli bir mevduat üründür. Dinamik Kazandıran Hesap-Tutar Aralığına tekabül eden toplam hesap bakiyesine göre her gün saat 23:30 itibarıyla faizlendirilmeyecek tutar belirlenmekte, faizlendirilmeyen tutarın üzerinde kalan bakiye (faizlendirilecek tutar) vadeli hesaba aktarılarak gecelik olarak nemalandırılmaktadır. Faizlendirilmeyen tutar ise ilişkili vadesiz hesapta izlenmektedir. Faizlendirilecek tutarın kullanılabilmesi için Dinamik Kazandıran Hesap’ın kapatılması gerekmektedir.
+
+Faiz tahakkuku ertesi gün hesaba yansıtılmaktadır.
+Faizlendirilmeyecek tutara vadesiz mevduat faizi uygulanmaktadır.
+Hesap bakiyesinin asgari hesap açılış tutarının altına düşmesi durumunda tüm bakiyeye vadesiz mevduat faizi uygulanmaktadır.
+Hesabın vade başlangıç tarihinde kapatılması durumunda faiz uygulanmamaktadır.
+Hesaba, saat 17:00’ye kadar yatırılan tutarlara aynı gün valörlü olarak faiz işletilir, saat 17:00 sonrasında yatırılan tutarlar için faiz tahakkuku bir sonraki gündür.
+Dinamik Kazandıran Hesaba ilişkin Banka tarafından serbestçe belirlenen; asgari ve azami hesap açılış tutarlarına, hesap tutar aralıklarına, faizlendirilecek tutar aralıklarına, faizlendirilmeyecek tutarlara ve faiz oranlarına www.ziraatdinamik.com.tr internet sitesinde yer verilmektedir.
+
+Dinamik Kazandıran Hesaptaki bakiye tüm para transfer işlemleri ve ödemelerinde kullanılabilmekte olup bu hesaba Kredili Mevduat Hesabı ve Yatırım Hesabı tanımlanamaz.
+
+Dinamik Kazandıran Hesap yalnızca Türk Lirası (TL) cinsinden açılabilecektir.
+
+Müşteri tarafından aynı anda sadece 1 adet Dinamik Kazandıran Hesap açılabilecektir.
+
+Hesaba ilişkin vergi kesintileri geçerli cari vergi oranları üzerinden hesaplanacak olup Banka yürürlükte bulunan oranda ve tutarda her türlü ücret, komisyon, vergi, resim, harç, fon vb. parasal yükümlülükleri müşterinin hesabına resen borç kaydetmeye yetkilidir.
+
+Tasarruf Mevduatı Güvencesi Hakkında Duyuru
+
+07.11.2006 tarih ve 26339 sayılı Resmi Gazete’de yayımlanan "Sigortaya Tabi Mevduat ve Katılım Fonları ile Tasarruf Mevduatı Sigorta Fonunca Tahsil Olunacak Primlere Dair Yönetmelik" hükümleri ve Tasarruf Mevduatı Sigorta Fonu Fon Kurulu Kararı çerçevesinde; Bankamızda Türk Lirası, döviz ve kıymetli maden cinsinden mevduatı hesaplarının anaparaları ile bu hesaplara ilişkin faiz reeskontları toplamının her bir kişi için 1.200.000* (birmilyonikiyüzbin) Türk Lirası’na kadar olan kısmı sigorta kapsamındadır.
+
+*Belirtilen tutar her yıl, bir önceki yıla ilişkin olarak 4.1.1961 tarihli ve 213 sayılı Vergi Usul Kanunu uyarınca tespit ve ilan edilen yeniden değerleme oranı dikkate alınarak takvim yılı başından geçerli olmak üzere Tasarruf Mevduatı Sigorta Fonu Kurulu tarafından artırılır.
+(Bu sayfa yeni pencerede açılacaktır)
+(Bu sayfa yeni pencerede açılacaktır)
+(Bu sayfa yeni pencerede açılacaktır)
+(Bu sayfa yeni pencerede açılacaktır)
+(Bu sayfa yeni pencerede açılacaktır)
+(Bu sayfa yeni pencerede açılacaktır)
+App Store'da indir. Bu sayfa yeni pencerede açılacaktır.
+ 
+Google Play'de indir. Bu sayfa yeni pencerede açılacaktır.
+ 
+Huawei AppGallery'de indir. Bu sayfa yeni pencerede açılacaktır.
+Bize Ulaşın
+Yatırımcı İlişkileri
+Sıkça Sorulan Sorular
+Haberler ve Duyurular
+Hesaplama Araçları
+Planlı Kesintiler ve Çalışmalar
+Bilgi Toplumu Hizmetleri
+(Bu sayfa yeni pencerede açılacaktır)
+Engelsiz Bankacılık
+Site Haritası
+©
+2026
+- Ziraat Dinamik Banka A.Ş.
+Kişisel Verilerin Korunması
+Çerez Politikası
+Gizlilik ve Güvenlik
+Yasal Uyarı
+Sözleşmeler ve Formlar
+
+İnternet sitemizde, sizlere hızlı ve güvenli bir ziyaret deneyimi sunabilmek için kişisel bilgilerinizin gizliliğine uygun çerezler kullanılmaktadır.
+
+Detaylar için Çerez Politikamızı inceleyebilirsiniz.

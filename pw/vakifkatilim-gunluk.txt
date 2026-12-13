@@ -1,0 +1,107 @@
+3
+Bildirimler
+Yatırımcı İlişkileri
+Şube ve ATM'ler
+Ürün ve Hizmet Ücretleri
+English
+Kendim İçin
+İşim İçin
+Hakkımızda
+İnternet Şube
+Müşteri Ol
+Ana Sayfa
+Kendim İçin
+Hesaplar
+Katılma Hesapları
+Günlük Hesap
+Günlük Hesap
+
+Günlük Hesap'la Çekilir, Dert Değil! Hesabınızdan para çekseniz de vadeniz bozulmadan kazanmaya devam edin.
+
+Müşteri Ol
+Günlük Hesap Nedir?
+
+Günlük Hesap, müşterilerimizin birikimlerini her gün değerlendirerek, finansal kazançlarını anlık olarak hissedebilecekleri bir fon toplama ürünüdür.
+
+Cari hesabın kullanım kolaylığı ile katılma hesabının kazancını bir araya getiren, TL cinsinden açılabilen, günlük kâr payı kazandıran bir hesap türüdür. Günlük Hesabınıza aktardığınız tutar üzerinden kâr payı hesaplanır ve cari hesapta kalacak bakiyeniz kâr payı hesaplamasına dâhil edilmez.
+
+Günlük Hesap Özellikleri Nelerdir?
+Günlük Hesap; “Günlük Katılma” ve “Günlük Cari” olmak üzere 2 alt hesaptan oluşmaktadır.
+Günlük Hesap açılırken, “Günlük Cari” hesap otomatik açılmaktadır.
+Günlük Hesap, TL para birimiyle açılabilir.
+Aynı döviz cinsinden yalnızca bir adet Günlük Hesap açılabilir.
+“Hoş Geldin Oranı”, 10.000 TL ile 10.000.000 TL arasındaki bakiyeler için geçerlidir.
+8 Aralık 2025 tarihi ve sonrasında müşterimiz olanlar; 45 gün boyunca 99/1 paylaşımlı “Hoş Geldin Oranı’ndan” faydalanır. 45 gün sonra ise bakiyesine göre mevcut standart orana geçiş yapılır.
+“Hoş Geldin Oranı’ndan” yararlanan müşterilerimiz, süresi dolmadan günlük hesabını kapattığı takdirde kampanyadan bir daha yararlanamayacaktır.
+8 Aralık 2025 tarihinden önce müşterimiz olanlar, 100.000 TL’ye kadar olan hesap açılışlarında 85/15; 100.000 TL üzerindeki hesap açılışlarında ise 90/10 kâr paylaşım oranından yararlanabilir.
+Günlük Katılma Hesabı kapatılmadığı sürece hesapta bakiye olmasa dahi hesap kapanmaz.
+Günlük Cari Hesap’taki bakiye azaldığında, eksik tutar otomatik olarak Günlük Katılma Hesabı’ndan tamamlanır. Cari hesapta fazla bakiye oluştuğunda ise bu tutar otomatik olarak katılma hesabına aktarılır. Tüm bu işlemler, banka tarafından belirlenen saatlerde sistem tarafından otomatik gerçekleşir.
+16.00-16.30 arasında Günlük Cari Hesap’tan, Günlük Katılma Hesabı’na bakiye aktarımı hesap sahibi tarafından manuel yapılmalıdır.
+Günlük Hesap'ta getiri elde edebilmek için Günlük Cari ve Günlük Katılma hesaplarındaki toplam bakiyenin en az 10.000 TL olması gerekir.
+Günlük Hesap toplam bakiyesi, belirlenen minimum tutar altına düşerse ilgili gün için kâr dağıtımı yapılmaz ve katılma hesabında bulunan mevcut bakiye cari hesaba aktarılır.
+İş günlerinde 16.30’dan önce açılan günlük hesapların vade başlangıç tarihi aynı gündür. Vade başlangıç tarihi aynı gün olan Günlük Katılma Hesaplarına iş günü 16.30 sonrasında, hafta sonları ve resmî tatillerde para yatırılamaz.
+İş günlerinde 16.30'dan sonra, resmî tatil veya hafta sonunda açılan günlük hesapların vade başlangıç tarihi bir sonraki iş günüdür. Günlük Katılma Hesaplarına, vade başlangıç günü 16.30’a kadar para yatırılabilir.
+Günlük Hesap’a bağlı açılan Günlük Cari Hesabınızı, dilediğiniz zaman temel bankacılık işlemleriniz için kullanabilirsiniz.
+Günlük Katılma Hesabı kapatılmadan, Günlük Cari Hesap da kapatılamaz.
+Günlük Hesap’tan tüm müşterilerimiz dijital kanallarımız ve şubelerimiz aracılığıyla faydalanabilmektedir.
+Hesaba uygulanacak stopaj oranı %17,5’tir.
+Yarım iş günlerinde işlem saati sınırı 12.30 olarak uygulanır.
+Tümünü Göster
+Günlük Hesap Kâr Payı Oranları Nedir?
+Hoş geldin Süresi	Hoş geldin Kâr Paylaşım Oranı	Bakiye Bant Aralığı	Cari Tutar	Standart Oran
+45 Gün	99/1	10.000-25.000 TL	5,000	85/15
+25.001-50.000 TL	7,500
+50.001 -100.000 TL	10,000
+100.001-250.000 TL	25,000	90/10
+250.001-500.000 TL	50,000
+500.001-1.000.000 TL	100,000
+1.000.001-2.000.000	200,000
+2.000.001-3.000.000	300,000
+3.000.001-4.000.000	400,000
+4.000.001-5.000.000	500,000
+5.000.001 - 10.000.000 TL	750,000
+-	-	10.000.001 TL- 100.000.000 TL	2,000,000	90/10
+
+Tümünü Göster
+Günlük Hesap ile ilgili Sıkça Sorulan Sorular
+Nasıl Yardımcı Olabiliriz?
+Yardımcı Konular
+Yardım Merkezi
+Vakıf Katılım'a Ulaşın
+Şubeler ve ATM'ler
+Bizimle İletişime Geçin
+İletişim Bilgileri
+Bizi Arayın
+444 44 77
+YARDIMCI SAYFALAR
+Müşteri Ol
+Kampanyalar
+Hesaplama Araçları
+Kar Paylaşım Oranları
+Katılma Hesapları
+Bireysel Bankacılık
+Dijital Bankacılık
+Finansmanlar
+Kartlar
+Satılık Gayrimenkuller
+Blog
+Katılım Bankacılığı
+İnsan Kaynakları
+Özel Durum Açıklamaları
+Politikalarımız
+BİZİ TAKİP EDİN
+VAKIF KATILIM MOBİL ŞUBE
+Site Haritası
+Çerez Politikası
+Kişisel Verilerin Korunması
+Bilgi Toplumu Hizmetleri
+Sözleşmeler ve Formlar
+Gizlilik Politikası
+Engelsiz Bankacılık
+© 2026 Vakıf Katılım Bankası AŞ
+
+Vakıf Katılım olarak, kullanıcı deneyimini iyileştirmek, kişiselleştirmek, size uygun teklifler sunabilmek için çerezler kullanıyoruz. Çerez ayarlarını yönetmek için "Çerezleri Özelleştirin" seçeneğine tıklayabilir. Sitemizdeki çerezler hakkında detaylı bilgi almak için Çerez Politikası’nı inceleyebilirsiniz.
+
+Çerezleri Özelleştirin
+Reddet
+Kabul Ediyorum

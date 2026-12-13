@@ -1,0 +1,79 @@
+İçeriğe geç
+Hadi Katılım Bankası Ürün ve Hizmet Ücretleri
+Ana Sayfa
+Hakkımızda
+Ürünlerimiz
+Etik Bankacılık
+Kampanyalar
+Bize Ulaşın
+
+
+
+
+
+Günlük Kazandıran Hesap
+
+
+Günlük Kazandıran Hesap Nedir?
+
+İş günleri saat 17:00’de vadesiz (özel cari) hesaptaki birikiminin, ilgili bakiye aralığı için belirlenen alt ve üst limitler kapsamında bir bölümü vadesiz hesapta bırakılır, Vadesiz Alt Limitin üzerinde kalan tutar, sistem tarafından değerlenmesi için Günlük Kazandıran Vadeli (Katılma) Hesabına otomatik aktarılarak avantajlı kâra katılma oranlarıyla günlük olarak değerlenir.
+
+Limitler ve Kâra Katılma Oranları
+Günlük Kazandıran Hesap Hesap Limitler ve Kâra Katılma Oranları
+Getiri Oranı (%)	Günlük Kazandıran Hesabındaki Tutar Aralığı	Vadesiz Alt Limit*	Stopaj Oranı	Kâra Katılma Oranı
+Alt Limit	Üst Limit
+44,00%	10.000	50.000	7.500 TL	17,50%	91,67/8,33
+44,00%	50.001	100.000	15.000 TL	17,50%	91,67/8,33
+44,00%	100.001	250.000	30.000 TL	17,50%	91,67/8,33
+44,00%	250.001	500.000	60.000 TL	17,50%	91,67/8,33
+44,00%	500.001	1.250.000	150.000 TL	17,50%	91,67/8,33
+44,00%	1.250.001	2.500.000	300.000 TL	17,50%	91,67/8,33
+42,00%	2.500.001	5.000.000	500.000 TL	17,50%	87,5/12,5
+42,00%	5.000.001	10.000.000	1.000.000 TL	17,50%	87,5/12,5
+42,00%	10.000.001	20.000.000	2.000.000 TL	17,50%	87,5/12,5
+
+
+
+Getiri tutarı, gün sonundaki Günlük Kazandıran Hesabındaki Tutar Aralığına (Vadesiz Alt Limit + Günlük Kazandıran Vadeli Hesap bakiye toplamına) göre değişkenlik gösterebilir.
+
+Günlük Kazandıran Hesapta kâr payı oluşabilmesi için vadesiz hesabındaki bakiyenin Banka tarafından belirlenen bakiye aralıkları ve ilgili alt limit koşulları kapsamında değerlemeye konu olması gerekir. İlk bakiye aralığının 10,000 TL ile başlaması sebebi ile bakiyenin Günlük Kazandıran Hesap'ta değerlenebilmesi için saat 17.00 itibarıyla vadesiz hesabında en az 10.000 TL bulunması gerekir. Saat 17.00 itibarıyla hesabında 10.000 TL bulunması durumunda, ilgili bakiye aralığı için geçerli alt limit tutarı olan 7.500 TL vadesiz hesabında bırakılır. Kalan 2.500 TL ise değerlenmesi için vadeli hesabına aktarılır.
+
+*Belirtilen oran ve tutarlar taahhüt olmayıp geçmiş dönemlerde dağıtılan kâr paylarının referans alınması ile öngörülen yıllık brüt getiri oranlarıdır.
+
+Günlük Kazandıran Hesap Nasıl Çalışır?
+Banka’nın belirlediği bakiye aralıklarına göre, vadesiz hesaptaki toplam bakiyenin bulunduğu aralığa karşılık gelen alt limit tutarı saat 17:00’de vadesiz hesapta bırakılır. Bu tutarın üzerinde kalan bakiye, değerlenmek üzere için Günlük Kazandıran Vadeli Hesaba otomatik olarak aktarılır. Günlük Kazandıran Ana Hesabından Günlük Kazandıran Vadeli hesabına aktarım, hafta içi iş günlerinde saat 17:00’de, yarım iş günlerinde ise saat 12:30’da gerçekleşir.
+Aktarım gerçekleştikten sonra, vadesiz veya Günlük Kazandıran Vadeli Hesabından para kullanılması durumunda sistem, belirli aralıklarla Vadesiz ve Günlük Kazandıran Vadeli hesap bakiyelerinin toplamını kontrol eder. Toplam bakiyein bulunduğu aralığa karşılık gelen vadesiz alt limitin altında bakiye kalması durumunda Günlük Kazandıran Vadeli hesabından vadesiz hesaba tamamlama yapılır.
+Belirlenen limit aralığında kârın oluşması durumunda gece Günlük Kazandıran Vadeli Hesap bakiyesi, kâr tutarıyla birlikte vadesiz hesaba geri aktarılır.
+Kâr Getirisinden Yararlanmak İçin Alt Ve Üst Bakiye Aralığı Nedir?
+
+Vadesiz hesap bakiyesinin ilgili bakiye aralığı için belirlenen alt limitin altında olması durumunda saat 17.00’de Günlük Kazandıran Vadeli Hesaba para aktarımı gerçekleşmez. Vadesiz hesap bakiyesinin üst limitin üzerinde olması durumunda ise sistem üst limiti aşan kısım Günlük Kazandıran Vadeli Hesaba aktarılmaz.
+
+İşlem Saatleri Dışında, Hafta Sonu Ve Resmi Tatillerde Vadesiz Hesaba Gelen Bakiyeler İçin Getiri Alabilir Miyim?
+
+İş günlerinde saat 17:00’de alt limit tutarının üzerindeki bakiye Günlük Kazandıran Vadeli hesabına aktarıldıktan sonra vadesiz hesabına para yatırırsan, sonradan yatırılan tutar ertesi iş gününe kadar Günlük Kazandıran Vadeli Hesaba konu edilemez.
+
+Temdit Koşulları Nelerdir?
+
+Günlük Kazandıran Vadeli Hesapta vade 1 iş günüdür. Kâr oluşması durumunda bakiye, kâr tutarıyla birlikte günlük olarak vadesiz hesaba aktarılır. Hafta sonlarında kâr aktarımı 3 günlük, resmî tatillerde ise tatil gün sayısı kadar dönemi kapsar.
+Yeni vade sonunun hafta sonu tatiline gelmesi durumunda vade ilk iş gününe ötelenir. Hesap, yenileme tarihinde geçerli olan Kâra Katılma Oranı üzerinden ayrıca bir talimata gerek olmaksızın yenilenir.
+
+Günlük Kazandıran Hesaba Nasıl Para Yatırabilirim?
+
+Gün içerisinde vadesiz hesabına para yatırabilir ve hesabından para çekebilirsin. Ancak Günlük Kazandıran Vadeli Hesabına doğrudan para yatırma işlemi yapamazsın. Vadesiz hesabından Günlük Kazandıran Vadeli Hesabına aktarım, iş günlerinde yalnızca bir kez, saat 17.00’de otomatik olarak gerçekleşir. Yarım iş günlerinde aktarım saat 12.30’da yapılır.
+
+Günlük Kazandıran Hesabımdan Nasıl Para Çekebilirim?
+
+Günlük Kazandıran Vadeli hesabından para çekme işlemi, Günlük Kazandıran Vadeli hesap detayı içerisindeki “Para Çıkar” menüsü üzerinden yapılabilmektedir.
+
+Alt Limit Üzerindeki Tutar Saat 17:00’da Günlük Kazandıran Vadeli Hesaba Aktarıldıktan Sonra İhtiyaç Olması Durumunda Günlük Kazandıran Vadeli Hesabımdaki Parayı Kullanabilir Miyim?
+
+Evet, vadesiz ve Günlük Kazandıran Vadeli Hesabındaki bakiyeni dilediğin zaman kullanabilirsin. Saat 17.00’de alt limit üzerinde kalan bakiye Günlük Kazandıran Vadeli Hesabına aktarıldıktan sonra vadesiz hesabındaki bakiyeyi kullanmaya devam edebilirsin.
+Vadesiz hesabındaki bakiyenin yeterli olmaması durumunda Günlük Kazandıran Vadeli Hesabından vadesiz hesabına para aktarımı yapabilirsin. Günlük Kazandıran Vadeli Hesabından vade tarihinden önce para çekmen durumunda çekilen kısım için kâr payı ödemesi yapılmaz.
+
+Günlük Kazandıran Hesabı Dilediğimde Kapatabilir Miyim?
+
+Evet, herhangi bir kısıt bulunmaksızın Günlük Kazandıran Hesabını vadesiz hesap detay ekranı üzerinden 7/24 dilediğin zaman kapatabilirsin.
+
+Günlük Kazandıran Hesaptan İstediğim Zaman EFT/Fast/ Havale Gibi Para Transferi İşlemi Yapabilir Miyim?
+
+Vadesiz ve ilişkilendirilen vadeli hesabındaki bakiyeni dilediğin zaman kısmen veya tamamen kullanabilirsin.

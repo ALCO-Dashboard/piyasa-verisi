@@ -1,0 +1,54 @@
+Marifetli Hesap TL Amount Brackets	Signboard (Standard) Gross Interest Rate	Gross Welcome Interest Rate	Required Demand Deposit Account Balance to Give Additional Interest to the Marifetli Hesap (TL)	Additional Gross Interest Rate to be Given for Holding Balance in Demand Deposit Account	Number of Funds Required to be given for Additional Interest Rate	Type of Fund Required for Additional Interest Rate	Additional Gross Interest to be given for Fund Purchase
+0 - 1.999 TL	-	-	-	-	-	-	-
+2.000 - 9.999 TL	%8.50	40,50%	5.000	4.00%	25.000	TKM	%0.50
+10.000 - 24.999 TL	%8.50	40,50%	5.000	4.00%	25.000	TKM	%0.50
+25.000 - 49.999 TL	%8.50	40,50%	5.000	4.00%	25.000	TKM	%0.50
+50.000 - 99.999 TL	%18.50	40,50%	7.500	4.00%	25.000	TKM	%0.50
+100.000 - 149.999 TL	%26.50	40,50%	15.000	4.00%	25.000	TKM	%0.50
+150.000 - 199.999 TL	%26.50	40,50%	15.000	4.00%	25.000	TKM	%0.50
+200.000 - 299.999 TL	%26.50	40,50%	30.000	4.00%	25.000	TKM	%0.50
+300.000 - 499.999 TL	%31.00	40,50%	30.000	4.00%	25.000	TKM	%0.50
+500.000 - 749.999 TL	%31.00	40,50%	50.000	4.00%	25.000	TKM	%0.50
+750.000 – 999.999 TL	%31.00	40,50%	100.000	4.00%	25.000	TKM	%0.50
+1.000.000 - 1.499.999 TL	%31.50	40,50%	150.000	4.00%	25.000	TKM	%0.50
+1.500.000 - 1.999.999 TL	%31.50	40,50%	175.000	4.00%	25.000	TKM	%0.50
+2.000.000 – 2.999.999 TL	%31.50	40,50%	250.000	4.00%	25.000	TKM	%0.50
+3.000.000 – 3.999.999 TL	%31.00	40,50%	300.000	4.00%	25.000	TKM	%0.50
+4.000.000 – 4.999.999 TL	%31.00	40,50%	425.000	4.00%	25.000	TKM	%0.50
+5.000.000 – 5.999.999 TL	%31.00	40,50%	525.000	4.00%	25.000	TKM	%0.50
+6.000.000 – 7.000.000 TL	%31.00	40,50%	600.000	4.00%	25.000	TKM	%0.50
+7.000.001 - 9.000.000 TL	%29.50	40,50%	750.000	4.00%	25.000	TKM	%0.50
+9.000.001 - 10.000.000 TL	%29.50	40,50%	900.000	4.00%	25.000	TKM	%0.50
+10.000.001-12.499.999 TL	%28.50	40,50%	1.150.000	4.00%	25.000	TKM	%0.50
+12.500.000-15.000.000 TL	%28.50	40,50%	1.300.000	4.00%	25.000	TKM	%0.50
+Over 15.000.001 TL	-	-	-	-	-	-	-
+Marifetli Hesap USD Amount Brackets	Signboard (Standard) Gross Interest	Gross Welcome Interest	Required Demand Deposit Account Balance to Give Additional Interest to the Marifetli Hesap (USD)	Additional Gross Interest
+0 - 19.999 USD	%0	-	-	-
+20.000 - 24.999 USD	%0.20	%2.00	750	%0.05
+25.000 - 49.999 USD	%0.20	%2.00	1.000	%0.05
+50.000 - 500.000 USD	%0.20	%2.00	1.500	%0.05
+500.001 - 2.000.000 USD	%0.20	-		-
+Over 2.000.001 USD	%0	-	-	-
+Marifetli Hesap EUR Amount Brackets	Signboard (Standard) Gross Interest	Gross Welcome Interest	Required Demand Deposit Account Balance to Give Additional Interest to the Marifetli Hesap (EUR)	Additional Gross Interest
+0 - 19.999 EUR	%0	-	-	-
+20.000 - 24.999 EUR	%0.15	%0.50	600	%0.05
+25.000 - 39.999 EUR	%0.15	%0.50	850	%0.05
+40.000 - 500.000 EUR	%0.15	%0.50	1.000	%0.05
+500.001 - 2.000.000 EUR	%0.15	-		-
+Over 2.000.001 EUR	%0	-	-	-
+Marifetli Hesap GBP Amount Brackets	Signboard (Standard) Gross Interest	Gross Welcome Interest	Required Demand Deposit Account Balance to Give Additional Interest to the Marifetli Hesap (GBP)	Additional Gross Interest
+0 - 99 GBP	%0	-	-	-
+100 - 249 GBP	%0	-	-	-
+250 - 999 GBP	%0	-	-	-
+1.000 - 19.999 GBP	%0	-	-	-
+20.000 - 29.999 GBP	%0.01	%0.01	750	-
+30.000 - 500.000 GBP	%0.01	%0.01	750	-
+500.001 - 2.000.000 GBP	%0.01	-	-	-
+Over 2.000.001 GBP	%0	-	-	-
+Tutar Aralığı	23.10.2017 tarihi itibariyle Marifetli Hesap'a Ek Faiz Verilebilmesi İçin Gerekli Vadesiz Mevduat Bakiyesi
+1.000 - 25.000 EUR	600
+25.001 - 40.000 EUR	850
+1.000 - 25.000 USD	750
+25.001 - 50.000 USD	1000
+1.000 - 15.000 GBP	500
+15.001 - 30.000 GBP	750

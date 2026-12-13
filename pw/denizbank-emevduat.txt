@@ -1,0 +1,182 @@
+Menüye Git
+İçeriğe Git
+3
+Hakkımızda
+Yatırımcı İlişkileri
+MobilDeniz
+Şube ve ATM Bul
+Ürün ve Hizmet Ücretleri
+EN
+Kendim İçin
+İşim İçin
+Hesaplar
+Krediler
+Kartlar
+Dijital Bankacılık
+Para Transferi ve Ödemeler
+Yatırım
+Sigorta ve Emeklilik
+Afili Bankacılık
+Özel Bankacılık
+Müşteri Ol
+İnternet Bankacılığı
+Ana Sayfa
+Hesaplar
+E-Mevduat
+E-Mevduat
+
+Tek tıkla vadeli hesabınızı açın, birikimlerinizi hemen değerlendirin.
+
+Hesap Aç
+
+Özellikleri
+İlginizi Çekebilir
+Özellikleri
+MobilDeniz, İnternet Bankacılığı ve Telefon Bankacılığı üzerinden, şubeye gitmeden anında vadeli mevduat hesabı açabilirsiniz.
+Türk Lirası, Amerikan Doları, Euro veya altın cinsinden birikimlerinizi değerlendirebilirsiniz.
+Size özel avantajlı faiz oranlarından yararlanabilirsiniz.
+Mevduat hesabınıza istediğiniz zaman, istediğiniz yerden kolayca erişebilirsiniz.
+Resmi kuruluşlar, kredi kuruluşları ve finansal kuruluşlar hariç olmak üzere, yurt içi şubelerde açılmış TL, döviz ve kıymetli maden cinsinden mevduatlar; her bir mevduat bankasında, her bir kişi için 2026 yılı itibarıyla 1.200.000 TL’ye kadar sigorta kapsamındadır.
+E-Mevduat için aynı gün valörlü hesap açılışı son saati 17:00’dır. İş günlerinde 17:00 sonrası ve tatil günlerinde açılan hesaplar, ertesi iş günü valörü ile açılmaktadır.
+Belirtilen faiz oranları yıllık, brüt ve basit faiz oranlarıdır.
+Yalnızca Türkiye’de yerleşik gerçek kişi ve bireysel müşteriler için geçerlidir.
+Vadeli Mevduat Hesaplama
+TL
+USD
+EUR
+Yatırılacak Tutar
+TL
+1.000 TL
+20.000.000 TL
+Vade
+Gün
+1 Gün
+365 Gün
+Kazanılacak Net Faiz
+0,68 TL
+Vade Sonu Tutarı
+1.000,68 TL
+E-Mevduat Faiz Oranı
+%30.25
+Hemen Başvur
+
+*Hesaplama araçları sadece bilgi amaçlı hazırlanmış olup, bağlayıcı bir nitelik içermemektedir.
+
+Türk Lirası
+Amerikan Doları
+Euro
+Vade Aralığı	Tutar Aralığı
+Gün	1.000 - 49.999.99	50.000 - 99.999.99	100.000 - 249.999.99	249.999.99- 499.999.99	250.000 - 499.000	500.000 - 999.999.99	1.000.000 - 4.999.999.99	5.000.000 - 9.999.999.99	10.000.000 - 99.999.999.99	100.000.000 - 20.000.000.000
+0-6	28.25%	28.25%	28.25%	28.25%	28.50%	28.50%	29.00%	29.00%	29.75%	29.75%
+7-27	29.25%	29.25%	29.25%	29.25%	29.50%	29.50%	29.50%	29.50%	29.50%	29.50%
+28-31	32.50%	32.50%	32.50%	32.75%	33.00%	33.00%	33.50%	33.50%	33.50%	33.50%
+32-45	32.50%	32.50%	32.50%	32.75%	33.00%	33.00%	33.50%	33.50%	33.50%	33.50%
+46-91	32.50%	32.50%	32.50%	32.75%	33.00%	33.00%	33.25%	33.25%	33.25%	33.25%
+92-95	32.75%	32.75%	32.75%	33.00%	33.00%	33.00%	33.50%	33.50%	33.50%	33.50%
+96-180	32.00%	32.00%	32.25%	32.00%	32.50%	32.75%	33.00%	33.00%	33.00%	33.00%
+181-365	32.00%	32.00%	32.00%	32.00%	32.50%	32.75%	33.00%	33.00%	33.00%	33.00%
+366-400	32.00%	32.00%	32.00%	32.00%	32.50%	32.75%	33.00%	33.00%	33.00%	33.00%
+
+Bilgi: E-Mevduat için aynı gün valörlü hesap açılış son saati 17:00 olup, iş günlerinde 17:00 sonrası ve tatil günlerinde açılan vadeli hesaplar ertesi iş günü valörü ile açılmaktadır.
+
+İlginizi Çekebilir
+MevduatFON
+
+Tek bir hesap altında çifte yatırım imkânı sağlayan MevduatFon ile kârınızı yükseltin!
+
+Konut Hesap
+
+DenizBank’ın avantajlarla dolu dünyasında konut sahibi olmak çok kolay!
+
+Şube ve ATM Bul
+Hizmet saatleri ve adres bilgileri ile size en yakın Şube ve ATM’yi bulun.
+Yardım Merkezi
+En iyi bankacılık deneyimi için sorularınıza hızlı çözümler elde edin.
+Faydalı Linkler
+MobilDeniz
+Dijital Bankacılık
+Kampanyalar
+Şube ve ATM
+Yatırımcı İlişkileri
+Sürdürülebilirlik
+Blog
+Yardım Merkezi
+Emekli Promosyon
+Başvurular ve Nakit İhtiyaçlar
+Süper Limit
+İhtiyaç Kredisi
+Alışveriş Kredisi
+Tüketici Kredisi
+Eğitim Kredisi
+Taşıt Kredisi
+Konut Kredisi
+Kentsel Dönüşüm Kredisi
+Kaptan Hesap
+E-Mevduat Hesap
+Vadeli Döviz Hesabı
+Vadeli Altın Hesabı
+Vadeli Mevduat Hesabı
+Tasarruf Ettiren Hesap
+Kart Dünyası
+Sanal Kart
+DenizBank Maximum Kredi Kartı
+DenizBank Maximum Black
+DenizBank Maximum Emekli
+Nakit Avans
+Banka Kartları
+Hesaplama Araçları
+Vadeli Mevduat Hesaplama
+İhtiyaç Kredisi Hesaplama
+Taksitli Nakit Avans Hesaplama
+Peşine Taksit Hesaplama
+Kredili Mevduat Hesaplama
+Konut (Ev) Kredisi Hesaplama
+Kişisel Cüzdan
+Yatırım
+Döviz
+Piyasalar
+Hisse Senedi
+Eurobond
+Repo
+Halka Arz
+Forex
+Yatırım Fonları
+VİOP
+Hazine Bonosu / Devlet Tahvili
+ELÜS
+Sigorta ve Ödemeler
+Fatura Ödeme
+Hızlı Geçiş Sistemi (HGS)
+Maaş Ödeme
+Vergi Ödeme
+MTV Ödeme
+Trafik Cezası Ödeme
+İstanbul Kart Yükleme
+Pasaport Defter Bedeli Ödeme
+Trafik Sigortası
+Araç Sigortası (Kasko)
+Konut Sigortası
+Sağlık Sigortası
+Hayat Sigortası
+Zorunlu Deprem Sigortası (DASK)
+Çerez Aydınlatma
+Gizlilik Politikası
+Bilgi Toplumu Hizmetleri
+Engelsiz Bankacılık
+Kişisel Verilerin Korunması
+Güvenlik
+İletişim
+Hakkımızda
+Sözleşme ve Formlar
+© 2026 DenizBank
+Diğer Sitelerimiz
+Intertech
+Deniz Akademi
+DenizFactoring
+DenizLeasing
+DenizFilo
+DenizYatırım
+DenizPortföy
+Deniz GYO
+Denizfx
+Diğer Sitelerimiz
