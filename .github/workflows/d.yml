@@ -1,0 +1,22 @@
+name: BDDK sertifika deneme
+on: push
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q requests cryptography certifi
+      - run: |
+          cd bankacilik && python - <<'P'
+          import ssl
+          from cryptography import x509
+          pem = ssl.get_server_certificate(("www.bddk.org.tr", 443), timeout=20)
+          c = x509.load_pem_x509_certificate(pem.encode())
+          print("YAPRAK", c.subject.rfc4514_string(), "| VEREN", c.issuer.rfc4514_string(), c.not_valid_after_utc)
+          import guncelle as g
+          s = g.bddk_oturum()
+          r = s.get("https://www.bddk.org.tr/BultenHaftalik/", timeout=40)
+          print("DURUM", r.status_code, len(r.text))
+          P
