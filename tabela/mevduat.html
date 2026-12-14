@@ -192,7 +192,7 @@ details.ac>div{margin-top:10px}
     else P = P.sort((a, b) => b.deger - a.deger);
     const d = o.ondalik ?? 2;
     if (!P.length) { box.innerHTML = `${o.baslik ? `<div class="note" style="font-weight:600;color:var(--ink)">${esc(o.baslik)}</div>` : ""}<div class="note" style="padding:40px 0;text-align:center">Bu seçimde gösterilecek oran yok.</div>`; if (leg) leg.innerHTML = ""; return null; }
-    const w = Math.max(320, box.clientWidth || 900), dar = w < 640, ust = o.ust ? o.ust + (o.baslik ? 22 : 0) : (o.baslik ? 42 : 22), h = 278 + ust, m = { l: 38, r: dar ? 8 : 104, t: ust, b: 80 };   // ust: grafiğin içindeki düğmeler için boşluk   // ust: grafiğin içindeki düğmeler için boşluk
+    const w = Math.max(320, box.clientWidth || 900), dar = w < 640, ust = o.ust ? o.ust + (o.baslik ? 22 : 0) : (o.baslik ? 42 : 22), h = (window.ssBoy ? window.ssBoy(box, 278) : 278) + ust, m = { l: 38, r: dar ? 8 : 104, t: ust, b: 80 };   // ust: grafiğin içindeki düğmeler için boşluk   // ust: grafiğin içindeki düğmeler için boşluk
     m.l = Math.max(38, Math.min(120, Math.round(P[0].ad.length * 5.6 * .77 - (w - 140) / P.length / 2 + 14)));
     const iw = w - m.l - m.r, ih = h - m.t - m.b;
     const O = o.olcek || olcek(P.map(p => p.deger)), Y = v => m.t + ih - (v - O.mn) / (O.mx - O.mn) * ih;
