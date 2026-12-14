@@ -39,6 +39,7 @@ jobs:
             git --work-tree=site checkout FETCH_HEAD -- zk 2>/dev/null || true
             git --work-tree=site checkout FETCH_HEAD -- ozet 2>/dev/null || true
             git --work-tree=site checkout FETCH_HEAD -- bilanco 2>/dev/null || true
+            git --work-tree=site checkout FETCH_HEAD -- tabela 2>/dev/null || true
             git show FETCH_HEAD:durum.json > site/durum.json 2>/dev/null || rm -f site/durum.json
             git reset -q
           fi
@@ -74,6 +75,7 @@ jobs:
 
       - name: Sayfayı yayınla
         run: |
+          git fetch -q --depth 1 origin main && git checkout -q FETCH_HEAD -- bankacilik/yv && python bankacilik/yv.py --site site || true
           cd site
           git init -q -b gh-pages
           git config user.name "fon-detay-bot"

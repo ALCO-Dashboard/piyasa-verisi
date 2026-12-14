@@ -1,0 +1,52 @@
+name: Yatırım vekaleti verisini yayınla
+
+# bankacilik/yv/ klasörüne Excel yüklenince yalnızca yatırım vekaleti verisini (bankacilik/data/yv.json) yeniler.
+# Diğer işlerin kuyruğuna girmez (ayrı sıra); yaklaşık 1 dakikada yayında olur.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "bankacilik/yv/**"
+      - "bankacilik/yv.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yv-yukle
+  cancel-in-progress: false
+
+jobs:
+  yv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: bankacilik
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Gerekli paketi kur
+        run: pip install -q openpyxl
+
+      - name: Yayındaki siteyi al
+        run: git clone -q --depth 1 -b gh-pages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site
+
+      - name: Excel'leri derle ve yayınla
+        run: |
+          python bankacilik/yv.py --site site
+          cd site
+          git config user.name "fon-detay-bot"
+          git config user.email "fon-detay-bot@users.noreply.github.com"
+          git add bankacilik/data/yv.json
+          git diff --cached --quiet && { echo "Değişiklik yok"; exit 0; }
+          git commit -q -m "Yatırım vekaleti verisi güncellendi"
+          for i in 1 2 3 4 5; do
+            git push -q origin gh-pages && exit 0
+            sleep 5; git pull -q --rebase -X theirs origin gh-pages || { git rebase --abort; git reset -q --hard origin/gh-pages; python ../bankacilik/yv.py --site .; git add bankacilik/data/yv.json; git commit -q -m "Yatırım vekaleti verisi güncellendi"; }
+          done
+          exit 1

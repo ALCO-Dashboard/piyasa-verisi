@@ -16,6 +16,7 @@ on:
     paths:
       - "katilim/**"
       - "bankacilik/**"
+      - "!bankacilik/yv/**"
       - "ortak/**"
       - "makro/**"
       - "tcmb/**"
@@ -130,10 +131,12 @@ jobs:
       - name: Sayfayı yayınla
         if: always()
         run: |
+          git fetch -q --depth 1 origin main && git checkout -q FETCH_HEAD -- bankacilik/yv && python bankacilik/yv.py --site site || true
           cd site
           git config user.name "fon-detay-bot"
           git config user.email "fon-detay-bot@users.noreply.github.com"
           git add -A
           git diff --cached --quiet && { echo "Değişiklik yok"; exit 0; }
           git commit -q -m "Katılım / bankacılık sayfaları güncellendi"
+          git pull -q --rebase -X theirs origin gh-pages || true
           git push origin gh-pages

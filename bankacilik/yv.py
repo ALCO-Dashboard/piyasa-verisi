@@ -87,3 +87,26 @@ def derle(klasor):
             "updated": dt.date.today().isoformat(), "kaynak": "Piyasa istihbaratı (Excel)",
             "series": [{"code": k, "name": a} for k, a in ks], "dates": tarihler,
             "vals": {k: [seriler[(k, a)].get(t) for t in tarihler] for k, a in ks}}
+
+
+def yayinla(site, klasor=None, log=print):
+    """Excel'leri derleyip site/bankacilik/data/yv.json'a yazar (tam sayfa derlemesini beklemeden)."""
+    import json
+    klasor = klasor or os.path.join(os.path.dirname(os.path.abspath(__file__)), "yv")
+    veri = os.path.join(site, "bankacilik", "data")
+    os.makedirs(veri, exist_ok=True)
+    yol = os.path.join(veri, "yv.json")
+    g = derle(klasor)
+    if g:
+        json.dump({"groups": {g["code"]: g}}, open(yol, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        log(f"Yatırım vekaleti: {len(g['series'])} seri, son {g['dates'][-1]}")
+    elif os.path.exists(yol):
+        os.remove(yol)
+    return g
+
+
+if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--site", default="site")
+    yayinla(ap.parse_args().site)

@@ -656,13 +656,7 @@ def main():
     try:                                                             # Yatırım Vekaleti piyasa verisi (elle yüklenen Excel)
         sys.path.insert(0, KOK)
         import yv
-        g = yv.derle(os.path.join(KOK, "yv"))
-        yol = os.path.join(veri_dizin, "yv.json")
-        if g:
-            json.dump({"groups": {g["code"]: g}}, open(yol, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-            log(f"Yatırım vekaleti: {len(g['series'])} seri, son {g['dates'][-1]}")
-        elif os.path.exists(yol):
-            os.remove(yol)
+        yv.yayinla(a.site, os.path.join(KOK, "yv"), log)
     except Exception as e:
         log(f"Yatırım vekaleti verisi derlenemedi: {type(e).__name__}: {e}")
     html = open(os.path.join(KOK, "sayfa.html"), encoding="utf-8").read()

@@ -314,6 +314,8 @@ td .sm.up{color:var(--up)} td .sm.down{color:var(--down)}
 .hidden{display:none!important}
 /* TCMB yerleşimi */
 iframe.gomu{display:block;width:100%;height:80vh;border:0;background:transparent}
+.yukle{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:600;color:var(--accent,#c8102e);text-decoration:none;border:1px solid currentColor;border-radius:9px;padding:0 6px;line-height:16px;white-space:nowrap}
+.yukle:hover{background:var(--accent,#c8102e);color:#fff}
 .tbgomu{padding:0;overflow:hidden;background:transparent;border:0}
 #tPanels:empty{display:none}
 section[data-pane="katilim"]{margin:0 -16px}
@@ -1215,7 +1217,8 @@ const TOPICS = {
       { id: "kredi", name: "Kredi faiz ve kâr oranları", modes: { akim: { mevduat: "bie_kt100h", katilim: "bie_kt200h" }, stok: { mevduat: "bie_kt210a", katilim: "bie_kt210aks", finansman: "bie_fs101a" } } },
       { id: "mevduat", name: "Mevduat faiz ve katılma hesabı kâr oranları", modes: { akim: { mevduat: "bie_mt100h", katilim: "bie_mt200h" }, stok: { mevduat: "bie_mt210ags" } } } ] },
     { section: "Yatırım Vekaleti Piyasa Verisi", items: [
-      { id: "yv_piyasa", name: "Yatırım vekaleti oranları (özel / kamu)", g: { genel: "yv_piyasa" } } ] },
+      { id: "yv_piyasa", name: "Yatırım vekaleti oranları (özel / kamu)", g: { genel: "yv_piyasa" },
+        yukle: "https://github.com/ALCO-Dashboard/piyasa-verisi/upload/main/bankacilik/yv" } ] },
     // bankaların kendi sayfalarındaki oranlar (tabela/): ayrı sayfa olarak gömülür
     { section: "Banka Tabela Fiyatları", items: [
       { id: "tb_mevduat", name: "Mevduat ve katılma hesabı oranları", gomu: "../tabela/mevduat.html" },
@@ -1651,7 +1654,7 @@ function renderTcmb() {
   $("#tBanks").closest(".bar").classList.add("hidden");      // banka grubu seçimi grafiklerin içinde
   $("#tBanks").innerHTML = tBanks().map(b => `<button class="chip" aria-pressed="${S.tBankSet.includes(b.key)}" data-b="${b.key}"><span class="dot" style="background:${gColor(b.key)}"></span>${esc(b.name)}</button>`).join("");
   $("#tBankNote").textContent = TBANK_NOTE[S.tSub] || "";
-  const navLabel = it => `${esc(it.name)}${it.g.genel ? '<span class="gen">GENEL</span>' : ""}`;
+  const navLabel = it => `${esc(it.name)}${it.g.genel ? '<span class="gen">GENEL</span>' : ""}${it.yukle ? `<a class="yukle" href="${it.yukle}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Piyasa istihbaratı Excel'ini yükle (GitHub). Yükledikten yaklaşık 1-2 dakika sonra sayfada görünür.">↑ Excel yükle</a>` : ""}`;
   $("#tNav").innerHTML = secs.map(s => `<details class="tsec" data-sec="${esc(s.section)}"${S.tClosed.has(S.tSub + "|" + s.section) && !s.items.some(it => sel.includes(it)) ? "" : " open"}><summary>${esc(s.section)}</summary>`
     + s.items.map(it => { const hv = it.modes || it.gomu || S.tBankSet.some(b => tHas(it, b)); return `<label class="${hv ? "" : "off"}" title="${hv ? "" : esc(S.tBankSet.map(gName).join(", ")) + " için yayımlanmıyor"}"><input type="checkbox" data-t="${it.id}" ${sel.some(x => x.id === it.id) ? "checked" : ""}><span>${navLabel(it)}</span></label>`; }).join("") + `</details>`).join("");
   const prs = sel.filter(it => !it.gomu).flatMap(it => it.modes ? [{ f: it }] : tPairs([it]));
