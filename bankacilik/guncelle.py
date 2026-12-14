@@ -66,13 +66,57 @@ def coz(env, sifre):
 
 
 # ---------------------------------------------------------------- BDDK oturumu
+def _ara_sertifikalar(host="www.bddk.org.tr", log=print):
+    """Sunucunun gösterdiği sertifikadaki AIA "CA Issuers" adresinden ara sertifikaları (PEM) indirir.
+    BDDK sertifikasını yenilediğinde ara sertifika da değişiyor; elde tutulan dosya eskiyince doğrulama düşüyordu.
+    Sertifika burada yalnızca adres okumak için alınır; asıl doğrulama yine certifi kökleriyle requests'te yapılır."""
+    import ssl
+    from cryptography import x509
+    from cryptography.x509.oid import ExtensionOID, AuthorityInformationAccessOID
+    from cryptography.hazmat.primitives.serialization import Encoding, pkcs7
+    pemler = []
+    try:
+        c = x509.load_pem_x509_certificate(ssl.get_server_certificate((host, 443), timeout=20).encode())
+        for _ in range(3):
+            if c.issuer == c.subject:
+                break
+            try:
+                aia = c.extensions.get_extension_for_oid(ExtensionOID.AUTHORITY_INFORMATION_ACCESS).value
+            except x509.ExtensionNotFound:
+                break
+            url = next((d.access_location.value for d in aia if d.access_method == AuthorityInformationAccessOID.CA_ISSUERS), None)
+            if not url:
+                break
+            ham = requests.get(url, timeout=20, headers={"User-Agent": UA}).content
+            if b"-----BEGIN" in ham:
+                c = x509.load_pem_x509_certificate(ham)
+            else:
+                try:
+                    c = x509.load_der_x509_certificate(ham)
+                except ValueError:
+                    c = pkcs7.load_der_pkcs7_certificates(ham)[0]
+            pemler.append(c.public_bytes(Encoding.PEM).decode())
+            log(f"BDDK ara sertifika: {c.subject.rfc4514_string()[:90]}")
+    except Exception as e:
+        log(f"UYARI BDDK ara sertifika indirilemedi: {type(e).__name__}: {e}")
+    return pemler
+
+
+_BDDK_PAKET = None
+
+
 def bddk_oturum():
-    """BDDK ara sertifikayı göndermiyor; certifi + o ara sertifika ile doğrulanır (doğrulama kapatılmaz)."""
-    paket = tempfile.NamedTemporaryFile("w", suffix=".pem", delete=False)
-    paket.write(open(certifi.where()).read() + "\n" + open(os.path.join(KOK, "bddk_ara_sertifika.pem")).read())
-    paket.close()
+    """BDDK ara sertifikayı göndermiyor; certifi + o ara sertifika(lar) ile doğrulanır (doğrulama kapatılmaz).
+    Ara sertifika sunucunun sertifikasından her çalıştırmada bulunur; eski dosya yedek olarak kalır."""
+    global _BDDK_PAKET
+    if _BDDK_PAKET is None:
+        paket = tempfile.NamedTemporaryFile("w", suffix=".pem", delete=False)
+        paket.write(open(certifi.where()).read() + "\n" + open(os.path.join(KOK, "bddk_ara_sertifika.pem")).read()
+                    + "\n" + "\n".join(_ara_sertifikalar()))
+        paket.close()
+        _BDDK_PAKET = paket.name
     s = requests.Session()
-    s.verify = paket.name
+    s.verify = _BDDK_PAKET
     s.headers.update({"User-Agent": UA})
     return s
 
