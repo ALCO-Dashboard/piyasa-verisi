@@ -505,6 +505,12 @@ def swap_ihale_oku():
         return None
     j = {k: kol(*v) for k, v in {"tarih": ("IHALE TARIHI",), "valor": ("VALOR",), "vade": ("VADE TARIHI",), "dc": ("DOVIZ",),
                                  "vt": ("VADE TURU",), "yon": ("IHALE TURU",), "tutar": ("GERCEKLESEN",), "oran": ("ORTALAMA",)}.items()}
+    # "ORTALAMA / AVG" birden çok kez geçebilir (swap puanı ve oran blokları); oran sütunu değerleri 0-1,5 arası (0,3681 = %36,81)
+    adaylar = [k for k, b in enumerate(bas) if b.startswith("ORTALAMA")]
+    def oran_mi(k):
+        v = [r[k] for r in rows[1:] if k < len(r) and isinstance(r[k], (int, float))]
+        return bool(v) and sum(0 < x < 1.5 for x in v) >= 0.9 * len(v)
+    j["oran"] = next((k for k in reversed(adaylar) if oran_mi(k)), adaylar[-1] if adaylar else None)
     if any(v is None for v in j.values()):
         raise RuntimeError(f"beklenen sütunlar yok: {[k for k, v in j.items() if v is None]}")
     gun = lambda x: x.date().isoformat() if isinstance(x, dt.datetime) else x.isoformat() if isinstance(x, dt.date) else None
