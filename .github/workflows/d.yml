@@ -11,9 +11,12 @@ jobs:
       - uses: actions/setup-python@v6
         with: {python-version: "3.12"}
       - run: sudo apt-get install -y -q poppler-utils >/dev/null && pip install -q requests
-      - run: python arastirma/guncelle.py --site site
+      - run: |
+          git fetch -q --depth 1 origin arastirma-deneme-veri3 && mkdir -p site && git --work-tree=site checkout FETCH_HEAD -- arastirma && git reset -q
+          curl -sSL -A "Mozilla/5.0" "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Duyurular/Takvim" -o site/takvim_ham.html
+          python arastirma/guncelle.py --site site
       - name: Yayınla
         run: |
-          cd site && git init -q -b arastirma-deneme-veri3 && git add -A
+          cd site && git init -q -b arastirma-deneme-veri4 && git add -A
           git -c user.name=bot -c user.email=bot@x commit -qm veri
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" arastirma-deneme-veri3
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" arastirma-deneme-veri4
