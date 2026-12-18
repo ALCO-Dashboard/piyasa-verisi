@@ -8,21 +8,12 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
-      - run: sudo apt-get install -y -q poppler-utils >/dev/null
-      - name: FİR tarihleri
-        run: |
-          mkdir -p out
-          git fetch -q --depth 1 origin arastirma-deneme-veri && git checkout -q FETCH_HEAD -- fir
-          for f in fir/20*.html; do
-            u=$(grep -o 'href="/wps/wcm/connect/[^"]*\.pdf[^"]*"' "$f" | head -1 | sed 's/^href="//; s/"$//; s/&amp;/\&/g')
-            curl -sSL -A "Mozilla/5.0" "https://www.tcmb.gov.tr$u" -o x.pdf
-            echo "== $f" >> out/fir_tarih.txt
-            pdftotext -l 3 x.pdf - 2>/dev/null | grep -E -m 3 "20[0-9][0-9]" >> out/fir_tarih.txt
-            sleep 2
-          done
-          cat out/fir_tarih.txt
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: sudo apt-get install -y -q poppler-utils >/dev/null && pip install -q requests
+      - run: python arastirma/guncelle.py --site site
       - name: Yayınla
         run: |
-          cd out && git init -q -b arastirma-deneme-veri2 && git add -A
+          cd site && git init -q -b arastirma-deneme-veri3 && git add -A
           git -c user.name=bot -c user.email=bot@x commit -qm veri
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" arastirma-deneme-veri2
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" arastirma-deneme-veri3
