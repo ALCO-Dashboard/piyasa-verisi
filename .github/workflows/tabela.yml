@@ -39,7 +39,9 @@ jobs:
         run: git clone --depth 1 -b gh-pages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site
 
       - name: Banka sayfalarını oku
-        run: python tabela/guncelle.py --site site
+        run: |
+          python tabela/guncelle.py --site site
+          python ortak/bolumler.py --site site || true
 
       - name: Sayfaları kopyala
         run: cp tabela/mevduat.html tabela/kredi.html site/tabela/ && mkdir -p site/ortak && cp ortak/ust.js ortak/sunum.js site/ortak/

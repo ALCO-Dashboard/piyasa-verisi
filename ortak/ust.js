@@ -1,5 +1,6 @@
 // Ortak üst başlık: DOST KATILIM - PİYASA VERİLERİ (ALCO)
 // Kullanım: <div id="alcoTop"></div><script src="<kök>/ortak/ust.js" data-page="banka|katilim|tefas|makro|tcmb" data-root="<kök>/"></script>
+// Üst menüdeki sayılar: o sekmede kullanıcının henüz bakmadığı, yeni veri gelmiş alt sekme sayısı (aşağıda YENI; imzalar ortak/bolumler.py).
 // Kök index.html (kabuk.html) data-shell="1" ile çağırır: sekmeler iframe olarak açılır, sayfa yeniden yüklenmez.
 // Kabuk içinde açılan sayfalarda başlık çizilmez; tema kabuktan window.alcoTema ile gelir.
 // Tarih, PPK geri sayımı, koyu/açık tema ve veri güncelliği (durum.json) gösterir.
@@ -53,6 +54,86 @@
       return r;
     };
   })();
+
+  // ---------------------------------------------------------------- "yeni veri" işaretleri
+  // Her alt sekmenin bir veri imzası var (durum.json: tek kaynaklı sekmelerde son_veri, diğerlerinde bolum[...].imza).
+  // Tarayıcı her sekmede en son gördüğü imzayı saklar (localStorage "alco-gorulen"). İmza değiştiyse (yeni veri geldiyse)
+  // alt sekmede yeşil nokta, üst menüde o sekmedeki yeni alt sekme sayısı görünür. Sekme ekranda ~1,5 sn açık kalınca görülmüş sayılır.
+  const YENI = (() => {
+    if (new URLSearchParams(location.search).get("sunum")) return null;
+    const B = [ // id, ad, üst sekme, sayfa, alt sekme seçicisi, üst seçici, imza kaynağı (d: durum anahtarı, b: bolum)
+      ["ozet", "Özet", "ozet", "ozet", "body", null, "d:ozet"],
+      ["bddk_h", "BDDK Haftalık Bülten", "banka", "banka", '#bFreq [data-f="w"]', '#tabs [data-tab="bddk"]', "d:bddk_haftalik"],
+      ["bddk_a", "BDDK Aylık Bülten", "banka", "banka", '#bFreq [data-f="m"]', '#tabs [data-tab="bddk"]', "d:bddk_aylik"],
+      ["pp", "TCMB Para Politikası", "banka", "banka", '#tSub [data-p="pp"]', '#tabs [data-tab="tcmb"]', "d:politika"],
+      ["rezerv", "TCMB Rezervler", "banka", "banka", '#tSub [data-p="rezerv"]', '#tabs [data-tab="tcmb"]', "d:rezerv"],
+      ["zk", "TCMB Zorunlu Karşılık", "banka", "banka", '#tSub [data-p="zk"]', '#tabs [data-tab="tcmb"]', "d:zk"],
+      ["faiz", "TCMB Faiz, Kâr Payı ve Kart", "banka", "banka", '#tSub [data-p="faiz"]', '#tabs [data-tab="tcmb"]', "b:tcmb_faiz"],
+      ["aylik", "TCMB Para ve Banka (Aylık)", "banka", "banka", '#tSub [data-p="aylik"]', '#tabs [data-tab="tcmb"]', "b:tcmb_aylik"],
+      ["haftalik", "TCMB Para ve Banka (Haftalık)", "banka", "banka", '#tSub [data-p="haftalik"]', '#tabs [data-tab="tcmb"]', "b:tcmb_haftalik"],
+      ["katilim", "Katılım Bülteni", "banka", "banka", '#tabs [data-tab="katilim"]', null, "d:katilim"],
+      ["tefas", "TEFAS", "tefas", "tefas", "body", null, "d:tefas"],
+      ["enf", "Enflasyon", "makro", "makro", '#mkTabs [data-mk="enf"]', '#tabs [data-tab="makro"]', "d:tufe"],
+      ["buyume", "Büyüme", "makro", "makro", '#mkTabs [data-mk="buyume"]', '#tabs [data-tab="makro"]', "b:eko_buyume"],
+      ["istihdam", "İstihdam", "makro", "makro", '#mkTabs [data-mk="istihdam"]', '#tabs [data-tab="makro"]', "b:eko_istihdam"],
+      ["uretim", "Üretim Endeksleri", "makro", "makro", '#mkTabs [data-mk="uretim"]', '#tabs [data-tab="makro"]', "b:eko_uretim"],
+      ["guven", "Güven Endeksleri", "makro", "makro", '#mkTabs [data-mk="guven"]', '#tabs [data-tab="makro"]', "b:eko_guven"],
+      ["dis", "Dış Ticaret ve Dış Denge", "makro", "makro", '#mkTabs [data-mk="dis"]', '#tabs [data-tab="makro"]', "b:eko_dis"],
+      ["butce", "Bütçe", "makro", "makro", '#mkTabs [data-mk="butce"]', '#tabs [data-tab="makro"]', "b:eko_butce"],
+      ["hazine", "Hazine Borçlanma", "makro", "makro", '#mkTabs [data-mk="hazine"]', '#tabs [data-tab="makro"]', "d:hazine"],
+      ["ps_faiz", "Kâr/Faiz/Swap Oranları", "makro", "makro", '#psTabs [data-ps="faiz"]', '#tabs [data-tab="piyasa"]', "d:piyasa"],
+      ["ps_bist", "BIST Bülten Verileri", "makro", "makro", '#psTabs [data-ps="bist"]', '#tabs [data-tab="piyasa"]', "d:bist"],
+      ["ps_gosterge", "Gösterge Oranlar", "makro", "makro", '#psTabs [data-ps="gosterge"]', '#tabs [data-tab="piyasa"]', "b:ps_bbg"],
+      ["ps_endeks", "Endeks ve Emtia", "makro", "makro", '#psTabs [data-ps="endeks"]', '#tabs [data-tab="piyasa"]', "b:ps_bbg"],
+      ["ps_swap", "Yabancı Stoğu", "makro", "makro", '#psTabs [data-ps="swap"]', '#tabs [data-tab="piyasa"]', "b:ps_swap"],
+      ["ps_borc", "Banka Borçlanmaları", "makro", "makro", '#psTabs [data-ps="borc"]', '#tabs [data-tab="piyasa"]', "b:ps_borc"],
+      ["bilanco", "Banka Bilanço Verileri", "bilanco", "bilanco", "body", null, "d:bilanco"],
+      ["fir", "Finansal İstikrar Raporu", "arastirma", "arastirma", '#sekme [data-k="fir"]', null, "b:fir"],
+      ["er", "Enflasyon Raporu", "arastirma", "arastirma", '#sekme [data-k="er"]', null, "b:er"]];
+    const PENCERE = 7 * 864e5, ANAH = "alco-gorulen";
+    let D = {};
+    const gorulen = () => { try { return JSON.parse(localStorage.getItem(ANAH) || "{}") || {}; } catch (e) { return {}; } };
+    const imza = b => { const [t, k] = b[6].split(":"); const e = t === "d" ? D[k] : (D.bolum || {})[k];
+      const dg = t === "d" ? ((D.bolum || {})["d:" + k] || {}).degisti || e && e.guncelleme : e && e.degisti;
+      return e ? { i: t === "d" ? e.son_veri : e.imza, z: Date.parse(dg) || 0 } : null; };
+    const yeniMi = (b, G) => { const x = imza(b); return !!x && x.i != null && G[b[0]] !== x.i && Date.now() - x.z < PENCERE; };
+    const liste = () => { const G = gorulen(); return B.filter(b => yeniMi(b, G)); };
+    const gor = b => { const x = imza(b); if (!x) return; const G = gorulen(); if (G[b[0]] === x.i) return; G[b[0]] = x.i;
+      try { localStorage.setItem(ANAH, JSON.stringify(G)); } catch (e) {} dinleyen.forEach(f => f()); };
+    const dinleyen = [];
+    addEventListener("storage", e => { if (e.key === ANAH) dinleyen.forEach(f => f()); });
+    const hazir = fetch(ROOT + "durum.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { D = j || {}; return D; });
+    setInterval(() => fetch(ROOT + "durum.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)
+      .then(j => { if (j) { D = j; dinleyen.forEach(f => f()); } }), 10 * 6e4);
+
+    // sayfa içi: alt sekmelerde nokta, ekranda açık kalan sekmeyi "görüldü" say
+    const benim = B.filter(b => b[3] === PAGE);
+    if (benim.length && !(me.dataset.shell === "1")) {
+      document.head.appendChild(Object.assign(document.createElement("style"), { textContent:
+        ".alco-yeni{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1f8a4c;margin-left:6px;vertical-align:1px;box-shadow:0 0 0 2px rgba(31,138,76,.22);flex:none}" }));
+      const aktif = el => !!el && (el === document.body || el.getAttribute("aria-pressed") === "true" || el.getAttribute("aria-selected") === "true" || el.classList.contains("on") || el.classList.contains("active"));
+      const ekranda = () => { if (document.visibilityState !== "visible") return false;
+        try { let w = window; while (w.frameElement) { const f = w.frameElement; if (f.hidden || !f.getClientRects().length) return false; w = w.parent; } } catch (e) {} return true; };
+      const nokta = (el, var_) => { if (!el || el === document.body) return; let n = el.querySelector(":scope > .alco-yeni");
+        if (var_ && !n) { n = document.createElement("span"); n.className = "alco-yeni"; n.title = "Yeni veri"; el.appendChild(n); } else if (!var_ && n) n.remove(); };
+      const sure = {};
+      const tur = () => {
+        const G = gorulen(), ust = {};
+        for (const b of benim) {
+          const y = yeniMi(b, G), el = b[4] === "body" ? document.body : document.querySelector(b[4]), u = b[5] && document.querySelector(b[5]);
+          nokta(el, y); if (u) ust[b[5]] = (ust[b[5]] || false) || y;
+          if (y && el && aktif(el) && (!u || aktif(u)) && (el === document.body || el.getClientRects().length) && ekranda()) {
+            sure[b[0]] = (sure[b[0]] || 0) + 1; if (sure[b[0]] >= 2) gor(b);
+          } else sure[b[0]] = 0;
+        }
+        for (const [sel, y] of Object.entries(ust)) nokta(document.querySelector(sel), y);
+      };
+      dinleyen.push(tur);
+      hazir.then(() => { tur(); setInterval(tur, 800); });
+    }
+    return { B, liste, hazir, dinleyen };
+  })();
+
   const host = document.getElementById("alcoTop"); if (!host) return;
   const SHELL = me.dataset.shell === "1";
   let EMBED = false, IC = false;     // IC: kabuktaki bir sayfanın içine gömülü (ör. Bankacılık → TCMB Rezervler)
@@ -236,10 +317,17 @@ ${PAGE === "tefas" ? "#thm{display:none!important}" : ""}`;
       fr.appendChild(p); btn.setAttribute("aria-expanded", "true");
     };
     document.addEventListener("click", () => { const o = fr.querySelector(".at-pop"); if (o) { o.remove(); btn.setAttribute("aria-expanded", "false"); } });
-    for (const [k] of TABS) {
-      const rs = rows.filter(r => r.tab === k && r.has); if (!rs.length) continue;
-      const b = host.querySelector(`a[data-k="${k}"] .b`), n = rs.filter(r => r.ok).length;
-      b.textContent = n < rs.length ? "!" : "✓"; b.title = `${n}/${rs.length} kaynak güncel`; if (n < rs.length) b.classList.add("w"); b.hidden = false;
+    // üst menü: her sekmede yeni veri gelen (henüz bakılmamış) alt sekme sayısı
+    if (YENI) {
+      const rozet = () => {
+        const L = YENI.liste();
+        for (const [k] of TABS) {
+          const b = host.querySelector(`a[data-k="${k}"] .b`), n = L.filter(x => x[2] === k);
+          b.classList.remove("w"); b.hidden = !n.length; b.textContent = n.length || "";
+          b.title = n.length ? "Yeni veri: " + n.map(x => x[1]).join(", ") : "";
+        }
+      };
+      YENI.dinleyen.push(rozet); YENI.hazir.then(rozet);
     }
   });
 })();
