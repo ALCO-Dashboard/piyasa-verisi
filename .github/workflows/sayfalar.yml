@@ -130,6 +130,7 @@ jobs:
       - name: Sayfayı yayınla
         if: always()
         run: |
+          python ortak/bolumler.py --site site || true      # alt sekmelerin "yeni veri" imzaları
           cd site
           git config user.name "fon-detay-bot"
           git config user.email "fon-detay-bot@users.noreply.github.com"

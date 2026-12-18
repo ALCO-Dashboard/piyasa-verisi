@@ -43,6 +43,7 @@ jobs:
       - name: Raporları güncelle
         run: |
           python arastirma/guncelle.py --site site
+          python ortak/bolumler.py --site site || true
           mkdir -p site/ortak && cp ortak/ust.js ortak/sunum.js site/ortak/
 
       - name: Sayfayı yayınla
@@ -50,7 +51,7 @@ jobs:
           cd site
           git config user.name "fon-detay-bot"
           git config user.email "fon-detay-bot@users.noreply.github.com"
-          git add -A arastirma ortak
+          git add -A arastirma ortak durum.json
           git diff --cached --quiet && { echo "Değişiklik yok"; exit 0; }
           git commit -q -m "Araştırma raporları güncellendi"
           for i in 1 2 3; do git push -q origin gh-pages && exit 0; sleep 5; git pull -q --rebase origin gh-pages; done
