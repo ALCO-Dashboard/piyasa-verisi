@@ -9,36 +9,20 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: sudo apt-get install -y -q poppler-utils >/dev/null
-      - name: Topla
+      - name: FİR tarihleri
         run: |
-          mkdir -p out/fir out/er
-          curl -sSL -A "Mozilla/5.0" https://alco-dashboard.vercel.app/fir.json -o out/fir.json; ls -la out/fir.json
-          T="https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Yayinlar/Raporlar"
-          curl -sSL -A "Mozilla/5.0" "$T/Finansal+Istikrar+Raporu/" -o out/fir_liste.html
-          curl -sSL -A "Mozilla/5.0" "$T/Enflasyon+Raporu/" -o out/er_liste.html
-          ls -la out
-          python3 - <<'P'
-          import re, time, subprocess, html
-          for ad, k in (("fir", "Finansal+Istikrar+Raporu"), ("er", "Enflasyon+Raporu")):
-              s = open(f"out/{ad}_liste.html", encoding="utf-8", errors="ignore").read()
-              L = sorted(set(re.findall(r'href="(/wps/wcm/connect/TR/TCMB\+TR/Main\+Menu/Yayinlar/Raporlar/' + re.escape(k) + r'/[^"#?]+)"', s)))
-              print(ad, len(L)); open(f"out/{ad}_linkler.txt", "w").write("\n".join(L))
-              for u in L:
-                  m = re.search(r"/(20[012]\d)/", u)
-                  if not m or int(m.group(1)) < 2014:
-                      continue
-                  f = f"out/{ad}/" + re.sub(r"[^\w.-]+", "_", u.split(k + "/")[1]) + ".html"
-                  subprocess.run(["curl", "-sSL", "-A", "Mozilla/5.0", "https://www.tcmb.gov.tr" + u, "-o", f])
-                  time.sleep(2)
-          P
-          ls out/fir | head; ls out/er | wc -l
-          curl -sSL -A "Mozilla/5.0" "https://www.tcmb.gov.tr/wps/wcm/connect/77e51296-e41a-4874-9ca0-3c2f466f66c8/enf26_iv_tam.pdf?MOD=AJPERES" -o out/er_2026_iv.pdf
-          curl -sSL -A "Mozilla/5.0" "https://www.tcmb.gov.tr/wps/wcm/connect/98a5dec3-9498-47ef-89b4-0fa2bb4235c2/Tam%2BMetin.pdf?MOD=AJPERES" -o out/fir_2026_ii.pdf
-          ls -la out/*.pdf; file out/*.pdf
-          pdftotext -layout out/er_2026_iv.pdf out/er_2026_iv.txt || true
-          pdftotext -layout out/fir_2026_ii.pdf out/fir_2026_ii.txt || true
+          mkdir -p out
+          git fetch -q --depth 1 origin arastirma-deneme-veri && git checkout -q FETCH_HEAD -- fir
+          for f in fir/20*.html; do
+            u=$(grep -o 'href="/wps/wcm/connect/[^"]*\.pdf[^"]*"' "$f" | head -1 | sed 's/^href="//; s/"$//; s/&amp;/\&/g')
+            curl -sSL -A "Mozilla/5.0" "https://www.tcmb.gov.tr$u" -o x.pdf
+            echo "== $f" >> out/fir_tarih.txt
+            pdftotext -l 3 x.pdf - 2>/dev/null | grep -E -m 3 "20[0-9][0-9]" >> out/fir_tarih.txt
+            sleep 2
+          done
+          cat out/fir_tarih.txt
       - name: Yayınla
         run: |
-          cd out && git init -q -b arastirma-deneme-veri && git add -A
+          cd out && git init -q -b arastirma-deneme-veri2 && git add -A
           git -c user.name=bot -c user.email=bot@x commit -qm veri
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" arastirma-deneme-veri
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" arastirma-deneme-veri2
