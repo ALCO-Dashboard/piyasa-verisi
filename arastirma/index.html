@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Araştırma Raporları · ALCO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --page:#f4f5f7; --surface:#ffffff; --surface-2:#f8f8f6; --ink:#1a1d26; --ink-2:#4f4e4a; --muted:#85837d;
+  --grid:#e7e6e0; --axis:#c3c2b7; --line:rgba(11,11,11,.10); --accent:#c8102e; --accent-wash:#fdecee;
+  --up:#0b7a0b; --down:#c62828; --warn:#b26b00; --warn-wash:#fdf1dc;
+  --c1:#2a78d6; --c2:#eb6834; --c3:#1baf7a; --c4:#6250d6; --c5:#eda100; --c6:#e87ba4;
+  --mono:"DM Mono","SF Mono",ui-monospace,Menlo,monospace; --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark; --page:#0f1012; --surface:#1a1a19; --surface-2:#222220; --ink:#f0efec; --ink-2:#c3c2b7; --muted:#8f8d86;
+  --grid:#2c2c2a; --axis:#3d3d3a; --line:rgba(255,255,255,.10); --accent:#f0525f; --accent-wash:#3a171b;
+  --up:#3fbf3f; --down:#ef6b6b; --warn:#e0a030; --warn-wash:#3a2a10;
+  --c1:#3987e5; --c2:#d95926; --c3:#199e70; --c4:#9085e9; --c5:#c98500; --c6:#d55181;}}
+:root[data-theme="dark"]{
+  color-scheme:dark; --page:#0f1012; --surface:#1a1a19; --surface-2:#222220; --ink:#f0efec; --ink-2:#c3c2b7; --muted:#8f8d86;
+  --grid:#2c2c2a; --axis:#3d3d3a; --line:rgba(255,255,255,.10); --accent:#f0525f; --accent-wash:#3a171b;
+  --up:#3fbf3f; --down:#ef6b6b; --warn:#e0a030; --warn-wash:#3a2a10;
+  --c1:#3987e5; --c2:#d95926; --c3:#199e70; --c4:#9085e9; --c5:#c98500; --c6:#d55181;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+.wrap{max-width:1500px;margin:0 auto;padding-inline:16px}
+main.wrap{padding-block:14px 48px}
+.alco-ic main.wrap{padding-left:0;padding-right:0}
+.bas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.subtabs{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow-x:auto;max-width:100%;background:var(--surface);scrollbar-width:none}
+.subtabs button{border:0;background:none;padding:9px 20px;font-weight:600;font-size:14px;color:var(--ink-2);cursor:pointer;white-space:nowrap;flex:none}
+.subtabs button+button{border-left:1px solid var(--line)}
+.subtabs button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.takvim{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.takvim b{color:var(--ink);font-family:var(--mono);font-weight:500}
+.banner{background:var(--warn-wash);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);color:var(--ink-2);border-radius:10px;padding:9px 14px;font-size:13px;margin-bottom:12px}
+.banner b{color:var(--warn)}
+.rhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.rhead h2{margin:0;font-size:17px;font-weight:700}
+.rhead a{font-size:12.5px}
+.rhead small{color:var(--muted);font-size:12.5px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:5px 12px;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-wash);color:var(--accent)}
+.blokbas{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px;min-width:0;display:flex;flex-direction:column}
+.card h3{margin:0 0 8px;font-size:14px;font-weight:700;line-height:1.3}
+.card .not{font-size:11px;color:var(--muted);font-style:italic;line-height:1.45;margin-top:8px}
+.card.genis{grid-column:1/-1}
+.legend{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-2);margin-top:6px;justify-content:center}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:3px}
+.legend i.k{height:9px;width:9px;vertical-align:0}
+.legend i.d{background:none!important;border-top:2px dashed var(--axis);height:0}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart svg text{font:10.5px var(--sans);fill:var(--muted)}
+.chart svg text.rl{fill:var(--ink-2);font-size:10px}
+.tip{position:absolute;pointer-events:none;opacity:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);z-index:5;min-width:140px;transition:opacity .08s}
+.tip .d{font-weight:700;margin-bottom:3px}
+.tip .r{display:flex;justify-content:space-between;gap:12px}
+.tip .r span{color:var(--ink-2);display:flex;align-items:center;gap:5px}
+.tip .r i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.tip .r b{font-family:var(--mono);font-weight:500}
+.okuma{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:12.5px;color:var(--ink-2);line-height:1.55;margin-top:16px}
+.okuma b{color:var(--ink)}
+table.tb{border-collapse:collapse;width:100%;font-size:12.5px}
+table.tb th{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;padding:7px 8px;text-align:right;border-bottom:1px solid var(--line);vertical-align:bottom}
+table.tb td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono);white-space:nowrap}
+table.tb th:first-child,table.tb td:first-child{text-align:left;font-family:var(--sans);white-space:normal}
+table.tb td small{display:block;color:var(--muted);font-size:10.5px;font-family:var(--sans)}
+table.tb tr.top td{font-weight:700;background:var(--surface-2)}
+.tw{overflow-x:auto}
+.neg{color:var(--down)}.pos{color:var(--up)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .t{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kpi .v{font-family:var(--mono);font-size:25px;line-height:1.2;margin-top:4px}
+.kpi .s{font-size:12px;color:var(--ink-2);margin-top:3px}
+.bos{padding:40px 10px;text-align:center;color:var(--muted)}
+.hidden{display:none!important}
+.ss-izole .card .not{font-size:10px}
+</style>
+</head>
+<body>
+<div id="alcoTop"></div><script src="../ortak/ust.js" data-page="arastirma" data-root="../"></script>
+<main class="wrap">
+  <div class="bas">
+    <div class="subtabs" id="sekme" role="tablist" aria-label="Rapor">
+      <button type="button" data-k="fir" aria-pressed="true">Finansal İstikrar Raporu</button>
+      <button type="button" data-k="er" aria-pressed="false">Enflasyon Raporu</button>
+    </div>
+    <div class="takvim" id="takvim"></div>
+  </div>
+  <section id="firBolum"><div class="bos">FİR verisi yükleniyor…</div></section>
+  <section id="erBolum" class="hidden"><div class="bos">Enflasyon Raporu verisi yükleniyor…</div></section>
+</main>
+<script>
+"use strict";
+const AY = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+const AYU = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const ok = v => v !== null && v !== undefined && Number.isFinite(v);
+const nf = d => new Intl.NumberFormat("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const sr = (v, d) => ok(v) ? nf(d ?? (Math.abs(v) >= 10 ? 1 : 2)).format(v) : "–";
+const RENK = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)"];
+const TAR = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/;
+const etk = t => { const m = TAR.exec(t || ""); return m ? (m[3] ? `${+m[3]} ${AY[+m[2] - 1]} ${m[1].slice(2)}` : `${AY[+m[2] - 1]} ${m[1].slice(2)}`) : t; };
+const uzunTarih = t => { const m = TAR.exec(t || ""); return m ? (m[3] ? `${+m[3]} ${AYU[+m[2] - 1]} ${m[1]}` : `${AYU[+m[2] - 1]} ${m[1]}`) : (t || "–"); };
+function niceTicks(a, b, n) {
+  const span = b - a || 1, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map(k => k * mag).find(s => s >= step0) || 10 * mag;
+  const out = []; for (let v = Math.floor(a / step) * step; v <= b + step * 1e-9; v += step) out.push(+v.toPrecision(12));
+  return out;
+}
+const tickFmt = ts => { const st = ts.length > 1 ? Math.abs(ts[1] - ts[0]) : 1; const d = Math.abs(st - Math.round(st)) < 1e-9 ? 0 : Math.abs(st * 10 - Math.round(st * 10)) < 1e-9 ? 1 : 2; return v => nf(d).format(v); };
+function eksen(vals, sifir) {
+  let a = Math.min(...vals), b = Math.max(...vals);
+  if (sifir) { a = Math.min(a, 0); b = Math.max(b, 0); }
+  if (a === b) { a -= Math.abs(a) * .1 || 1; b += Math.abs(b) * .1 || 1; }
+  const p = (b - a) * .07; if (!(sifir && a === 0)) a -= p; b += p;
+  const ts = niceTicks(a, b, 5); return { a: Math.min(a, ts[0]), b: Math.max(b, ts[ts.length - 1]), ts };
+}
+
+// ======================================================= genel grafik: g = {tip, t, seriler:[{ad, v, eksen, cizim}], referanslar, birim}
+// tip: cizgi | sutun | yigin | yatay | karma ; g.nokta: çizgide noktaları göster (az gözlem)
+function grafik(el, g, opt = {}) {
+  el.innerHTML = "";
+  const S = g.seriler.map((s, i) => ({ ...s, renk: s.renk || RENK[i % RENK.length], eksen: s.eksen || "sol" }));
+  const R = (g.referanslar || []).map(r => ({ ...r, eksen: r.eksen || "sol" }));
+  const n = g.t.length, yatay = g.tip === "yatay";
+  el._ssSeri = { birim: g.birim || "", fmt: v => sr(v), seriler: S.map(s => ({ ad: s.ad, fmt: v => sr(v), p: g.t.map((t, k) => [etk(t), s.v[k]]) })) };
+  const box = el.appendChild(Object.assign(document.createElement("div"), { className: "chart" }));
+  const W = Math.max(300, box.clientWidth || el.clientWidth || 420);
+  const H0 = opt.h || (yatay ? Math.max(200, 40 + n * (S.length > 1 ? 30 : 22)) : 240);
+  const H = window.ssBoy ? window.ssBoy(el, H0) : H0;
+  const sag = S.some(s => s.eksen === "sag") && S.some(s => s.eksen !== "sag");
+  let svg = "";
+  if (yatay) {
+    const etkW = Math.min(150, Math.max(70, ...g.t.map(t => String(t).length * 6.2)));
+    const m = { t: 8, r: 14, b: 22, l: etkW + 8 };
+    const vals = S.flatMap(s => s.v.filter(ok)); const E = eksen(vals, true);
+    const X = v => m.l + (v - E.a) / (E.b - E.a) * (W - m.l - m.r);
+    const band = (H - m.t - m.b) / n, bh = Math.min(16, band * .75 / S.length);
+    const f = tickFmt(E.ts);
+    for (const t of E.ts) svg += `<line x1="${X(t)}" x2="${X(t)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--grid)"/><text x="${X(t)}" y="${H - 6}" text-anchor="middle">${f(t)}</text>`;
+    svg += `<line x1="${X(0)}" x2="${X(0)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--axis)"/>`;
+    g.t.forEach((t, k) => {
+      const yc = m.t + band * (k + .5);
+      svg += `<text x="${m.l - 6}" y="${yc + 3.5}" text-anchor="end" class="rl">${esc(t)}</text>`;
+      S.forEach((s, q) => { const v = s.v[k]; if (!ok(v)) return; const y = yc - S.length * bh / 2 + q * bh, x0 = X(Math.min(0, v)), w = Math.max(1, Math.abs(X(v) - X(0)));
+        svg += `<rect x="${x0.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${(bh - 2).toFixed(1)}" rx="2" fill="${s.renk}"/>`; });
+    });
+    svg += `<rect class="hov" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/>`;
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(g.baslik || "grafik")}">${svg}</svg><div class="tip"></div>`;
+    ipucu(box, W, H, k => k, py => Math.floor((py - m.t) / band), g, S, (k) => m.t + band * (k + .5), true);
+  } else {
+    const m = { t: 12, r: sag ? 44 : 12, b: 22, l: 42 };
+    const yigin = g.tip === "yigin";
+    const solV = S.filter(s => s.eksen !== "sag" || !sag);
+    let vs;
+    if (yigin) { vs = []; g.t.forEach((_, k) => { let p = 0, q = 0; S.forEach(s => { const v = s.v[k]; if (ok(v)) { if (v >= 0) p += v; else q += v; } }); vs.push(p, q); }); }
+    else vs = solV.flatMap(s => s.v.filter(ok)).concat(R.filter(r => r.eksen !== "sag" || !sag).map(r => r.deger));
+    const cubuk = g.tip === "sutun" || yigin;
+    const E = eksen(vs, cubuk || (g.tip === "karma" && false));
+    const ER = sag ? eksen(S.filter(s => s.eksen === "sag").flatMap(s => s.v.filter(ok)).concat(R.filter(r => r.eksen === "sag").map(r => r.deger)), S.some(s => s.eksen === "sag" && s.cizim === "sutun")) : null;
+    const band = (W - m.l - m.r) / n, X = k => m.l + band * (k + .5);
+    const Y = (v, e) => { const A = e === "sag" && sag ? ER : E; return m.t + (1 - (v - A.a) / (A.b - A.a)) * (H - m.t - m.b); };
+    const f = tickFmt(E.ts);
+    for (const t of E.ts) svg += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${Y(t) + 3.5}" text-anchor="end">${f(t)}</text>`;
+    if (sag) { const fr = tickFmt(ER.ts); for (const t of ER.ts) svg += `<text x="${W - m.r + 6}" y="${Y(t, "sag") + 3.5}" text-anchor="start">${fr(t)}</text>`; }
+    if (E.a < 0 && E.b > 0) svg += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--axis)"/>`;
+    svg += `<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}" stroke="var(--axis)"/>`;
+    // x etiketleri: en fazla ~8
+    const adim = Math.max(1, Math.ceil(n / Math.max(2, Math.floor((W - m.l - m.r) / 62))));
+    for (let k = 0; k < n; k++) if (k % adim === 0 || (k === n - 1 && (n - 1) % adim > adim / 2)) svg += `<text x="${X(k)}" y="${H - 6}" text-anchor="middle">${esc(etk(g.t[k]))}</text>`;
+    for (const r of R) { const y = Y(r.deger, r.eksen); svg += `<line x1="${m.l}" x2="${W - m.r}" y1="${y}" y2="${y}" stroke="var(--muted)" stroke-dasharray="4 3"/>`; }
+    if (cubuk || g.tip === "karma") {
+      const B = S.filter(s => cubuk || s.cizim === "sutun"), bw = yigin ? Math.min(28, band * .7) : Math.min(24, band * .78 / Math.max(1, B.length));
+      g.t.forEach((_, k) => {
+        let p = 0, q = 0;
+        B.forEach((s, j) => { const v = s.v[k]; if (!ok(v)) return; const e = s.eksen;
+          let y0, y1, x;
+          if (yigin) { x = X(k) - bw / 2; if (v >= 0) { y0 = p; y1 = p + v; p = y1; } else { y0 = q; y1 = q + v; q = y1; } }
+          else { x = X(k) - B.length * bw / 2 + j * bw; y0 = 0; y1 = v; }
+          const ya = Y(Math.max(y0, y1), e), yb = Y(Math.min(y0, y1), e);
+          svg += `<rect x="${x.toFixed(1)}" y="${ya.toFixed(1)}" width="${(bw - (yigin ? 0 : 2)).toFixed(1)}" height="${Math.max(1, yb - ya).toFixed(1)}" rx="${yigin ? 0 : 2}" fill="${s.renk}"/>`; });
+      });
+    }
+    S.filter(s => !(cubuk || (g.tip === "karma" && s.cizim === "sutun"))).forEach(s => {
+      const nokta = g.nokta || s.cizim === "nokta" || n <= 12;
+      let d = "", pen = false;
+      s.v.forEach((v, k) => { if (!ok(v)) { pen = false; return; } d += (pen ? "L" : "M") + X(k).toFixed(1) + " " + Y(v, s.eksen).toFixed(1); pen = true; });
+      if (s.cizim !== "nokta") svg += `<path d="${d}" fill="none" stroke="${s.renk}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"${s.kesik ? ' stroke-dasharray="5 4"' : ""}/>`;
+      if (nokta) s.v.forEach((v, k) => { if (ok(v)) svg += `<circle cx="${X(k)}" cy="${Y(v, s.eksen)}" r="${s.cizim === "nokta" ? 4 : 3}" fill="${s.renk}" stroke="var(--surface)" stroke-width="1.5"/>`; });
+    });
+    svg += `<line class="xh" y1="${m.t}" y2="${H - m.b}" stroke="var(--axis)" stroke-dasharray="3 3" opacity="0"/><rect class="hov" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/>`;
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(g.baslik || "grafik")}">${svg}</svg><div class="tip"></div>`;
+    ipucu(box, W, H, k => k, (px) => Math.floor((px - m.l) / band), g, S, X, false);
+  }
+  const lg = [...(S.length > 1 || opt.lejant ? S : []).map(s => `<span><i class="${g.tip === "cizgi" && s.cizim !== "nokta" ? "" : "k"}" style="background:${s.renk}"></i>${esc(s.ad)}</span>`),
+    ...R.map(r => `<span><i class="d"></i>${esc(r.ad)} ${sr(r.deger)}</span>`)];
+  if (lg.length) el.insertAdjacentHTML("beforeend", `<div class="legend">${lg.join("")}</div>`);
+}
+function ipucu(box, W, H, _, idx, g, S, pos, yatay) {
+  const svg = box.querySelector("svg"), tip = box.querySelector(".tip"), xh = box.querySelector(".xh");
+  svg.addEventListener("pointermove", ev => {
+    const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * (W / r.width), py = (ev.clientY - r.top) * (H / r.height);
+    const k = idx(yatay ? py : px); if (k < 0 || k >= g.t.length) { tip.style.opacity = 0; return; }
+    if (xh) { const c = pos(k); xh.setAttribute("x1", c); xh.setAttribute("x2", c); xh.setAttribute("opacity", 1); }
+    tip.innerHTML = `<div class="d">${esc(yatay ? g.t[k] : (TAR.test(g.t[k]) ? uzunTarih(g.t[k]) : g.t[k]))}</div>` + S.map(s => `<div class="r"><span><i style="background:${s.renk}"></i>${esc(s.ad)}</span><b>${sr(s.v[k])}</b></div>`).join("");
+    tip.style.opacity = 1;
+    const bw = box.clientWidth, tw = tip.offsetWidth, sx = (yatay ? px : pos(k)) * (r.width / W);
+    tip.style.top = (yatay ? Math.max(0, py * (r.height / H) - 30) : 4) + "px"; tip.style.left = (sx + 14 + tw > bw ? Math.max(0, sx - tw - 14) : sx + 14) + "px";
+  });
+  svg.addEventListener("pointerleave", () => { tip.style.opacity = 0; if (xh) xh.setAttribute("opacity", 0); });
+}
+// kart: başlık + grafik + not (sunuma tek parça eklenir)
+function kart(kap, { id, baslik, not, genis }, ciz) {
+  const c = document.createElement("article"); c.className = "card" + (genis ? " genis" : ""); if (id) c.id = id; c.setAttribute("data-ss-bir", "");
+  c.innerHTML = `<h3>${esc(baslik)}</h3><div class="gb"></div>${not ? `<div class="not">${esc(not)}</div>` : ""}`;
+  kap.appendChild(c); c._ciz = () => ciz(c.querySelector(".gb")); c._ciz(); return c;
+}
+let yenidenCiz = [];
+addEventListener("resize", () => { clearTimeout(window._rz); window._rz = setTimeout(() => yenidenCiz.forEach(c => c.isConnected && c.offsetParent && c._ciz()), 120); });
+
+// ======================================================= FİR
+const BLOK = [["faiz_riski", "Faiz riski: faizler, vade uyumsuzluğu, sabit faizli aktifler, boşluk, BHFOR"], ["yp_pozisyon", "YP pozisyon: bilanço içi değişim, bilanço dışı türevler, karşı taraf kırılımı"],
+  ["likidite", "Likidite: likidite karşılama oranları"], ["dis_fonlama", "Dış fonlama: borç yenileme, sendikasyon maliyeti, kısa vadeli dış borç karşılama"],
+  ["aktif_kalitesi", "Aktif kalitesi: yakın izleme, TGA birikimi, gecikme, yapılandırma, sektör ve ölçek kırılımı"], ["kredi_sinir", "Kredi büyüme sınırları: kapsam ve doluluk"],
+  ["sermaye", "Sermaye: SYR katkıları ve fazla sermaye tamponu"], ["reel_sektor", "Reel sektör: YP kredi kullanan firmalar, vade, açık pozisyon, kur riskinden korunma"],
+  ["hanehalki", "Hanehalkı: ihtiyaç, KMH ve kredi kartında limit, borç/gelir, gecikme, yoğunlaşma"]];
+let FIR = null, firSec = "tum";
+function firNot(g, sayi) {
+  const son = g.t.length - 1, ozet = g.tip === "yigin" ? `toplam ${sr(g.seriler.reduce((a, s) => a + (s.v[son] || 0), 0))}` :
+    (TAR.test(g.t[0]) || g.tip === "cizgi") ? g.seriler.map(s => `${s.ad.replace(" (sağ eksen)", "")} ${sr(s.v[son])}`).join(" · ") : "";
+  const ref = (g.referanslar || []).map(r => `${r.ad} ${sr(r.deger)}`).join(" · ");
+  return `FİR Sayı ${sayi}, Grafik ${g.id} · son gözlem ${uzunTarih(g.son_gozlem)}${ozet ? ": " + ozet : ""}${ref ? " · " + ref : ""} · kaynak ${g.kaynak} · ${g.yontem === "etiket" ? "değerler grafikteki etiketlerden" : `PDF'ten sayısallaştırıldı, ±${sr(g.hassasiyet, 2)}`}${g.dipnot ? " · " + g.dipnot : ""}`;
+}
+function firTablo(kap, t, sayi) {
+  const c = document.createElement("article"); c.className = "card genis"; c.id = "t-" + t.id; c.setAttribute("data-ss-bir", "");
+  const td = (v, i) => `<td class="${v < 0 ? "neg" : ""}"${i === 3 ? ' style="font-style:italic"' : ""}>${sr(v, 1)}</td>`;
+  c.innerHTML = `<h3>${esc(t.baslik)} (${esc(t.birim)})</h3><div class="tw"><table class="tb"><thead><tr><th>Enstrüman</th>${t.kolonlar.map(k => `<th>${esc(k)}</th>`).join("")}</tr></thead><tbody>
+    ${t.satirlar.map(r => `<tr><td>${esc(r.ad)}</td>${r.v.map(td).join("")}</tr>`).join("")}
+    <tr class="top"><td>${esc(t.toplam.ad)}</td>${t.toplam.v.map(td).join("")}</tr></tbody></table></div>
+    <div class="not">FİR Sayı ${sayi}, Tablo ${esc(t.id)} · ${uzunTarih(t.tarih)} · kaynak ${esc(t.kaynak)}. ${esc(t.dipnot || "")} Son sütun bilgi kalemidir, toplama girmez.</div>`;
+  kap.appendChild(c);
+}
+function firCiz() {
+  const B = $("#firBolum"); if (!FIR) return;
+  const { meta: M } = FIR; yenidenCiz = yenidenCiz.filter(c => !B.contains(c));
+  const say = k => k === "tum" ? FIR.grafikler.length + FIR.tablolar.length : FIR.grafikler.filter(g => g.blok === k).length + FIR.tablolar.filter(t => t.blok === k).length;
+  B.innerHTML = `<div id="firUyari"></div><div class="rhead"><h2>TCMB Finansal İstikrar Raporu — Sayı ${M.sayi}, ${esc(M.donem)}</h2><a href="${esc(M.kaynak_url)}" target="_blank" rel="noopener">rapor sayfası ↗</a></div>
+    <div class="chips" id="firBlok">${[["tum", "Tümü"], ...BLOK.map(([k, a]) => [k, a.split(":")[0]])].filter(([k]) => say(k)).map(([k, a]) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${k === firSec}">${esc(a)} · ${say(k)}</button>`).join("")}</div><div id="firIc"></div>
+    <div class="okuma"><b>Okuma notu:</b> Bu bölüm yalnızca FİR'de yayımlanan, BDDK ve EVDS'den türetilemeyen göstergeleri içerir. Rapor yılda iki kez (Mayıs, Kasım) çıkar ve veri eki yayımlamaz; grafik serileri PDF'teki vektör çizimden sayısallaştırılmıştır, bu yüzden değerler raporun kendi rakamlarından okuma hassasiyeti kadar sapabilir. Tablolar PDF'ten gözle okunmuştur. Sektör rakamları FİR tanımıyladır (bazı grafiklerde katılım bankaları hariç olabilir); banka içi rakamlarla kıyaslarken grafiğin dipnotuna bakın.</div>`;
+  $("#firBlok").onclick = e => { const b = e.target.closest("button[data-k]"); if (!b) return; firSec = b.dataset.k; $$("#firBlok button").forEach(x => x.setAttribute("aria-pressed", x === b)); firIc(); };
+  firIc(); firUyari();
+}
+function firIc() {
+  const K = $("#firIc"); K.innerHTML = ""; yenidenCiz = yenidenCiz.filter(c => c.isConnected);
+  for (const [k, ad] of BLOK) {
+    if (firSec !== "tum" && firSec !== k) continue;
+    const G = FIR.grafikler.filter(g => g.blok === k), T = FIR.tablolar.filter(t => t.blok === k);
+    if (!G.length && !T.length) continue;
+    K.insertAdjacentHTML("beforeend", `<div class="blokbas">${esc(ad)}</div>`);
+    const grid = K.appendChild(Object.assign(document.createElement("div"), { className: "grid" }));
+    G.forEach(g => yenidenCiz.push(kart(grid, { id: "g-" + g.id, baslik: `${g.baslik} (${g.birim})`, not: firNot(g, FIR.meta.sayi) }, el => grafik(el, g))));
+    T.forEach(t => firTablo(K, t, FIR.meta.sayi));
+  }
+}
+
+// ======================================================= ER
+let ER = null;
+const ROMA = { I: 1, II: 2, III: 3, IV: 4 };
+function erCiz() {
+  const B = $("#erBolum"); const R = (ER && ER.raporlar) || [];
+  if (!R.length) { B.innerHTML = '<div class="bos">Enflasyon Raporu verisi henüz yok.</div>'; return; }
+  yenidenCiz = yenidenCiz.filter(c => !B.contains(c));
+  const S = R[R.length - 1], O = R.length > 1 ? R[R.length - 2] : null, D = R.map(r => r.donem);
+  const fark = (a, b) => ok(a) && ok(b) ? `${a - b >= 0 ? "+" : "−"}${sr(Math.abs(a - b), 1)} puan` : "";
+  const yillar = Object.keys(S.tahmin);
+  const kp = yillar.map(y => `<div class="kpi"><div class="t">${y} yıl sonu tahmini</div><div class="v">%${sr(S.tahmin[y], 1)}</div>
+      <div class="s">${O && ok(O.tahmin[y]) ? `önceki rapor %${sr(O.tahmin[y], 1)} · <b class="${S.tahmin[y] > O.tahmin[y] ? "neg" : S.tahmin[y] < O.tahmin[y] ? "pos" : ""}">${fark(S.tahmin[y], O.tahmin[y])}</b>` : "önceki raporda yok"}${ok(S.ara_hedef[y]) ? ` · ara hedef %${sr(S.ara_hedef[y], 1)}` : ""}${S.aralik[y] ? ` · aralık %${sr(S.aralik[y][0], 0)}–${sr(S.aralik[y][1], 0)}` : ""}</div></div>`).join("");
+  B.innerHTML = `<div class="rhead"><h2>TCMB Enflasyon Raporu — ${esc(S.donem)}</h2><small>${uzunTarih(S.tarih)}</small>${S.url ? `<a href="${esc(S.url)}" target="_blank" rel="noopener">rapor sayfası ↗</a>` : ""}</div>
+    <div class="kpis">${kp}</div><div class="grid" id="erGrid"></div>
+    <div class="okuma"><b>Okuma notu:</b> Değerler her raporun tam metninden (3.2 Orta Vadeli Görünüm bölümü, Tablo 3.1.1 ve Tablo 3.1.2) otomatik okunur; ${R[0].donem}'den bu yana ${R.length} rapor. Tahmin aralığının paylaşıldığı raporlarda nokta tahmin açıklanmadıysa aralığın orta noktası gösterilir. TCMB ER 2026-II'den beri tahmin aralığı yayımlamıyor. Ara hedefler ER 2025-III'te tanımlandı. Gerçekleşmeler, sonraki raporların Tablo 3.1.1'indeki çeyrek sonu yıllık TÜFE'dir.</div>`;
+  const grid = $("#erGrid");
+  // 1) yıl sonu tahminleri, rapor bazında
+  const tYil = [...new Set(R.flatMap(r => Object.keys(r.tahmin)))].sort();
+  const gercek = {}; R.forEach(r => { const t = r.temel; if (!t) return; const i = t.satirlar.findIndex(x => /Tüketici/.test(x.ad)); if (i < 0) return; t.kol.forEach((k, j) => { if (/-IV$/.test(k)) gercek[k.slice(0, 4)] = t.satirlar[i].v[j]; }); });
+  const g1 = { tip: "cizgi", nokta: true, t: D, birim: "%", seriler: tYil.map(y => ({ ad: `${y} sonu`, v: R.map(r => r.tahmin[y] ?? null) })),
+    referanslar: Object.entries(gercek).filter(([y]) => tYil.includes(y)).map(([y, v]) => ({ ad: `${y} gerçekleşme`, deger: v })) };
+  yenidenCiz.push(kart(grid, { id: "er-tahmin", baslik: "Yıl sonu enflasyon tahminleri, rapor bazında (%)", genis: true,
+    not: `Her nokta, o raporda ilgili yıl sonu için açıklanan tahmin. Kesikli çizgiler: gerçekleşen yıl sonu TÜFE. Kaynak: TCMB Enflasyon Raporları ${R[0].donem}–${S.donem}.` }, el => grafik(el, g1, { h: 280 })));
+  // 2) ara hedefler
+  const hR = R.filter(r => Object.keys(r.ara_hedef).length), hYil = [...new Set(hR.flatMap(r => Object.keys(r.ara_hedef)))].sort();
+  if (hR.length) yenidenCiz.push(kart(grid, { id: "er-hedef", baslik: "Enflasyon ara hedefleri, rapor bazında (%)",
+    not: "Yıl sonu ara hedefler; ER 2025-III'ten itibaren. Kaynak: TCMB." }, el => grafik(el, { tip: "cizgi", nokta: true, t: hR.map(r => r.donem), birim: "%", seriler: hYil.map(y => ({ ad: `${y}`, v: hR.map(r => r.ara_hedef[y] ?? null) })) })));
+  // 3) tahmin ile ara hedef farkı (son rapor)
+  const ortak = yillar.filter(y => ok(S.ara_hedef[y]));
+  if (ortak.length) yenidenCiz.push(kart(grid, { id: "er-fark", baslik: `Tahmin ve ara hedef, ${S.donem} (%)`, not: "Son rapordaki yıl sonu tahmini ve ara hedef. Kaynak: TCMB." },
+    el => grafik(el, { tip: "sutun", t: ortak, birim: "%", seriler: [{ ad: "Tahmin", v: ortak.map(y => S.tahmin[y]) }, { ad: "Ara hedef", v: ortak.map(y => S.ara_hedef[y]) }] })));
+  // 4) varsayımlar, rapor bazında (Tablo 3.1.2)
+  const kalemler = [["İhracat Ağırlıklı", "İhracat ağırlıklı küresel büyüme varsayımı (yıllık ort. %)"], ["Petrol", "Petrol fiyatı varsayımı (ortalama, ABD doları/varil)"],
+    ["İthalat", "İthalat fiyatları varsayımı (ABD doları, yıllık ort. % değişim)"], ["Gıda", "Gıda fiyat enflasyonu varsayımı (yıl sonu %)"]];
+  for (const [anah, bas] of kalemler) {
+    const vy = [...new Set(R.flatMap(r => r.varsayim ? r.varsayim.kol : []))].filter(y => +y >= +R[0].donem.slice(0, 4)).sort();
+    const deger = (r, y) => { const v = r.varsayim; if (!v) return null; const i = v.kol.indexOf(y), s = v.satirlar.find(x => x.ad.startsWith(anah)); return i < 0 || !s ? null : s.v[i]; };
+    const ser = vy.map(y => ({ ad: `${y} varsayımı`, v: R.map(r => deger(r, y)) })).filter(s => s.v.filter(ok).length >= 1);
+    yenidenCiz.push(kart(grid, { id: "er-v-" + anah.slice(0, 5), baslik: bas, not: `Her rapordaki Tablo 3.1.2 (Varsayımlardaki Güncellemeler). Kaynak: TCMB.` },
+      el => grafik(el, { tip: "cizgi", nokta: true, t: D, birim: "", seriler: ser })));
+  }
+  // 5) son raporun tabloları
+  const tablo = (t, id, bas) => {
+    if (!t) return;
+    const c = document.createElement("article"); c.className = "card"; c.id = id; c.setAttribute("data-ss-bir", "");
+    c.innerHTML = `<h3>${esc(bas)}</h3><div class="tw"><table class="tb"><thead><tr><th></th>${t.kol.map(k => `<th>${esc(k)}<br><small>önceki</small></th>`).join("")}</tr></thead><tbody>
+      ${t.satirlar.map(r => `<tr><td>${esc(r.ad)}<small>${esc(r.birim || "")}</small></td>${r.v.map((v, i) => `<td>${sr(v, 1)}<small>${ok(r.once?.[i]) ? "(" + sr(r.once[i], 1) + ")" : "(–)"}</small></td>`).join("")}</tr>`).join("")}</tbody></table></div>
+      <div class="not">${esc(S.donem)}, ${esc(t.baslik)}. Parantez içi: bir önceki Enflasyon Raporu. Kaynak: TCMB.</div>`;
+    grid.appendChild(c);
+  };
+  tablo(S.varsayim, "er-t312", `Varsayımlar, ${S.donem} (Tablo 3.1.2)`);
+  tablo(S.temel, "er-t311", `Temel tahmin değişkenleri, ${S.donem} (Tablo 3.1.1)`);
+  // 6) tüm raporların tahmin tablosu
+  const c = document.createElement("article"); c.className = "card genis"; c.id = "er-tum"; c.setAttribute("data-ss-bir", "");
+  c.innerHTML = `<h3>Raporlara göre yıl sonu tahminleri, aralıklar ve ara hedefler (%)</h3><div class="tw"><table class="tb"><thead><tr><th>Rapor</th><th>Tarih</th>${tYil.map(y => `<th>${y}</th>`).join("")}</tr></thead><tbody>
+    ${[...R].reverse().map(r => `<tr><td>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.donem)}</a>` : esc(r.donem)}</td><td>${r.tarih ? etk(r.tarih) : "–"}</td>${tYil.map(y => `<td>${ok(r.tahmin[y]) ? sr(r.tahmin[y], 1) : "–"}<small>${r.aralik[y] ? sr(r.aralik[y][0], 0) + "–" + sr(r.aralik[y][1], 0) : ""}${ok(r.ara_hedef[y]) ? (r.aralik[y] ? " · " : "") + "hedef " + sr(r.ara_hedef[y], 1) : ""}</small></td>`).join("")}</tr>`).join("")}</tbody></table></div>
+    <div class="not">Üst satır nokta tahmin (aralık verilen raporlarda nokta açıklanmadıysa orta nokta), alt satır %70 olasılıklı tahmin aralığı ve ara hedef. Kaynak: TCMB.</div>`;
+  grid.appendChild(c);
+}
+
+// ======================================================= takvim, sekmeler
+let TK = {};
+function takvimYaz() {
+  const bugun = new Date().toISOString().slice(0, 10), son = L => (L || []).find(x => x >= bugun);
+  const er = son(TK.er_takvim), fir = son(TK.fir_takvim);
+  const tg = d => { const g = Math.round((new Date(d) - new Date(bugun)) / 864e5); return g === 0 ? "bugün" : g + " gün"; };
+  $("#takvim").innerHTML = [er ? `<span>Sonraki Enflasyon Raporu: <b>${uzunTarih(er)}</b> (${tg(er)})</span>` : "", fir ? `<span>Sonraki FİR: <b>${uzunTarih(fir)}</b> (${tg(fir)})</span>` : ""].filter(Boolean).join("");
+}
+function firUyari() {
+  const u = $("#firUyari"); if (!u || !FIR || !TK.fir_son) return;
+  u.innerHTML = TK.fir_son.sayi > FIR.meta.sayi ? `<div class="banner"><b>Yeni FİR yayımlandı:</b> Sayı ${TK.fir_son.sayi} (<a href="${esc(TK.fir_son.url)}" target="_blank" rel="noopener">rapor sayfası ↗</a>). Grafikler sayısallaştırılıyor; aşağıdaki veriler Sayı ${FIR.meta.sayi}'e ait.</div>` : "";
+}
+function sekme(k, push) {
+  if (!["fir", "er"].includes(k)) k = "fir";
+  $$("#sekme button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
+  $("#firBolum").classList.toggle("hidden", k !== "fir"); $("#erBolum").classList.toggle("hidden", k !== "er");
+  if (push && location.hash !== "#" + k) history.replaceState(null, "", "#" + k);
+  requestAnimationFrame(() => yenidenCiz.forEach(c => c.isConnected && c.offsetParent && c._ciz()));
+}
+$("#sekme").onclick = e => { const b = e.target.closest("button[data-k]"); if (b) sekme(b.dataset.k, true); };
+addEventListener("hashchange", () => sekme(location.hash.slice(1)));
+const al = u => fetch(u + "?t=" + Math.floor(Date.now() / 6e4), { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
+sekme(location.hash.slice(1));
+Promise.all([al("data/fir.json"), al("data/er.json"), al("data/takvim.json")]).then(([f, e, t]) => {
+  TK = t || {}; takvimYaz();
+  FIR = f; if (f) firCiz(); else $("#firBolum").innerHTML = '<div class="bos">FİR verisi yüklenemedi.</div>';
+  ER = e; erCiz();
+  sekme(location.hash.slice(1));
+});
+</script>
+</body>
+</html>
