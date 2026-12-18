@@ -66,6 +66,8 @@ jobs:
         run: node katilim/derle.mjs site
 
       - name: BDDK ve EVDS verisini çek
+        timeout-minutes: 14
+        continue-on-error: true
         env:
           SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
           EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
@@ -73,6 +75,7 @@ jobs:
         run: python bankacilik/guncelle.py --cek --site site
 
       - name: Makro ve piyasa verisini çek
+        timeout-minutes: 8
         continue-on-error: true
         env:
           EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
@@ -86,12 +89,14 @@ jobs:
           python bloomberg/oku.py bloomberg --out "$RUNNER_TEMP/bbg.json" --site-out site/makro/data/bbg.json || rm -f "$RUNNER_TEMP/bbg.json"
 
       - name: TCMB rezerv verisini çek
+        timeout-minutes: 6
         continue-on-error: true
         env:
           EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
         run: python tcmb/guncelle.py --site site --bbg "$RUNNER_TEMP/bbg.json"
 
       - name: Zorunlu karşılık verisini çek (TCMB)
+        timeout-minutes: 6
         continue-on-error: true
         env:
           EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
@@ -104,6 +109,7 @@ jobs:
         run: python hazine/guncelle.py --site site
 
       - name: Ekonomik göstergeleri çek (büyüme, istihdam, üretim, dış denge, bütçe)
+        timeout-minutes: 8
         continue-on-error: true
         env:
           EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
