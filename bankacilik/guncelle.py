@@ -321,7 +321,7 @@ def evds(D, anahtar):
     s = requests.Session()
     s.headers.update({"key": anahtar, "User-Agent": UA})
     bugun = dt.date.today()
-    hatali = []
+    hatali, ust_uste = [], 0
     for bolum, sonra, tanim in EK_GRUPLAR:
         if tanim["code"] in D["groups"]:
             continue
@@ -340,6 +340,8 @@ def evds(D, anahtar):
         if kod == "kur_eurusd" and (not g["dates"] or g["dates"][0] > "2023-01-01"):
             bas = dt.date(2022, 12, 1)                                 # EUR çevrimi haftalık YP mevduat verisinin başına (2023) kadar
         seriler = [x["code"] for x in g["series"]]
+        if ust_uste >= 3:            # EVDS yanıt vermiyor: kalan gruplar beklenmeden atlanır, önceki veri korunur
+            hatali.append(kod); continue
         try:
             yeni = {}
             # EVDS bir istekte en çok ~1000 gözlem döndürür: günlük serilerde tarih aralığı 600 günlük parçalara bölünür
@@ -375,6 +377,7 @@ def evds(D, anahtar):
                             except (TypeError, ValueError):
                                 pass
                 time.sleep(0.3)
+            ust_uste = 0
             if not yeni:
                 log(f"   EVDS {kod}: yeni veri yok")
                 continue
@@ -386,9 +389,16 @@ def evds(D, anahtar):
             g["dates"] = tarihler
             g["vals"] = {c: [eski[c].get(t) for t in tarihler] for c in seriler}
             log(f"   EVDS {kod}: son tarih {tarihler[-1]}")
+            ust_uste = 0
         except Exception as e:
             log(f"   EVDS {kod}: HATA {type(e).__name__}: {e}")
             hatali.append(kod)
+            if isinstance(e, (requests.exceptions.Timeout, requests.exceptions.ConnectionError)):
+                ust_uste += 1
+                if ust_uste == 3:
+                    log("   EVDS üst üste 3 kez yanıt vermedi: kalan gruplar bu çalıştırmada atlanıyor (önceki veri korunuyor)")
+            else:
+                ust_uste = 0
     D["failed"] = hatali
     D["updated"] = simdi()
     if len(hatali) == len(D["groups"]):
