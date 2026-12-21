@@ -55,7 +55,7 @@ def kademe_tablo(t, u):
         return None
     bloklar, blok = [], []
     for satir in temiz(t).split("\n"):
-        h = [c.strip() for c in satir.split("\t") if c.strip()]
+        h = [c.strip() for c in satir.split("\t") if c.strip() and not c.strip().startswith("+%")]   # "+%1" ek faiz sütunu sayılmaz
         ar, ai = None, None
         for i, c in enumerate(h[:2]):
             m = ARALIK.match(c)
@@ -271,7 +271,7 @@ OKU = {
     "ing-turuncu": J(ing_turuncu),
     "qnb-kgh": J(desen_oran(r"%(\d+[.,]\d+)['’]?(?:ye|ya) varan tanışma")),
     "akbank-serbestplus": J(desen_oran(r"için %(\d+,\d+) faiz oranı")),
-    "fibabanka-kiraz": J(desen_oran(r"%(\d+(?:,\d+)?) Hoş Geldin Faizi")),
+    "fibabanka-kiraz": J(kademe_tablo),
     "sekerbank-gecegunduz": J(desen_oran(r"%(\d+,\d+)['’]?(?:ye|ya) varan avantajlı tanışma")),
     "tombank-gunluk": J(tombank),
     # mevduat · vadeli
