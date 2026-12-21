@@ -1126,7 +1126,7 @@
    "tip": "gunluk",
    "urun": "Kiraz Hesap",
    "url": "https://www.fibabanka.com.tr/mevduat/kiraz-hesap",
-   "not": "60 gün hoş geldin",
+   "not": "60 gün hoş geldin (görüntülü bankacılık / dijital %42, şube %41); sonrasında avantajlı standart oran. Tutara göre faiz işletilmeyen tutar (1 mio TL için 175 bin TL); Fonlu Kiraz ile +%1 ek faiz hariç",
    "pasif_oran": null,
    "oran_tutari": null,
    "kanal": null,
@@ -1134,14 +1134,111 @@
    "durum": "elle",
    "hata": "FileNotFoundError: /tmp/tohum/bos/fibabanka-kiraz.html",
    "okuma": "2026-12-08",
-   "kaynak": "karşılaştırma sitesi",
-   "kademeler": null,
+   "kaynak": "banka sitesi",
+   "kademeler": {
+    "oran": [
+     {
+      "alt": 15000,
+      "ust": 499999,
+      "oranlar": {
+       "Standart hoş geldin": 41.0,
+       "Dijital hoş geldin": 42.0,
+       "Avantajlı standart": 33.0
+      }
+     },
+     {
+      "alt": 500000,
+      "ust": 3999999,
+      "oranlar": {
+       "Standart hoş geldin": 41.0,
+       "Dijital hoş geldin": 42.0,
+       "Avantajlı standart": 35.0
+      }
+     },
+     {
+      "alt": 4000000,
+      "ust": 15000000,
+      "oranlar": {
+       "Standart hoş geldin": 41.0,
+       "Dijital hoş geldin": 42.0,
+       "Avantajlı standart": 37.0
+      }
+     }
+    ],
+    "pasif": [
+     {
+      "alt": 15000,
+      "ust": 49999,
+      "pasif": 10000
+     },
+     {
+      "alt": 50000,
+      "ust": 99999,
+      "pasif": 15000
+     },
+     {
+      "alt": 100000,
+      "ust": 249999,
+      "pasif": 25000
+     },
+     {
+      "alt": 250000,
+      "ust": 499999,
+      "pasif": 50000
+     },
+     {
+      "alt": 500000,
+      "ust": 999999,
+      "pasif": 85000
+     },
+     {
+      "alt": 1000000,
+      "ust": 1999999,
+      "pasif": 175000
+     },
+     {
+      "alt": 2000000,
+      "ust": 2999999,
+      "pasif": 300000
+     },
+     {
+      "alt": 3000000,
+      "ust": 3999999,
+      "pasif": 400000
+     },
+     {
+      "alt": 4000000,
+      "ust": 4999999,
+      "pasif": 500000
+     },
+     {
+      "alt": 5000000,
+      "ust": 7499999,
+      "pasif": 750000
+     },
+     {
+      "alt": 7500000,
+      "ust": 9999999,
+      "pasif": 1000000
+     },
+     {
+      "alt": 10000000,
+      "ust": 12499999,
+      "pasif": 1250000
+     },
+     {
+      "alt": 12500000,
+      "ust": 15000000,
+      "pasif": 1500000
+     }
+    ]
+   },
    "ozet": {
     "oran": 42,
     "oran_kolon": "Hoş geldin"
    },
    "secili": {
-    "pasif": null,
+    "pasif": 175000,
     "oran": 42,
     "oran_kolon": "Hoş geldin",
     "standart": null,
