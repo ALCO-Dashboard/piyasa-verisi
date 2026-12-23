@@ -788,6 +788,16 @@ const TABLE_GROUPS = {
 const DEFAULT_TABLE = { m: "1", w: "krediler" };
 const QUICK = { w: [["2 Hafta", "w", 2], ["1 Ay", "w", 4], ["3 Ay", "w", 13], ["6 Ay", "w", 26], ["Yılbaşı", "ytd"], ["1 Yıl", "w", 52], ["Tümü", "all"]],
   m: [["1 Ay", "m", 1], ["3 Ay", "m", 3], ["6 Ay", "m", 6], ["Yılbaşı", "ytd"], ["1 Yıl", "m", 12], ["Tümü", "all"]] };
+// Sunum: hangi BDDK tablolarının gösterildiği düğmelerle yakalanamıyor; sunum alanı kaydedilirken alınır, açılırken geri yüklenir
+window.ssDurum = {
+  al: () => ({ bt: { [S.bFreq]: [...(S.bTables[S.bFreq] || [])] } }),
+  uygula: x => { const k = x && x.bt && x.bt[S.bFreq]; if (!Array.isArray(k) || !k.length || !D) return false;
+    const M = curOf(); if (!M) return false; const ok = k.filter(t => M.tables.some(z => z.key === t)); if (!ok.length) return false;
+    if (JSON.stringify(ok) === JSON.stringify(S.bTables[S.bFreq] || [])) return false; S.bTables[S.bFreq] = ok; renderBddk(); return true; }
+};
+// eski sunum alanı: kart (data-card) şu an gösterilmiyorsa o tabloyu göster
+window.ssGoster = L => { if (!L || !L.ds || L.ds[0] !== "card" || !D) return false; const M = curOf(), k = L.ds[1];
+  if (!M || !M.tables.some(z => z.key === k) || (S.bTables[S.bFreq] || []).includes(k)) return false; S.bTables[S.bFreq] = [k]; renderBddk(); return true; };
 function renderBddk() {
   const M = curOf();
   $$("#bFreq button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === S.bFreq));
