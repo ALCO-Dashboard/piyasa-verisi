@@ -31,7 +31,7 @@
     });
     // Sunumda her alan sitenin bir sayfasını ayrı çalıştırıyor; her biri aynı veri dosyalarını (Makro ~2 MB, Bankacılık ~10 MB)
     // önbelleksiz (?t=…, no-store) baştan indiriyordu. Bir slaytta 7 alan = 7 kez. Dosyalar Sunum sayfasında ortak tutulur:
-    // ilk alan indirir, diğerleri (ve sonraki slaytlar) aynı içeriği kullanır. 10 dakikada bir tazelenir.
+    // ilk alan indirir, diğerleri (ve sonraki slaytlar) aynı içeriği kullanır; Sunum sayfası yenilenince tazelenir.
     let OB = null;
     if (!ANLIK) try { if (parent !== window && parent.location.origin === location.origin) OB = parent.__ssOnbellek || (parent.__ssOnbellek = {}); } catch (e) { OB = null; }
     const of = window.fetch.bind(window);
@@ -41,7 +41,7 @@
       if (yol && ANLIK) { const t = await iste(yol); if (t != null) return new Response(t, { status: 200, headers: { "Content-Type": "application/json" } }); }
       if (yol && OB && (!o || !o.method || o.method === "GET")) {
         let g = OB[yol];
-        if (!g || Date.now() - g.t > 600000) {
+        if (!g) {      // Sunum sayfası yenilenene (Ctrl+F5) kadar aynı veri kullanılır
           const temiz = new URL(kokYol + yol.split("/").map(encodeURIComponent).join("/"), location.href).href;
           g = OB[yol] = { t: Date.now(), p: of(temiz, { cache: "no-cache" }).then(r => r.ok ? r.text() : null).catch(() => null) };
           g.p.then(t => { if (t == null && OB[yol] === g) delete OB[yol]; });
