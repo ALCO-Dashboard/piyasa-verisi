@@ -1,23 +1,23 @@
 {
  "katilim": {
   "son_veri": "2026-12-17",
-  "guncelleme": "2026-12-25T19:41:37.058Z"
+  "guncelleme": "2026-12-25T20:15:00.170Z"
  },
  "bddk_haftalik": {
   "son_veri": "2026-12-18",
-  "guncelleme": "2026-12-25T19:41:38Z"
+  "guncelleme": "2026-12-25T20:18:48Z"
  },
  "bddk_aylik": {
   "son_veri": "2026-10",
-  "guncelleme": "2026-12-25T19:41:38Z"
+  "guncelleme": "2026-12-25T20:18:48Z"
  },
  "evds": {
   "son_veri": "2026-12-25",
-  "guncelleme": "2026-12-25T19:41:38Z"
+  "guncelleme": "2026-12-25T20:18:48Z"
  },
  "politika": {
   "son_veri": "2026-12-25",
-  "guncelleme": "2026-12-25T19:41:38Z"
+  "guncelleme": "2026-12-25T20:18:48Z"
  },
  "ppk_sonraki": "2027-01-21",
  "tefas": {
@@ -26,36 +26,36 @@
  },
  "tufe": {
   "son_veri": "2026-11",
-  "guncelleme": "2026-12-25T19:22:49Z"
+  "guncelleme": "2026-12-25T20:19:12Z"
  },
  "piyasa": {
   "son_veri": "2026-12-25",
-  "guncelleme": "2026-12-25T19:22:49Z"
+  "guncelleme": "2026-12-25T20:19:12Z"
  },
- "takvim_son": "2026-12-25T22:25+03:00",
+ "takvim_son": "2026-12-25T23:21+03:00",
  "rezerv": {
   "son_veri": "2026-12-24",
-  "guncelleme": "2026-12-25T19:23:07Z"
+  "guncelleme": "2026-12-25T20:19:29Z"
  },
  "hazine": {
   "son_veri": "2026-12-18",
-  "guncelleme": "2026-12-25T19:24:09Z"
+  "guncelleme": "2026-12-25T20:20:42Z"
  },
  "ekonomi": {
   "son_veri": "2026-10",
-  "guncelleme": "2026-12-25T19:24:52Z"
+  "guncelleme": "2026-12-25T20:21:30Z"
  },
  "zk": {
   "son_veri": "2026-12-25",
-  "guncelleme": "2026-12-25T19:23:40Z"
+  "guncelleme": "2026-12-25T20:20:09Z"
  },
  "ozet": {
   "son_veri": "2026-12-25",
-  "guncelleme": "2026-12-25T19:25:06Z"
+  "guncelleme": "2026-12-25T20:21:43Z"
  },
  "bilanco": {
   "son_veri": "2026-11-13",
-  "guncelleme": "2026-12-25T19:25:05Z"
+  "guncelleme": "2026-12-25T20:21:42Z"
  },
  "bist": {
   "son_veri": "2026-12-24",
