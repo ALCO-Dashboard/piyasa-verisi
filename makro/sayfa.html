@@ -503,8 +503,8 @@ details.grpd>summary b{font-size:13.5px;text-transform:uppercase;letter-spacing:
         <details class="acik"><summary>Açıklama</summary><div class="sub" id="boKapSub"></div></details>
       </div>
       <div class="card">
-        <div class="cardhead"><div><h3>1 yıllık sendikasyon maliyeti (baz puan, referans faiz üzeri)</h3></div></div>
-        <div class="legend" id="boMLeg"></div>
+        <div class="cardhead"><div><h3>Sendikasyon maliyeti (baz puan, referans faiz üzeri)</h3></div><div class="hdr2"><span class="chips" id="boMVade"></span></div></div>
+        <div class="chips" id="boMLeg" style="margin:2px 0 6px"></div>
         <div class="chart" id="boMChart"></div>
       </div>
       <div class="card">
@@ -1856,7 +1856,7 @@ const BO_R = [["1Y", 366], ["2Y", 731], ["3Y", 1096], ["5Y", 1827], ["Tümü", 1
 const BO_S = [["send", "Sendikasyon", "--c1"], ["sek", "Seküritizasyon", "--c3"], ["ihrac", "İhraç edilen menkul kıymet (YP)", "--c4"], ["sbk", "Sermaye benzeri borçlanma (YP)", "--c6"], ["bank", "Bankalara borçlar (YP)", "--c2"]];
 const BO_D = [["kv", "Kısa vadeli dış borç", "--c1"], ["kv_kredi", "KV: krediler", "--c3"], ["kv_mev", "KV: banka mevduatı", "--c4"], ["kv_dth", "KV: döviz tevdiat", "--c6"], ["kal", "Kalan vadesi ≤ 1 yıl", "--c2"], ["eb", "Yurt dışı tahvil stoku (haftalık)", "--c5"]];
 const BO_T = { sendikasyon: "Sendikasyon", murabaha: "Murabaha", dpr: "DPR / seküritizasyon", diger: "Diğer kredi" };
-S.boR = S.boR || "3Y"; S.boG = S.boG || "sektor"; S.boS = S.boS || new Set(["send", "sek"]); S.boD = S.boD || new Set(["kv", "kal", "eb"]); S.boF = S.boF || "kredi"; S.boT = S.boT || "send"; S.boB = S.boB || "";
+S.boR = S.boR || "3Y"; S.boG = S.boG || "sektor"; S.boS = S.boS || new Set(["send", "sek"]); S.boD = S.boD || new Set(["kv", "kal", "eb"]); S.boF = S.boF || "kredi"; S.boT = S.boT || "send"; S.boB = S.boB || ""; S.boMV = S.boMV || "1"; S.boMP = S.boMP || new Set(["USD", "EUR"]);
 function renderBorc() {
   const g = $("#boGate"), body = $("#boBody");
   if (!BO || !(BO.aylik?.dates?.length || BO.bddk?.dates?.length || BO.kap?.length)) { g.classList.remove("hidden"); body.classList.add("hidden"); g.textContent = BO === undefined ? "Yükleniyor…" : "Banka borçlanma verisi henüz derlenmedi (bir sonraki güncellemede çekilir)."; return; }
@@ -1870,7 +1870,6 @@ function renderBorc() {
   const sonOk = (arr) => { for (let i = arr.length - 1; i >= 0; i--) if (ok(arr[i])) return i; return -1; };
   const sg = (x, d = 1, ek = "") => ok(x) ? `<span class="${cls(x, .005)}">${x > 0 ? "+" : x < 0 ? "−" : ""}${nf(Math.abs(x), d)}${ek}</span>` : "—";
   const leg = (id, l) => { $(id).innerHTML = l.map(([ad, c, dash]) => `<span class="chip" style="cursor:default"><i style="background:${css(c)}"></i>${ad}${dash ? " (kesikli)" : ""}</span>`).join(""); };
-  leg("#boMLeg", [["USD dilimi (SOFR + baz puan)", "--c1"], ["EUR dilimi (Euribor + baz puan)", "--c3"]]);
   leg("#boRLeg", [["Bankalar (kredi)", "--c1"], ["Bankalar (tahvil dahil)", "--c3"], ["Diğer sektörler (kredi)", "--c4", 1]]);
   leg("#boFLeg", S.boF === "tahvil" ? [["İhraç", "--up"], ["İtfa", "--down"], ["Net", "--ink"]] : [["Kullanım", "--up"], ["Anapara geri ödemesi", "--down"], ["Net", "--ink"]]);
   // ---- kartlar
@@ -1906,12 +1905,20 @@ function renderBorc() {
     + `<b>Toplam</b>: ABD doları dilimleri + avro dilimleri (işlem günü TCMB çapraz kuruyla). <b>Maliyet</b>: açıklanan toplam maliyet, referans faizin (SOFR / Euribor) üzerine baz puan. `
     + `"Tüm yurt dışı krediler" seçeneği kalkınma kuruluşlarından sağlanan kredileri, DPR / seküritizasyon ve benzeri duyuruları da gösterir. `
     + (kt.bas ? `Tarama aralığı: ${gunAd(kt.bas)} → ${gunAd(kt.son)}; geçmiş her güncellemede biraz daha geriye tamamlanır${kt.bekleyen ? ` (${kt.bekleyen} bildirimin metni sırada)` : ""}.` : "");
-  // ---- 1 yıllık sendikasyon maliyeti
-  { const p = [...sen].reverse().map(x => { const f = pb => x.dilim.filter(d => d.pb === pb && d.maliyet && d.gun && d.gun < 420)[0]; return { x, u: f("USD"), e: f("EUR") }; }).filter(r => r.u || r.e);
-    chart($("#boMChart"), { xs: p.map(r => r.x.t + "|" + r.x.banka), height: 260, label: "1 yıllık sendikasyon maliyeti", maxX: 10, min0: true,
+  // ---- sendikasyon maliyeti: vade (1 / 2 / 3 yıl) ve dilim (USD / EUR) seçimi
+  { const VADE = { 1: [0, 420], 2: [420, 900], 3: [900, 1500] }, [g0, g1] = VADE[S.boMV];
+    const DIL = [["USD", "USD dilimi (SOFR + baz puan)", "--c1", "SOFR"], ["EUR", "EUR dilimi (Euribor + baz puan)", "--c3", "Euribor"]];
+    $("#boMVade").innerHTML = [["1", "1 Yıl"], ["2", "2 Yıl"], ["3", "3 Yıl"]].map(([k, l]) => `<button class="chip" data-k="${k}" aria-pressed="${S.boMV === k}">${l}</button>`).join("");
+    $("#boMVade").onclick = e => { const b = e.target.closest("button[data-k]"); if (b) { S.boMV = b.dataset.k; renderBorc(); } };
+    $("#boMLeg").innerHTML = DIL.map(([k, l, c]) => `<button class="chip" data-k="${k}" aria-pressed="${S.boMP.has(k)}"><i style="background:${css(c)}"></i>${l}</button>`).join("");
+    $("#boMLeg").onclick = e => { const b = e.target.closest("button[data-k]"); if (!b) return; const k = b.dataset.k;
+      if (S.boMP.has(k)) { if (S.boMP.size > 1) S.boMP.delete(k); } else S.boMP.add(k); renderBorc(); };
+    const p = [...sen].reverse().map(x => { const f = pb => x.dilim.filter(d => d.pb === pb && d.maliyet && d.gun && d.gun >= g0 && d.gun < g1)[0]; return { x, USD: f("USD"), EUR: f("EUR") }; })
+      .filter(r => [...S.boMP].some(k => r[k]));
+    if (p.length) chart($("#boMChart"), { xs: p.map(r => r.x.t + "|" + r.x.banka), height: 260, label: `${S.boMV} yıllık sendikasyon maliyeti`, maxX: 10, min0: true,
       xFmt: t => { const [d, b] = t.split("|"); return `${b.split(" ")[0]} ${AY[+d.slice(5, 7) - 1]} ${d.slice(2, 4)}`; }, tipX: t => { const [d, b] = t.split("|"); return `${b} · ${gunAd(d)}`; }, yFmt: v => nf(v, 0),
-      series: [{ name: "USD dilimi (SOFR + bp)", vals: p.map(r => r.u ? r.u.maliyet.bp : null), color: css("--c1"), width: 2, fmt: v => "SOFR+" + nf(v, 0) + " bp" },
-               { name: "EUR dilimi (Euribor + bp)", vals: p.map(r => r.e ? r.e.maliyet.bp : null), color: css("--c3"), width: 2, fmt: v => "Euribor+" + nf(v, 0) + " bp" }] }); }
+      series: DIL.filter(([k]) => S.boMP.has(k)).map(([k, l, c, ref]) => ({ name: l.replace("baz puan", "bp"), vals: p.map(r => r[k] ? r[k].maliyet.bp : null), color: css(c), width: 2, fmt: v => `${ref}+${nf(v, 0)} bp` })) });
+    else $("#boMChart").innerHTML = `<div class="empty">${S.boMV} yıl vadeli, maliyeti açıklanmış sendikasyon dilimi yok.</div>`; }
   // ---- BDDK stok
   const chips = (el, list, set, cb) => { el.innerHTML = list.map(([k, l, c]) => `<button class="chip" data-k="${k}" aria-pressed="${set.has(k)}"><i style="background:${css(c)}"></i>${l}</button>`).join("");
     el.onclick = e => { const b = e.target.closest("button[data-k]"); if (!b) return; const k = b.dataset.k; if (set.has(k)) { if (set.size > 1) set.delete(k); } else set.add(k); cb(); }; };
