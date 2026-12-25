@@ -112,11 +112,13 @@
     const s = $$("select[id]").filter(x => !x.closest(".ss-ui")).map(x => ({ s: x.id, v: x.value }));
     const c = girdiler(KUTU).map(x => ({ g: x.g, k: x.k, v: x.el.checked }));
     const t = girdiler(TARIH).filter(x => x.el.value).map(x => ({ g: x.g, k: x.k, v: x.el.value }));
-    return { b, s, c, t, h: location.hash };
+    // sayfanın düğmelerle yakalanamayan durumu (ör. BDDK'da hangi tablonun gösterildiği): sayfa window.ssDurum ile verir
+    let x = null; try { x = window.ssDurum && window.ssDurum.al ? window.ssDurum.al() : null; } catch (e) { x = null; }
+    return x ? { b, s, c, t, h: location.hash, x } : { b, s, c, t, h: location.hash };
   }
   // durum imzası: alt sekmeler + alanın kendi içindeki düğme, kutu ve listeler (ör. BDDK kartında TL kredi / TL mevduat)
   const imza = (st, ic) => (st.b || []).filter(x => x.v && (x.sek || !ic || ic.includes(x.g))).map(x => x.g + ":" + x.k).sort().join("|") + "#" + (st.s || []).filter(x => !ic || ic.includes(x.s)).map(x => x.s + "=" + x.v).sort().join("|")
-    + "#" + (st.c || []).filter(x => x.v && (!ic || ic.includes(x.g))).map(x => x.g + ":" + x.k).sort().join("|");
+    + "#" + (st.c || []).filter(x => x.v && (!ic || ic.includes(x.g))).map(x => x.g + ":" + x.k).sort().join("|") + (st.x ? "#" + JSON.stringify(st.x) : "");
   function yolAd() {     // "Bankacılık Verileri › TCMB › Para Politikası"
     let ust = null; try { if (!UST && parent.alcoSunum && !parent.document.getElementById("alcoFrames")) ust = parent.alcoSunum._yolAd(); } catch (e) {}
     const p = ust ? ust.split(" › ") : [SAYFA_AD[SAYFA] || document.title.replace(/\s*·.*$/, "")];
@@ -127,8 +129,10 @@
     if (!st) return 0;
     let top = 0;
     if (st.h && location.hash !== st.h) { try { location.hash = st.h; } catch (e) {} await bekle(250); top++; }
+    const tik = new Map();      // aynı düğmeye ikiden çok basılmaz (sayfa değişince eski düğme anahtarları başka şeye denk gelip döngüye giriyordu)
     for (let tur = 0; tur < 6; tur++) {
       let deg = 0;
+      if (st.x && window.ssDurum && window.ssDurum.uygula) { try { if (await window.ssDurum.uygula(st.x)) { deg++; await bekle(120); } } catch (e) {} }
       const sira = [...(st.b || [])].sort((a, b) => (b.sek - a.sek) || (b.v - a.v));
       for (const x of sira) {
         const g = document.getElementById(x.g); if (!g) continue;
@@ -138,7 +142,11 @@
           if (!btn.hasAttribute("aria-pressed")) continue;                  // sekme "seçili değil" yapılamaz
           const grp = (st.b || []).filter(y => y.g === x.g), acik = grp.filter(y => y.v).length;
           if (acik === 1 && grp.length > 1) continue;                       // tek seçimli grup: doğru düğme seçilince bu kendiliğinden kapanır
+          // aynı türden (ör. dönem d:bq=…) seçili düğme sayfada artık yoksa (veri ilerleyince dönem numaraları kayar) bunu kapatmaya çalışma
+          const tur = k => k.split("=")[0], es = grp.filter(y => y.v && tur(y.k) === tur(x.k));
+          if (es.length === 1 && !$$(DUGME, g).some(b => anahtar(b) === es[0].k)) continue;
         }
+        const ta = x.g + "|" + x.k, n = tik.get(ta) || 0; if (n >= 2) continue; tik.set(ta, n + 1);
         try { btn.click(); } catch (e) {} deg++; await bekle(70);
       }
       for (const s of st.s || []) {
@@ -191,12 +199,15 @@
     const ayni = $$(tag + (cls ? "." + CSS.escape(cls) : "")).filter(x => norm(baslik(x)) === n);
     return { id: el.id || "", tag, cls, n, i: Math.max(0, ayni.indexOf(el)), yol: cssYol(el), ds: dsAl(el) };
   }
+  const GOSTERILDI = new Set();
   function bul(L) {
     if (!L) return null;
     if (L.id) { const e = document.getElementById(L.id); if (e) return e; }
     if (L.ds) { try { const e = document.querySelector(`${L.tag}${L.cls ? "." + CSS.escape(L.cls) : ""}[data-${L.ds[0].replace(/[A-Z]/g, m => "-" + m.toLowerCase())}="${CSS.escape(L.ds[1])}"]`); if (e) return e; } catch (e) {} }
     const ayni = $$(L.tag + (L.cls ? "." + CSS.escape(L.cls) : "")).filter(x => norm(baslik(x)) === L.n && !x.closest(".ss-ui"));
     if (ayni.length) return ayni[Math.min(L.i, ayni.length - 1)];
+    // sayfa alanı şu an göstermiyorsa (ör. BDDK'da başka tablo seçili) sayfadan göstermesini iste; bir sonraki denemede bulunur
+    if (window.ssGoster) { const a = JSON.stringify(L); if (!GOSTERILDI.has(a)) { GOSTERILDI.add(a); try { if (window.ssGoster(L)) return null; } catch (e) {} } }
     try { const e = document.querySelector(L.yol); if (e && e.tagName.toLowerCase() === L.tag && (!L.cls || e.classList.contains(L.cls))) return e; } catch (e) {}
     return null;
   }
