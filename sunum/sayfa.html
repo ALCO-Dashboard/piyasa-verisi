@@ -857,6 +857,16 @@ function hucreleriGuncelle(el, s) {
 function bosalt(el) {
   $$(".hucre iframe", el).forEach(f => { yolTopla(f); const k = f.closest(".kes"); f.src = "about:blank"; f.remove(); if (k && !k.querySelector(".yuk")) k.insertAdjacentHTML("afterbegin", `<div class="yuk">Yükleniyor…</div>`); });
 }
+// Açık tutulan slaytlar: açık slayt ve komşuları + son bakılanlar (toplam en çok ~24 alan). Sunumdan çıkıp girince ya da geri
+// dönünce bu slaytlar yeniden yüklenmez; veriler sayfa yenilenene (Ctrl+F5) kadar bellekte kalır.
+const SON_BAKILAN = [];
+function tutulacak(L, yakin) {
+  const id = L[aktif]?.id; if (id) { const i = SON_BAKILAN.indexOf(id); if (i >= 0) SON_BAKILAN.splice(i, 1); SON_BAKILAN.unshift(id); }
+  const tut = new Set(yakin.map(j => L[j]?.id).filter(Boolean)), say = x => (x && x.tur === "icerik" ? hucreler(x.s).length : 0);
+  let n = [...tut].reduce((t, k) => t + say(L.find(x => x.id === k)), 0);
+  for (const k of SON_BAKILAN) { if (tut.has(k)) continue; const x = L.find(z => z.id === k); if (!x) continue; const m = say(x); if (n + m > 24) continue; tut.add(k); n += m; }
+  return tut;
+}
 function uzaklariKapat(tut) { Object.entries(DOM).forEach(([id, el]) => { if (!tut.has(id)) bosalt(el); }); }
 function yukle(el) {      // slayttaki iframe'leri oluştur (tembel yükleme)
   $$(".hucre", el).forEach(c => {
@@ -949,7 +959,7 @@ function goster(i, sessiz) {
   // önce açık slayt yüklenir; komşular biraz sonra (hepsi birden yüklenince açık slayt da geç geliyordu)
   if (DOM[L[aktif].id]) yukle(DOM[L[aktif].id]);
   clearTimeout(goster._t); const a0 = aktif; goster._t = setTimeout(() => { if (aktif !== a0) return; yakin.slice(1).forEach(j => { const x = L[j]; if (x && DOM[x.id]) yukle(DOM[x.id]); }); }, DISA ? 0 : 1500);
-  if (!DISA) uzaklariKapat(new Set(yakin.map(j => L[j]?.id).filter(Boolean)));
+  if (!DISA) uzaklariKapat(tutulacak(L, yakin));
   $("#sayac").textContent = `${aktif + 1} / ${L.length}`;
   const x = L[aktif];
   // sitede Ctrl ile "aynı slayta ekle", editörde açık olan slayta eklesin
@@ -1359,12 +1369,12 @@ $("#bSec").onclick = () => {
 // ---------------------------------------------------------------- tam ekran sunum
 async function baslat() {
   if (KONUM) { KONUM = false; tutamakCiz(); }
-  goster(D.kapak?.goster === false ? 0 : aktif);
+  goster(aktif);
   try { await sahne.requestFullscreen({ navigationUI: "hide" }); } catch (e) { sahne.classList.add("tamEkran"); }
   olcekle(); const k = $("#kontrol"); k.classList.add("goster"); setTimeout(() => k.classList.remove("goster"), 2500);
 }
 function cik() { if (document.fullscreenElement) document.exitFullscreen(); sahne.classList.remove("tamEkran"); olcekle(); }
-$("#bBas").onclick = () => { aktif = 0; baslat(); };
+$("#bBas").onclick = () => baslat();      // o an bakılan slayttan başlar (başa dönmek için Home tuşu)
 $("#kontrol").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const k = b.dataset.k;
   if (k === "ilk") goster(0); if (k === "geri") goster(aktif - 1); if (k === "ileri") goster(aktif + 1); if (k === "cik") cik(); if (k === "tema") { temaDegis(tema() === "dark" ? "light" : "dark"); } });
 document.addEventListener("keydown", e => {
