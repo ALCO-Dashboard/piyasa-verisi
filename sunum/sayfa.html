@@ -316,6 +316,7 @@ dialog::backdrop{background:rgba(10,8,9,.45)}
 
 <div class="arac"><div class="in">
   <label class="sunSec" title="Sunum seç: siteden eklenen alanlar seçili sunuma girer"><span>Sunum</span><select id="sunSec" aria-label="Sunum seç"></select></label>
+  <a class="btn hidden" id="bApko" href="apko.html" style="text-decoration:none;color:inherit" title="BDDK verisinden hesaplanan Finansal Raporlama özet kartları; sunumu buradan yeniden oluşturabilirsiniz">▦ APKO Özet kartları</a>
   <input class="ad" id="ad" type="text" placeholder="Sunum adı (örn. APKO – Haftalık Piyasa Değerlendirmesi)" aria-label="Sunum adı">
   <button class="btn" id="bSec" title="Siteye dönüp alanlara tıklayarak ekleyin">✚ Sitede seç</button>
   <button class="btn" id="bKat" title="Sitedeki tüm alanların listesi">☷ Katalogdan ekle</button>
@@ -493,7 +494,7 @@ function sira() {           // sunumda gösterilen slaytlar (kapak, gündem, iç
 }
 const ogeBul = id => { for (const s of D.slaytlar) { const o = s.ogeler.find(x => x.id === id); if (o) return o; } return null; };
 
-const SAYFA_AD = { "ozet/": "Özet", "bankacilik/": "Bankacılık Verileri", "tefas.html": "TEFAS Verileri", "makro/": "Makro ve Piyasa", "bilanco/": "Banka Bilanço Verileri", "tcmb/": "TCMB Rezervler", "zk/": "Zorunlu Karşılık", "katilim/": "Katılım Bülteni", "apko/": "Bankacılık Verileri › APKO Özet" };
+const SAYFA_AD = { "ozet/": "Özet", "bankacilik/": "Bankacılık Verileri", "tefas.html": "TEFAS Verileri", "makro/": "Makro ve Piyasa", "bilanco/": "Banka Bilanço Verileri", "tcmb/": "TCMB Rezervler", "zk/": "Zorunlu Karşılık", "katilim/": "Katılım Bülteni", "sunum/apko.html": "Finansal Raporlama › APKO Özet" };
 const bolum = s => { const y = s.ogeler[0]?.yolAd || ""; const p = y.split(" › "); return p.slice(0, 2).join(" › ") || SAYFA_AD[s.ogeler[0]?.sayfa] || ""; };
 
 // kaynak ve veri tarihi (durum.json)
@@ -503,7 +504,7 @@ function kaynakAnah(o) {
   const y = o.yolAd || "";
   switch (o.sayfa) {
     case "bankacilik/": return /Katılım Bülteni/.test(y) ? "katilim" : /Para Politikası/.test(y) ? "politika" : /Rezerv/.test(y) ? "rezerv" : /Zorunlu/.test(y) ? "zk" : /TCMB/.test(y) ? "evds" : /Aylık/.test(y) ? "bddk_aylik" : "bddk_haftalik";
-    case "apko/": return /^(Sermaye|Kârlılık|Fonlama · vade)/.test(o.ad) ? "bddk_aylik" : "bddk_haftalik";
+    case "sunum/apko.html": return /^(Sermaye|Kârlılık|Fonlama · vade)/.test(o.ad) ? "bddk_aylik" : "bddk_haftalik";
     case "tcmb/": return "rezerv"; case "zk/": return "zk"; case "katilim/": return "katilim"; case "bilanco/": return "bilanco"; case "tefas.html": return "tefas";
     case "makro/": return /Hazine/.test(y) ? "hazine" : /Enflasyon/.test(y) ? "tufe" : /Piyasa/.test(y) ? "piyasa" : "ekonomi";
     default: return /BDDK/.test(o.ad) ? "bddk_haftalik" : /rezerv/i.test(o.ad) ? "rezerv" : /likidite/i.test(o.ad) ? "zk" : "ozet";
@@ -1122,7 +1123,7 @@ function listeCiz() {
   };
   const kapali = ["kapak", "gundem", "kapanis"].filter(t => D[t]?.goster === false);
   li.innerHTML = `<h3><span>Slaytlar</span><span style="display:flex;gap:8px;align-items:center">${D.slaytlar.length} içerik${ARSIV ? "" : `<button class="lnk" data-a="slaytEkle" title="Boş bir metin slaytı ekler: başlık, madde ve bağlantı yazabilir, sitede seçtiğiniz alanları içine taşıyabilirsiniz">＋ Slayt ekle</button>`}</span></h3>` + L.map(satir).join("") + `<div class="yeniHedef">＋ Buraya bırakın: yeni slayt olarak ayır</div>` +
-    (!D.slaytlar.length && D.sid === "apko-fr" && !ARSIV ? `<div class="bos"><b>Finansal Raporlama özet sunumu boş.</b><br>BDDK haftalık ve aylık bülten verisinden hazır slaytlar (haftanın özeti, değişim tablosu, TL/YP ve dolar bazında, aktif kalitesi, vade, sermaye, kârlılık, pazar payı, ekler) oluşturulabilir; sonra ✚ <b>Sitede seç</b> ile başka alan da ekleyebilirsiniz.<br><a class="btn ana" href="../apko/#olustur" style="display:inline-block;margin-top:10px;text-decoration:none">▶ BDDK verilerinden oluştur</a></div>` : "") +
+    (!D.slaytlar.length && D.sid === "apko-fr" && !ARSIV ? `<div class="bos"><b>Finansal Raporlama özet sunumu boş.</b><br>BDDK haftalık ve aylık bülten verisinden hazır slaytlar (haftanın özeti, değişim tablosu, TL/YP ve dolar bazında, aktif kalitesi, vade, sermaye, kârlılık, pazar payı, ekler) oluşturulabilir; sonra ✚ <b>Sitede seç</b> ile başka alan da ekleyebilirsiniz.<br><a class="btn ana" href="apko.html#olustur" style="display:inline-block;margin-top:10px;text-decoration:none">▶ BDDK verilerinden oluştur</a></div>` : "") +
     (!D.slaytlar.length && !(D.sid === "apko-fr" && !ARSIV) ? `<div class="bos"><b>Henüz slayt yok.</b><br>✚ <b>Sitede seç</b> ile sitedeki grafik ve tablolara tıklayarak ekleyin, ☷ <b>Katalogdan ekle</b> ile listeden seçin ya da ☰ <b>Şablonlar</b>'dan hazır bir sunumla başlayın.</div>` : "") +
     (kapali.length ? `<div style="padding:8px;display:flex;gap:6px;flex-wrap:wrap">${kapali.map(t => `<button class="btn" data-a="goster" data-t="${t}">＋ ${{ kapak: "Kapak", gundem: "Gündem", kapanis: "Kapanış" }[t]}</button>`).join("")}</div>` : "");
 }
@@ -1360,6 +1361,7 @@ function sunSecCiz() {
   sel.innerHTML = L.map(x => `<option value="${esc(x.sid)}"${x.acik ? " selected" : ""}>${esc(x.ad)}${x.n ? ` · ${x.n} slayt` : ""}</option>`).join("")
     + `<option value="+yeni">＋ Yeni sunum…</option>` + (ac && !ac.hazir ? `<option value="+sil">✕ Bu sunumu sil</option>` : "");
   sel.disabled = !!ARSIV;
+  $("#bApko")?.classList.toggle("hidden", D.sid !== "apko-fr" || !!ARSIV);
 }
 function sunumDegisti() { D = goc(A.oku()); aktif = 0; SON_BAKILAN.length = 0; gecmisBaslat(); ciz(); sunSecCiz(); }
 $("#sunSec").addEventListener("change", e => {

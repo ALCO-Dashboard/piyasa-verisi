@@ -154,7 +154,7 @@
     if (!SHELL) document.querySelectorAll("iframe").forEach(f => { try { f.contentWindow.alcoTema && f.contentWindow.alcoTema(t); } catch (e) {} }); };
 
   // PDF: sayfayı açık temada, başlıklı ve A4 yatay olarak yazdır ("PDF olarak kaydet")
-  const AD = { ozet: "Özet", bilanco: "Banka Bilanço Verileri", banka: "Bankacılık Verileri", katilim: "Katılım Bülteni", tefas: "TEFAS Verileri", makro: "Makro ve Piyasa Verileri", tcmb: "TCMB", arastirma: "Araştırma Raporları", apko: "APKO Özet" };
+  const AD = { ozet: "Özet", bilanco: "Banka Bilanço Verileri", banka: "Bankacılık Verileri", katilim: "Katılım Bülteni", tefas: "TEFAS Verileri", makro: "Makro ve Piyasa Verileri", tcmb: "TCMB", arastirma: "Araştırma Raporları" };
   const AYU = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
   document.head.appendChild(Object.assign(document.createElement("style"), { textContent: `
 #alcoPrintHead{display:none}
@@ -233,7 +233,7 @@ ${PAGE === "tefas" ? "#thm{display:none!important}" : ""}`;
   document.head.appendChild(Object.assign(document.createElement("style"), { textContent: css }));
 
   const TABS = [["ozet", "Özet", "ozet/", "ozet/"], ["banka", "Bankacılık Verileri", "bankacilik/", "bankacilik/"], ["tefas", "TEFAS Verileri", "", "tefas.html"], ["makro", "Makro ve Piyasa", "makro/", "makro/"], ["bilanco", "Banka Bilanço Verileri", "bilanco/", "bilanco/"], ["arastirma", "Araştırma Raporları", "arastirma/", "arastirma/"]];
-  const ALIAS = { katilim: ["banka", "katilim"], tcmb: ["banka", "rezerv"], rezerv: ["banka", "rezerv"], zk: ["banka", "zk"], tabela: ["banka", "tabela"], apko: ["banka", "apko"], fir: ["arastirma", "fir"], er: ["arastirma", "er"], "tabela-kredi": ["banka", "tabela-kredi"], pp: ["banka", "pp"], ppaof: ["banka", "ppaof"], bddk: ["banka", "bddk"], bddkw: ["banka", "bddkw"], bddkm: ["banka", "bddkm"],   // eski bağlantılar ve Özet kartları: alt sekmeler
+  const ALIAS = { katilim: ["banka", "katilim"], tcmb: ["banka", "rezerv"], rezerv: ["banka", "rezerv"], zk: ["banka", "zk"], tabela: ["banka", "tabela"], fir: ["arastirma", "fir"], er: ["arastirma", "er"], "tabela-kredi": ["banka", "tabela-kredi"], pp: ["banka", "pp"], ppaof: ["banka", "ppaof"], bddk: ["banka", "bddk"], bddkw: ["banka", "bddkw"], bddkm: ["banka", "bddkm"],   // eski bağlantılar ve Özet kartları: alt sekmeler
     enf: ["makro", "enf"], piyasa: ["makro", "piyasa"], buyume: ["makro", "buyume"], istihdam: ["makro", "istihdam"], uretim: ["makro", "uretim"], guven: ["makro", "guven"], dis: ["makro", "dis"], butce: ["makro", "butce"], hazine: ["makro", "hazine"] };
   const SRC = [ // anahtar, ad, sekme, kaç gün içinde "güncel"
     ["bddk_haftalik", "BDDK Haftalık Bülten", "banka", 14], ["bddk_aylik", "BDDK Aylık Bülten", "banka", 75],

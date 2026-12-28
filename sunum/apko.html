@@ -103,10 +103,10 @@ h2.sec::after{content:"";flex:1;height:1px;background:var(--line)}
 </style>
 </head>
 <body>
-<div id="alcoTop"></div><script src="../ortak/ust.js" data-page="apko" data-root="../"></script>
+<div id="alcoTop"></div><script src="../ortak/ust.js" data-page="sunum-apko" data-root="../"></script>
 <main class="wrap">
   <div class="bas">
-    <div><h1>APKO Özet · Piyasa ve Rekabet Görünümü</h1><div class="alt" id="altBas">Bankacılık ve katılım bankacılığı · BDDK haftalık ve aylık bülten</div></div>
+    <div><a href="./" class="note" style="text-decoration:none">← Sunum</a><h1>APKO Özet · Piyasa ve Rekabet Görünümü</h1><div class="alt" id="altBas">Bankacılık ve katılım bankacılığı · BDDK haftalık ve aylık bülten</div></div>
     <div class="sag">
       <label class="note">Hafta <select id="hafta" aria-label="Hafta"></select></label>
       <button class="btn ana" id="olustur" title="Bu sayfadaki kartlardan 'APKO – Finansal Raporlama Özet' sunumunu oluşturur">▶ Finansal Raporlama sunumunu oluştur</button>
@@ -501,14 +501,14 @@ h2.sec::after{content:"";flex:1;height:1px;background:var(--line)}
   async function olustur(git) {
     const A_ = window.alcoSunum; if (!A_ || !A_.sunumAc) { alert("Sunum modülü yüklenemedi"); return; }
     let d = A_.sunumAc("apko-fr");
-    if (d.slaytlar.length && !confirm(`"${d.ad}" sunumunda ${d.slaytlar.length} slayt var. Silinip bu sayfadaki kartlarla yeniden oluşturulsun mu?\n(İptal: mevcut sunum açılır)`)) { if (git) location.href = "../sunum/"; return; }
+    if (d.slaytlar.length && !confirm(`"${d.ad}" sunumunda ${d.slaytlar.length} slayt var. Silinip bu sayfadaki kartlarla yeniden oluşturulsun mu?\n(İptal: mevcut sunum açılır)`)) { if (git) location.href = "./"; return; }
     d = A_.oku(); d.slaytlar = []; A_.yaz(d);
     for (const id of SLAYT) { const el = document.querySelector(`[data-card="${id}"]`); if (!el || !el.textContent.trim()) continue;
       // slayt başlığı kartın bölüm adı (ör. "Değişim tablosu"); haftalık değişen başlık cümlesi kartın içinde kalır
       const o = A_.ogeYap(el), h3 = (el.querySelector("h3")?.textContent || "").trim(), h4 = (el.querySelector("h4")?.textContent || "").trim();
       o.ad = id.startsWith("ek-") ? h4 : (h3 || o.ad); A_.ekle(o, false); }
     d = A_.oku();
-    if (git) location.href = "../sunum/"; else alert(`"${d.ad}" sunumu ${d.slaytlar.length} slaytla oluşturuldu`);
+    if (git) location.href = "./"; else alert(`"${d.ad}" sunumu ${d.slaytlar.length} slaytla oluşturuldu`);
   }
   $("#olustur").addEventListener("click", () => olustur(true));
   if (location.hash === "#olustur") { history.replaceState(null, "", location.pathname + location.search); setTimeout(() => olustur(true), 300); }

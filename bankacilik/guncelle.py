@@ -243,36 +243,6 @@ def bddk_haftalik(D):
         log(f"   hafta {wid} ({tarih}) tamam")
     D["updated"] = simdi()
 
-    # BDDK'nın USD tablosundaki kur (sektör toplam kredi TL / USD): APKO Özet'in dolar bazında ve kur etkisi hariç hesapları
-    # BDDK'nın kendi sunumuyla aynı kuru kullansın. Alınamazsa sayfa TCMB döviz alış kuruna döner; TL verisini etkilemez.
-    try:
-        kur = D.setdefault("kur", {})
-        haftalar = sorted((int(i) for i in D["weeks"]), reverse=True)
-        once = [wid for wid, _ in yeni]
-        if haftalar:          # yılbaşı tabanı (önceki yılın son haftası) ve 52 hafta önce öncelikli
-            y = D["weeks"][str(haftalar[0])][:4]
-            once += [next((w for w in haftalar if D["weeks"][str(w)] < y + "-01-01"), haftalar[-1])] + haftalar[52:53]
-        sira = list(dict.fromkeys([w for w in once + haftalar if str(w) not in kur or w in [x for x, _ in yeni]]))[:30]
-        sek = next(g for g in D["groups"] if g["key"] == "sektor")
-        kt = next(t for t in D["tables"] if t["key"] == "krediler")
-        for wid in sira:
-            tl = (((D["values"].get(str(wid)) or {}).get("sektor") or {}).get("krediler") or {}).get("1")
-            if not tl or not tl[2]:
-                continue
-            gonder("/BultenHaftalik/tr/Home/DonemDegistir", {"yil": D["weeks"][str(wid)][:4], "donemId": str(wid), "para": "USD"})
-            gonder("/BultenHaftalik/tr/Home/TarafSec", {"tarafKodu": sek["code"]})
-            pp = gonder("/BultenHaftalik/", {"tabloId": str(kt["id"])})
-            baslik = pp.tablo[0][1] if pp.tablo and len(pp.tablo[0]) > 1 else ""
-            if not re.search(r"USD|Dolar", baslik, re.I):
-                raise RuntimeError(f"USD tablosu gelmedi: {baslik[:80]}")
-            satir = next((r for r in pp.tablo[1:] if len(r) >= 3 and r[0].strip() == "1"), None)
-            usd = sayi(satir[-1]) if satir else None
-            if usd:
-                kur[str(wid)] = round(tl[2] / usd, 4)
-        log(f"BDDK USD kuru: {len(kur)} hafta (bu çalışmada {len(sira)} denendi)")
-    except Exception as e:
-        log(f"BDDK USD kuru alınamadı (TCMB kuru kullanılacak): {e}")
-
 
 def bddk_aylik(D):
     s = bddk_oturum()
