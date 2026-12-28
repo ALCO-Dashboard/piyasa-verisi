@@ -22,7 +22,7 @@
   const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} } };
 
   // ---- sayfa ve alt sekme adları (slayt kaynak etiketi ve otomatik başlıklar için)
-  const SAYFA_AD = { "ozet/": "Özet", "bankacilik/": "Bankacılık Verileri", "tefas.html": "TEFAS Verileri", "makro/": "Makro ve Piyasa", "bilanco/": "Banka Bilanço Verileri", "tcmb/": "TCMB Rezervler", "zk/": "Zorunlu Karşılık", "katilim/": "Katılım Bülteni", "arastirma/": "Araştırma Raporları" };
+  const SAYFA_AD = { "ozet/": "Özet", "bankacilik/": "Bankacılık Verileri", "tefas.html": "TEFAS Verileri", "makro/": "Makro ve Piyasa", "bilanco/": "Banka Bilanço Verileri", "tcmb/": "TCMB Rezervler", "zk/": "Zorunlu Karşılık", "katilim/": "Katılım Bülteni", "sunum/apko.html": "Finansal Raporlama › APKO Özet", "arastirma/": "Araştırma Raporları" };
   const SEKME_GRUP = /^(tabs|tSub|mkTabs|psTabs|sTabs|gTabs|sekme|menu|bFreq)$/;
 
   // ---- metin yardımcıları
@@ -56,7 +56,35 @@
   // ---- sunum taslağı (localStorage)
   const yeniSunum = () => ({ v: 1, ad: "", tema: "light", kapak: { goster: true, baslik: "Haftalık Piyasa Değerlendirmesi", alt: "Aktif Pasif Yönetimi" },
     gundem: { goster: true }, kapanis: { goster: true, baslik: "Teşekkürler", alt: "" }, slaytlar: [] });
-  const oku = () => { try { const d = JSON.parse(ls.get(K)); if (d && Array.isArray(d.slaytlar)) return d; } catch (e) {} return yeniSunum(); };
+  // ---- birden çok sunum: açık olan "alco-sunum"da (siteden eklenen alanlar ona girer), diğerleri "alco-sunumlar"da bekler.
+  // Hazır iki sunum: APKO Haftalık Piyasa Değerlendirmesi (Aktif Pasif Yönetimi) ve APKO – Finansal Raporlama Özet.
+  const KL = "alco-sunumlar";
+  const HAZIR = [
+    { sid: "apko-haftalik", ad: "APKO Haftalık Piyasa Değerlendirmesi", kapak: { baslik: "Haftalık Piyasa Değerlendirmesi", alt: "Aktif Pasif Yönetimi" } },
+    { sid: "apko-fr", ad: "APKO – Finansal Raporlama Özet", kapak: { baslik: "Piyasa ve Rekabet Görünümü", alt: "Finansal Raporlama · Bankacılık ve Katılım Bankacılığı" } }];
+  const okuHam = () => { try { const d = JSON.parse(ls.get(K)); if (d && Array.isArray(d.slaytlar)) return d; } catch (e) {} return null; };
+  const oku = () => { const d = okuHam() || yeniSunum(); if (!d.sid) d.sid = "apko-haftalik"; return d; };
+  const depo = () => { try { const x = JSON.parse(ls.get(KL)); if (x && typeof x === "object" && x.liste) return x; } catch (e) {} return { liste: {} }; };
+  const sunumAd = d => d.ad || (HAZIR.find(h => h.sid === d.sid) || {}).ad || "Adsız sunum";
+  function sunumlar() {        // [{ sid, ad, n, acik }] — hazırlar önce, sonra kullanıcının açtıkları
+    const a = oku(), L = depo().liste, say = d => (d.slaytlar || []).length, o = [];
+    HAZIR.forEach(h => { const d = h.sid === a.sid ? a : L[h.sid]; o.push({ sid: h.sid, ad: d ? sunumAd(d) : h.ad, n: d ? say(d) : 0, acik: h.sid === a.sid, hazir: true }); });
+    const dig = [...(HAZIR.some(h => h.sid === a.sid) ? [] : [a]), ...Object.values(L).filter(d => d && d.sid !== a.sid && !HAZIR.some(h => h.sid === d.sid))];
+    dig.forEach(d => o.push({ sid: d.sid, ad: sunumAd(d), n: say(d), acik: d.sid === a.sid }));
+    return o;
+  }
+  function sunumAc(sid, yeniAd) {      // açık sunumu bekletir, istenen sunumu açar (yoksa boş oluşturur)
+    const a = oku(), x = depo(); if (a.sid === sid && !yeniAd) return a;
+    x.liste[a.sid] = a; let d = x.liste[sid];
+    if (!d) { const h = HAZIR.find(z => z.sid === sid); d = yeniSunum(); d.sid = sid; d.ad = yeniAd || (h ? h.ad : ""); if (h) d.kapak = { ...d.kapak, ...h.kapak }; }
+    delete x.liste[sid]; x.aktif = sid; ls.set(KL, JSON.stringify(x)); yaz(d); return d;
+  }
+  const sunumYeni = ad => sunumAc("s" + uid(), ad || "Yeni sunum");
+  function sunumSil(sid) {          // hazır sunumlar silinmez, boşaltılır
+    const a = oku(), x = depo(), h = HAZIR.find(z => z.sid === sid);
+    if (a.sid === sid) { if (h) { const d = yeniSunum(); d.sid = sid; d.ad = h.ad; d.kapak = { ...d.kapak, ...h.kapak }; yaz(d); return d; } delete x.liste[sid]; ls.set(KL, JSON.stringify(x)); return sunumAc("apko-haftalik"); }
+    delete x.liste[sid]; ls.set(KL, JSON.stringify(x)); return a;
+  }
   const dinleyici = new Set();
   const yaz = d => { d.degisti = Date.now(); ls.set(K, JSON.stringify(d)); dinleyici.forEach(f => { try { f(d); } catch (e) {} }); };
   addEventListener("storage", e => { if (e.key === K) dinleyici.forEach(f => { try { f(oku()); } catch (x) {} }); if (e.key === KM) modDegisti(); });
@@ -487,7 +515,7 @@ html.ss-mod .kc .t span:last-child{opacity:0!important}
         if (b.dataset.a === "bitti") api.bitir(); else if (b.dataset.a === "ac") api.ac(); else if (b.dataset.a === "geri") { const d = oku(), o = ogeler(d).sort((a, b) => b.t - a.t)[0]; if (o) { cikar(o.id); toast("Son eklenen çıkarıldı"); } } }); }
     const d = oku(), n = ogeler(d).length;
     bar.innerHTML = `<span class="nokta"></span><span class="ip"><b style="color:#fff">Seçim modu</b> · Alanın üzerine gelip <b style="color:#fff">＋ Sunuma ekle</b> ya da <b style="color:#fff">📷 Ekran görüntüsü</b>; her ekleme yeni slayt olur. <b style="color:#fff">Ctrl</b> basılıyken eklenen önceki slayta girer.</span>
-      <span class="say">${n} alan · ${d.slaytlar.length} slayt</span><button data-a="kirp" title="Sayfada istediğiniz bölgeyi çizerek ekran görüntüsü alın">✂ Ekran görüntüsü</button><button data-a="geri" ${n ? "" : "disabled"} title="Son ekleneni çıkar">↶</button><button class="ana" data-a="ac">Sunumu hazırla →</button><button data-a="bitti">Bitti</button>`;
+      <span class="say" title="Eklenen alanlar bu sunuma girer; sunumu Sunum sayfasındaki listeden değiştirebilirsiniz">${esc(sunumAd(d))} · ${n} alan · ${d.slaytlar.length} slayt</span><button data-a="kirp" title="Sayfada istediğiniz bölgeyi çizerek ekran görüntüsü alın">✂ Ekran görüntüsü</button><button data-a="geri" ${n ? "" : "disabled"} title="Son ekleneni çıkar">↶</button><button class="ana" data-a="ac">Sunumu hazırla →</button><button data-a="bitti">Bitti</button>`;
   }
 
   function modDegisti() {
@@ -521,7 +549,7 @@ html.ss-mod .kc .t span:last-child{opacity:0!important}
       if (b.dataset.a === "mod") modAcik() ? api.bitir() : api.basla();
       if (b.dataset.a === "ac" || b.dataset.a === "ana") api.ac();
       if (b.dataset.a === "sablon") api.ac("sablon");
-      if (b.dataset.a === "yeni" && confirm("Sunum taslağındaki tüm slaytlar silinsin mi?")) { yaz(yeniSunum()); toast("Taslak temizlendi"); } });
+      if (b.dataset.a === "yeni" && confirm("Sunum taslağındaki tüm slaytlar silinsin mi?")) { { const a = oku(), y = yeniSunum(); y.sid = a.sid; y.ad = a.ad; y.kapak = { ...y.kapak, ...a.kapak }; yaz(y); } toast("Taslak temizlendi"); } });
     setTimeout(() => document.addEventListener("click", function k(e) { if (!p.contains(e.target)) { p.remove(); document.removeEventListener("click", k); } }), 0);
   }
   function ustDugme() {
@@ -853,7 +881,7 @@ html.ss-izole #alcoTop,html.ss-izole .ss-bar,html.ss-izole #alcoPrintHead{displa
 
   // ---- dışa açık arayüz
   const api = window.alcoSunum = {
-    oku, yaz, yeniSunum, ekle, cikar, bul, durumAl, durumUygula, konum, baslik, norm, ogeYap, uid, kucukMu,
+    oku, yaz, yeniSunum, ekle, cikar, sunumlar, sunumAc, sunumYeni, sunumSil, HAZIR, bul, durumAl, durumUygula, konum, baslik, norm, ogeYap, uid, kucukMu,
     sayfa: SAYFA, kok: KOK.href,
     dinle: f => { dinleyici.add(f); return () => dinleyici.delete(f); },
     basla() { ls.set(KM, "1"); modDegisti(); try { top.alcoSunum && top !== window && top.alcoSunum._yenile(); } catch (e) {} },

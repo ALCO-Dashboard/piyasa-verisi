@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APKO Özet · ALCO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --page:#f4f5f7; --surface:#ffffff; --surface-2:#f8f8f6; --ink:#1a1d26; --ink-2:#4f4e4a; --muted:#85837d;
+  --grid:#e7e6e0; --axis:#c3c2b7; --line:rgba(11,11,11,.10); --accent:#c8102e; --accent-wash:#fdecee;
+  --up:#0b7a0b; --down:#c62828; --warn:#b26b00; --up-wash:#e7f4e7; --down-wash:#fbe9e9; --warn-wash:#fdf1dc;
+  --sek:#1a1d26; --kat:#0e7c86; --sek2:#8a8f99; --kat2:#7cc4c9;
+  --mono:"DM Mono","SF Mono",ui-monospace,Menlo,monospace; --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark; --page:#0f1012; --surface:#1a1a19; --surface-2:#222220; --ink:#f0efec; --ink-2:#c3c2b7; --muted:#8f8d86;
+  --grid:#2c2c2a; --axis:#3d3d3a; --line:rgba(255,255,255,.10); --accent:#f0525f; --accent-wash:#3a171b;
+  --up:#3fbf3f; --down:#ef6b6b; --warn:#e0a030; --up-wash:#16301a; --down-wash:#3a1a1a; --warn-wash:#3a2a10;
+  --sek:#e8e6e1; --kat:#3cc2cc; --sek2:#8f8d86; --kat2:#1f7e85;}}
+:root[data-theme="dark"]{
+  color-scheme:dark; --page:#0f1012; --surface:#1a1a19; --surface-2:#222220; --ink:#f0efec; --ink-2:#c3c2b7; --muted:#8f8d86;
+  --grid:#2c2c2a; --axis:#3d3d3a; --line:rgba(255,255,255,.10); --accent:#f0525f; --accent-wash:#3a171b;
+  --up:#3fbf3f; --down:#ef6b6b; --warn:#e0a030; --up-wash:#16301a; --down-wash:#3a1a1a; --warn-wash:#3a2a10;
+  --sek:#e8e6e1; --kat:#3cc2cc; --sek2:#8f8d86; --kat2:#1f7e85;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+.wrap{max-width:1500px;margin:0 auto;padding-inline:16px}
+main.wrap{padding-block:16px 48px}
+.alco-ic main.wrap{padding-left:0;padding-right:0}
+.bas{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 18px;margin-bottom:14px}
+.bas h1{margin:0;font:800 24px/1.15 Archivo,var(--sans);letter-spacing:-.01em}
+.bas .alt{font-size:13px;color:var(--muted);margin-top:4px}
+.bas .sag{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bas select{padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface);font-size:13.5px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:7px 12px;font-size:13.5px;font-weight:600;cursor:pointer}
+.btn.ana{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{border-color:var(--accent)}
+h2.sec{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+h2.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+.stack{display:grid;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
+.card h3{margin:0;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.card h4{margin:4px 0 2px;font:700 19px/1.3 var(--sans)}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.card .kay{font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+.card .hes{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+.iki{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.iki{grid-template-columns:1fr}}
+.kpi{display:grid;grid-template-columns:150px repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.kpi>div{padding:10px 12px;border-bottom:1px solid var(--line)}
+.kpi .bh{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--line)}
+.kpi .grp{font-weight:700;font-size:14px;display:flex;align-items:center}
+.kpi .grp.kat{color:var(--kat)}
+.kpi .v{font:600 26px/1.1 var(--mono);letter-spacing:-.02em}
+.kpi .v.p{color:var(--up)}.kpi .v.n{color:var(--down)}
+.kpi small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.kpi svg{display:block;width:100%;height:28px;margin-top:4px}
+.kpi .ml{display:none;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+@media (max-width:820px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi .bh{display:none}.kpi .grp{grid-column:1/-1;padding-top:14px}.kpi .ml{display:block}}
+.mesaj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px;background:var(--accent-wash);border-radius:10px;padding:12px 14px}
+.mesaj b{display:block;font-size:13px;margin-bottom:2px}
+.mesaj div{font-size:13px;line-height:1.45}
+.mesaj .no{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font:700 12px/20px var(--sans);text-align:center;margin-right:6px}
+@media (max-width:820px){.mesaj{grid-template-columns:1fr}}
+.tw{overflow-x:auto}
+.bt{width:100%;border-collapse:collapse;font-size:13px}
+.bt th{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.bt th.g{text-align:center;color:var(--ink);border-bottom:2px solid var(--gc,var(--line))}
+.bt th:first-child,.bt td:first-child{text-align:left}
+.bt td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono);white-space:nowrap}
+.bt td:first-child{font-family:var(--sans);white-space:normal;min-width:150px}
+.bt tr.u td{font-weight:700;background:var(--surface-2)}
+.bt tr.i td:first-child{padding-left:22px;color:var(--ink-2)}
+.bt tr.b td{color:var(--muted);font-style:italic}
+.bt td.p{color:var(--up)}.bt td.n{color:var(--down)}
+.bt td.al{background:var(--warn-wash)}
+.bt td.bl,.bt th.bl{border-left:1px solid var(--line)}
+.notlar{display:grid;gap:10px}
+.notlar div{font-size:13px;line-height:1.45}
+.notlar b{display:block}
+.notlar .ok{display:inline-block;width:18px;font-weight:700}
+.notlar .ok.a{color:var(--up)}.notlar .ok.z{color:var(--down)}.notlar .ok.n{color:var(--muted)}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.axis text{font-family:var(--mono);font-size:10.5px;fill:var(--muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:3px}
+.legend i.k{border-top:2px dashed currentColor;height:0;background:none}
+.ghead{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12px;box-shadow:0 6px 18px rgba(0,0,0,.12);white-space:nowrap;z-index:3;display:none}
+.tip b{font-family:var(--mono)}
+#gate{padding:60px 16px;text-align:center;color:var(--muted)}
+.hidden{display:none!important}
+.ek .card h4{font-size:16px}
+.ekgrid{display:grid;gap:14px}
+@media print{.tip{display:none!important}.card{break-inside:avoid}.bas .sag{display:none}}
+</style>
+</head>
+<body>
+<div id="alcoTop"></div><script src="../ortak/ust.js" data-page="sunum-apko" data-root="../"></script>
+<main class="wrap">
+  <div class="bas">
+    <div><a href="./" class="note" style="text-decoration:none">← Sunum</a><h1>APKO Özet · Piyasa ve Rekabet Görünümü</h1><div class="alt" id="altBas">Bankacılık ve katılım bankacılığı · BDDK haftalık ve aylık bülten</div></div>
+    <div class="sag">
+      <label class="note">Hafta <select id="hafta" aria-label="Hafta"></select></label>
+      <button class="btn ana" id="olustur" title="Bu sayfadaki kartlardan 'APKO – Finansal Raporlama Özet' sunumunu oluşturur">▶ Finansal Raporlama sunumunu oluştur</button>
+    </div>
+  </div>
+  <div id="gate">Veriler yükleniyor…</div>
+  <div id="icerik" class="hidden">
+    <div class="stack">
+      <article class="card" data-card="ozet" id="kOzet"></article>
+      <article class="card" data-card="degisim" id="kDegisim"></article>
+    </div>
+    <h2 class="sec">TL / YP ve dolar bazında</h2>
+    <div class="stack">
+      <article class="card" data-card="usd" id="kUsd"></article>
+      <article class="card" data-card="tlyp" id="kTlyp"></article>
+    </div>
+    <h2 class="sec">Aktif kalitesi, fonlama, sermaye</h2>
+    <div class="stack">
+      <article class="card" data-card="takip" id="kTakip"></article>
+      <article class="card" data-card="vade" id="kVade"></article>
+      <article class="card" data-card="sermaye" id="kSermaye"></article>
+      <article class="card" data-card="karlilik" id="kKar"></article>
+      <article class="card" data-card="pay" id="kPay"></article>
+      <article class="card" data-card="yb" id="kYb"></article>
+    </div>
+    <h2 class="sec">Ekler · ayrıntılı tablolar</h2>
+    <div class="ekgrid ek" id="ekler"></div>
+  </div>
+</main>
+<script>
+(async function () {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const ok = v => v != null && isFinite(v);
+  const nf = (v, d = 1) => !ok(v) ? "—" : (v < 0 ? "−" : "") + Math.abs(v).toLocaleString("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const sg = (v, d = 1) => !ok(v) ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toLocaleString("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const pc = (v, d = 2) => !ok(v) ? "—" : (v > 0 ? "+%" : v < 0 ? "−%" : "%") + Math.abs(v).toLocaleString("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const yz = (v, d = 1) => !ok(v) ? "—" : "%" + nf(v, d);
+  const pu = (v, d = 2) => !ok(v) ? "—" : sg(v, d) + " puan";
+  const cls = v => !ok(v) || Math.abs(v) < 1e-9 ? "" : v > 0 ? "p" : "n";
+  const gun = d => d ? `${+d.slice(8, 10)} ${AY[+d.slice(5, 7) - 1]}` : "";
+  const gunY = d => d ? `${gun(d)} ${d.slice(0, 4)}` : "";
+  const ayAd = m => m ? `${AY[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}` : "";
+  const ayK = m => `${AY[+m.slice(5, 7) - 1].slice(0, 3)} ${m.slice(2, 4)}`;
+  const deg = (a, b) => ok(a) && ok(b) && b ? (a / b - 1) * 100 : null;
+
+  // ---------------------------------------------------------------- veri
+  const al = (u, zorunlu) => fetch(u + "?t=" + Date.now(), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }).catch(e => { if (zorunlu) throw e; return null; });
+  let H, A, P;
+  try { [H, A, P] = await Promise.all([al("../bankacilik/data/bddk_haftalik.json", true), al("../bankacilik/data/bddk_aylik.json"), al("../bankacilik/data/politika.json")]); }
+  catch (e) { $("#gate").textContent = "BDDK verisi okunamadı: " + e.message; return; }
+  const W = Object.keys(H.weeks).map(Number).sort((a, b) => a - b), tarih = w => H.weeks[w];
+  const hv = (w, g, t, r, c = 2) => { const x = H.values[w]?.[g]?.[t]?.[r]; return x ? x[c] : null; };
+  // dolar kuru: BDDK'nın USD tablosundan çıkan kur (varsa), yoksa TCMB döviz alış kuru (o tarih ya da öncesindeki son iş günü)
+  const KD = P && P.daily && P.daily.series && P.daily.series.usdtry ? { d: P.daily.dates, v: P.daily.series.usdtry } : null;
+  const kurT = t => { if (!KD) return null; let lo = 0, hi = KD.d.length - 1, r = null; while (lo <= hi) { const m = (lo + hi) >> 1; if (KD.d[m] <= t) { if (ok(KD.v[m])) r = KD.v[m]; lo = m + 1; } else hi = m - 1; }
+    if (r == null) for (let i = KD.d.length - 1; i >= 0; i--) if (KD.d[i] <= t && ok(KD.v[i])) { r = KD.v[i]; break; } return r; };
+  // bir hesapta iki kaynak karışmasın: seçili hafta, önceki hafta ve yılbaşı tabanının hepsinde BDDK kuru varsa o, yoksa TCMB
+  const BK = H.kur || {}; let KURB = false;
+  const kur = w => KURB && ok(BK[w]) ? BK[w] : kurT(tarih(w));
+  const kurKaynak = () => KURB ? "BDDK USD tablosundan çıkan kur" : "TCMB döviz alış kuru";
+  const AYLAR = A ? Object.keys(A.values).sort() : [];
+  const tno = ad => A ? (A.tables.find(t => t.name === ad) || {}).no : null;
+  const av = (m, g, ad, r, c = 0) => { const n = tno(ad); const x = n != null ? A.values[m]?.[g]?.[n]?.[r] : null; return x ? x[c] : null; };
+
+  // ---------------------------------------------------------------- dönem seçimi
+  let wi = W.length - 1;
+  const hs = $("#hafta");
+  hs.innerHTML = W.map((w, i) => `<option value="${i}">${gunY(tarih(w))}</option>`).reverse().join("");
+  hs.value = String(wi);
+  hs.addEventListener("change", () => { wi = +hs.value; ciz(); });
+  window.ssDurum = { al: () => ({ h: W[wi] === W[W.length - 1] ? "son" : W[wi] }),
+    uygula: x => { if (!x) return false; const i = x.h === "son" ? W.length - 1 : W.indexOf(+x.h); if (i < 0 || i === wi) return false; wi = i; hs.value = String(i); ciz(); return true; } };
+
+  // ---------------------------------------------------------------- grafikler (SVG, sunumda kutuya göre uzar)
+  const KAT = "var(--kat)", SEK = "var(--sek)";
+  function cizgi(el, o) {   // o: { seri: [{ ad, renk, d: [[x, y]], kesik }], xEt: i => etiket, y: biçim, h, ref }
+    const box = el, Wd = Math.max(320, box.clientWidth || 700), Hh = window.ssBoy ? window.ssBoy(box, o.h || 240) : (o.h || 240), m = { l: 44, r: 54, t: 10, b: 22 };
+    const xs = o.seri.flatMap(s => s.d.map(p => p[0])), ys = o.seri.flatMap(s => s.d.map(p => p[1])).filter(ok);
+    if (!ys.length) { box.innerHTML = '<div class="note">Veri yok</div>'; return; }
+    const x0 = Math.min(...xs), x1 = Math.max(...xs); let y0 = Math.min(...ys), y1 = Math.max(...ys); const pad = (y1 - y0) * .08 || Math.abs(y1) * .05 || 1; y0 -= pad; y1 += pad;
+    const X = x => m.l + (x - x0) / Math.max(1, x1 - x0) * (Wd - m.l - m.r), Y = y => m.t + (1 - (y - y0) / (y1 - y0)) * (Hh - m.t - m.b);
+    const ad = Math.pow(10, Math.floor(Math.log10((y1 - y0) / 4))), adim = [1, 2, 2.5, 5, 10].map(k => k * ad).find(k => (y1 - y0) / k <= 5) || ad * 10;
+    let g = ""; for (let v = Math.ceil(y0 / adim) * adim; v <= y1; v += adim) g += `<line x1="${m.l}" x2="${Wd - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${Y(v) + 3.5}" text-anchor="end">${esc(o.y(v, true))}</text>`;
+    const n = x1 - x0, adX = Math.max(1, Math.ceil((n + 1) / 7)); for (let x = x0; x <= x1; x += adX) g += `<text x="${X(x)}" y="${Hh - 5}" text-anchor="middle">${esc(o.xEt(x))}</text>`;
+    if (o.ref != null) { const xr = X(o.ref); g += `<line x1="${xr}" x2="${xr}" y1="${m.t}" y2="${Hh - m.b}" stroke="var(--axis)" stroke-dasharray="4 4"/>`; }
+    let yol = "", son = ""; const et = [];
+    o.seri.forEach(s => { const p = s.d.filter(q => ok(q[1])); if (!p.length) return;
+      yol += `<path d="${p.map((q, i) => (i ? "L" : "M") + X(q[0]).toFixed(1) + "," + Y(q[1]).toFixed(1)).join("")}" fill="none" stroke="${s.renk}" stroke-width="${s.kalin || 2}" ${s.kesik ? 'stroke-dasharray="5 4"' : ""}/>`;
+      const z = p[p.length - 1]; son += `<circle cx="${X(z[0])}" cy="${Y(z[1])}" r="3" fill="${s.renk}"/>`; et.push({ x: X(z[0]) + 6, y: Y(z[1]) + 3.5, r: s.renk, t: o.y(z[1]) }); });
+    et.sort((a, b) => a.y - b.y).forEach((e, i, A) => { if (i && e.y - A[i - 1].y < 12) e.y = A[i - 1].y + 12; });
+    son += et.map(e => `<text x="${e.x}" y="${e.y}" style="fill:${e.r};font-weight:600">${esc(e.t)}</text>`).join("");
+    box.innerHTML = `<svg viewBox="0 0 ${Wd} ${Hh}" width="${Wd}" height="${Hh}" role="img" aria-label="${esc(o.ad || "")}"><g class="axis">${g}</g>${yol}<g class="axis">${son}</g></svg><div class="tip"></div>`;
+    // ipucu
+    const svg = box.querySelector("svg"), tip = box.querySelector(".tip");
+    svg.addEventListener("mousemove", ev => { const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) / r.width * Wd;
+      const x = Math.round(x0 + (sx - m.l) / (Wd - m.l - m.r) * (x1 - x0)); if (x < x0 || x > x1) { tip.style.display = "none"; return; }
+      const sat = o.seri.map(s => { const q = s.d.find(p => p[0] === x); return q && ok(q[1]) ? `<div><span style="color:${s.renk}">●</span> ${esc(s.ad)} <b>${esc(o.y(q[1]))}</b></div>` : ""; }).join("");
+      if (!sat) { tip.style.display = "none"; return; }
+      tip.innerHTML = `<div style="color:var(--muted)">${esc(o.xEt(x, true))}</div>${sat}`; tip.style.display = "block";
+      const L = ev.clientX - box.getBoundingClientRect().left + 14; tip.style.left = Math.min(L, box.clientWidth - tip.offsetWidth - 4) + "px"; tip.style.top = "8px"; });
+    svg.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+    // sunum yorumu için seriler
+    box._ssSeri = o.seri.map(s => ({ ad: s.ad, d: s.d.filter(q => ok(q[1])).map(q => [o.xEt(q[0], true), q[1]]) }));
+  }
+  function cubuk(el, o) {    // yatay gruplu çubuk: o.sat: [{ ad, v: [sektör, katılım] }], o.y biçim
+    const box = el, Wd = Math.max(320, box.clientWidth || 600), sat = o.sat, bh = 11, gap = 10;
+    const Hh0 = sat.length * (bh * 2 + 4 + gap) + 10, Hh = window.ssBoy ? window.ssBoy(box, Hh0) : Hh0, k = Hh / Hh0;
+    const m = { l: Math.min(Wd * .45, Math.max(90, 14 + Math.max(...sat.map(s => s.ad.length)) * 6.4)), r: 72 };
+    const mx = Math.max(...sat.flatMap(s => s.v).filter(ok).map(Math.abs), 1e-9);
+    const Xw = v => Math.abs(v) / mx * (Wd - m.l - m.r);
+    let g = "";
+    sat.forEach((s, i) => { const y = 5 + i * (bh * 2 + 4 + gap) * k;
+      g += `<text x="${m.l - 8}" y="${y + (bh + 2) * k + 3}" text-anchor="end" style="fill:var(--ink-2);font-family:var(--sans);font-size:12px">${esc(s.ad)}</text>`;
+      s.v.forEach((v, j) => { if (!ok(v)) return; const yy = y + j * (bh + 3) * k, w = Xw(v), r = j ? KAT : SEK;
+        g += `<rect x="${m.l}" y="${yy}" width="${Math.max(1, w)}" height="${bh * k}" rx="2" fill="${r}"/><text x="${m.l + w + 5}" y="${yy + bh * k - 1.5}" style="fill:${r};font-weight:600">${esc(o.y(v))}</text>`; }); });
+    box.innerHTML = `<svg viewBox="0 0 ${Wd} ${Hh}" width="${Wd}" height="${Hh}" role="img" aria-label="${esc(o.ad || "")}"><g class="axis">${g}</g></svg>`;
+  }
+  const spark = (d, renk) => { const v = d.filter(ok); if (v.length < 2) return ""; const a = Math.min(...v), b = Math.max(...v), w = 120, h = 28;
+    return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="${d.map((y, i) => (i ? "L" : "M") + (i / (d.length - 1) * w).toFixed(1) + "," + (ok(y) ? (h - 3 - (y - a) / ((b - a) || 1) * (h - 6)).toFixed(1) : h / 2)).join("")}" fill="none" stroke="${renk}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`; };
+  const lej = L => `<div class="legend">${L.map(([ad, r, k]) => `<span><i class="${k ? "k" : ""}" style="${k ? "color" : "background"}:${r}"></i>${esc(ad)}</span>`).join("")}</div>`;
+
+  // ---------------------------------------------------------------- hesaplar
+  const G = [["sektor", "Bankacılık sektörü"], ["katilim", "Katılım bankacılığı"]];
+  // yılbaşı tabanı: önceki yılın son haftası; son 1 yıl: 52 hafta önce
+  const ybI = i => { const y = tarih(W[i]).slice(0, 4); for (let j = i; j >= 0; j--) if (tarih(W[j]) < y + "-01-01") return j; return 0; };
+  const yilI = i => Math.max(0, i - 52);
+  const kurHaric = (w0, w1, g, t, r) => { const a = H.values[w0]?.[g]?.[t]?.[r], b = H.values[w1]?.[g]?.[t]?.[r], k0 = kur(w0), k1 = kur(w1);
+    if (!a || !b || !ok(k0) || !ok(k1)) return null; return b[2] - a[1] * (k1 / k0 - 1); };     // önceki haftanın kuruyla bakiye
+  const takipO = (w, g, kr = "1", tr = "1") => { const k = hv(w, g, "krediler", kr), t = hv(w, g, "takipteki", tr); return ok(k) && ok(t) ? t / (k + t) * 100 : null; };
+  const kmO = (w, g) => { const k = hv(w, g, "krediler", "1"), m = hv(w, g, "mevduat", "1"); return ok(k) && ok(m) ? k / m * 100 : null; };
+  const SEG = [["Konut", "4", "4"], ["Taşıt", "5", "5"], ["İhtiyaç", "6", "6"], ["Bireysel kart", "7", "7"], ["Ticari ve diğer", "10", "8"], ["KOBİ (ticari içinde)", "19", "12"]];
+
+  // ---------------------------------------------------------------- kartlar
+  function kOzet() {
+    const w1 = W[wi], w0 = W[wi - 1], son = W.slice(Math.max(0, wi - 25), wi + 1);
+    const sat = G.map(([g, ad]) => {
+      const k1 = hv(w1, g, "krediler", "1"), k0 = hv(w0, g, "krediler", "1"), m1 = hv(w1, g, "mevduat", "1"), m0 = hv(w0, g, "mevduat", "1");
+      const km1 = kmO(w1, g), km0 = kmO(w0, g), t1 = takipO(w1, g), t0 = takipO(w0, g);
+      const tr = v => nf(v / 1e6, g === "katilim" ? 3 : 2);
+      return `<div class="grp${g === "katilim" ? " kat" : ""}">${ad}</div>
+        <div><span class="ml">Krediler</span><div class="v ${cls(deg(k1, k0))}">${pc(deg(k1, k0))}</div><small>${tr(k0)} → ${tr(k1)} trn TL</small>${spark(son.map(w => hv(w, g, "krediler", "1") / 1e6), g === "katilim" ? KAT : SEK)}</div>
+        <div><span class="ml">Mevduat / fon</span><div class="v ${cls(deg(m1, m0))}">${pc(deg(m1, m0))}</div><small>${tr(m0)} → ${tr(m1)} trn TL</small>${spark(son.map(w => hv(w, g, "mevduat", "1") / 1e6), g === "katilim" ? KAT : SEK)}</div>
+        <div><span class="ml">Kredi / mevduat</span><div class="v">${yz(km1, 1)}</div><small>Önceki hafta ${yz(km0, 1)}</small>${spark(son.map(w => kmO(w, g)), g === "katilim" ? KAT : SEK)}</div>
+        <div><span class="ml">Takip oranı</span><div class="v">${yz(t1, 2)}</div><small>Önceki hafta ${yz(t0, 2)}</small>${spark(son.map(w => takipO(w, g)), g === "katilim" ? KAT : SEK)}</div>`; }).join("");
+    // üç mesaj
+    const r = g => ({ k: deg(hv(w1, g, "krediler", "1"), hv(w0, g, "krediler", "1")), m: deg(hv(w1, g, "mevduat", "1"), hv(w0, g, "mevduat", "1")),
+      kh: deg(kurHaric(w0, w1, g, "krediler", "1"), hv(w0, g, "krediler", "1")), km: kmO(w1, g), km0: kmO(w0, g), t: takipO(w1, g), t0: takipO(w0, g) });
+    const S = r("sektor"), K = r("katilim");
+    const segD = SEG.slice(0, 5).map(([ad, kr]) => [ad, deg(hv(w1, "katilim", "krediler", kr), hv(w0, "katilim", "krediler", kr))]).filter(x => ok(x[1])).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0];
+    const kart = takipO(w1, "katilim", "7", "7");
+    const yon = (a, b) => a > b + .005 ? "yükseldi" : a < b - .005 ? "geriledi" : "yatay";
+    const ikisi = (a, b) => a === b ? `ikisinde de ${a}` : `katılımda ${a}, sektörde ${b}`;
+    const mFon = K.m >= 0 && S.m >= 0 ? (K.m > S.m ? "katılımda daha güçlü" : "sektörde daha güçlü") : K.m < 0 && S.m < 0 ? "ikisinde de çıkış" : "ayrıştı";
+    const baslik = `${S.m >= 0 && K.m >= 0 ? "Fonlar arttı" : S.m < 0 && K.m < 0 ? "Fon çıkışı" : "Fonlarda ayrışma"}: katılımda ${pc(K.m)}, sektörde ${pc(S.m)}; krediler ${pc(K.k)} / ${pc(S.k)}`;
+    $("#kOzet").innerHTML = `<h3>Haftanın özeti</h3><h4>${esc(baslik)}</h4><div class="sub">${gun(tarih(w0))} → ${gunY(tarih(w1))} haftasında temel göstergeler</div>
+      <div class="kpi"><div class="bh"></div><div class="bh">Krediler</div><div class="bh">Mevduat (toplanan fon)</div><div class="bh">Kredi / mevduat (fon)</div><div class="bh">Takip oranı</div>${sat}</div>
+      <div class="mesaj">
+        <div><b><span class="no">1</span>Kredi</b>Katılım ${pc(K.k)}, sektör ${pc(S.k)}; kur hariç ${pc(K.kh)} ve ${pc(S.kh)}.${segD ? ` Katılımda ${segD[0].toLocaleLowerCase("tr")} ${pc(segD[1])}` : ""}</div>
+        <div><b><span class="no">2</span>Fonlama</b>Toplanan fon ${pc(K.m)}, sektör mevduatı ${pc(S.m)} (${mFon}); kredi/fon katılımda ${yz(K.km)} (önceki ${yz(K.km0)}), sektörde ${yz(S.km)}</div>
+        <div><b><span class="no">3</span>Aktif kalitesi</b>Takip oranı katılımda ${yz(K.t, 2)}, sektörde ${yz(S.t, 2)}: ${ikisi(yon(K.t, K.t0), yon(S.t, S.t0))}${ok(kart) ? `; katılımda kart takip oranı ${yz(kart, 2)}` : ""}</div>
+      </div>
+      <div class="hes">Hesaplama: haftalık değişim = bu hafta / önceki hafta − 1 · kredi/mevduat = kredi / mevduat (fon) · takip oranı = takipteki / (kredi + takipteki) · kur hariç: YP önceki haftanın kuruyla · mini çizgiler: son 26 hafta</div>
+      <div class="kay">Kaynak: BDDK Haftalık Bülten, ${gun(tarih(w0))} ve ${gunY(tarih(w1))} (milyon TL) · sektör = tüm bankalar, katılım bankaları dahil</div>`;
+  }
+
+  function kDegisim() {
+    const w1 = W[wi], w0 = W[wi - 1];
+    const S = [ // [ad, tür, tablo, satır, sütun | fonksiyon]
+      ["Krediler", "u", "krediler", "1"], ["Kur etkisi hariç", "i", "kh", "krediler"], ["İhtiyaç", "i", "krediler", "6"], ["Konut", "i", "krediler", "4"], ["Taşıt", "i", "krediler", "5"],
+      ["Bireysel kredi kartı", "i", "krediler", "7"], ["Ticari ve diğer", "i", "krediler", "10"], ["KOBİ (ticari içinde)", "i", "krediler", "19"],
+      ["Mevduat / toplanan fon", "u", "mevduat", "1"], ["Kur etkisi hariç", "i", "kh", "mevduat"], ["Gerçek kişi", "i", "mevduat", "2"], ["Ticari kuruluş", "i", "mevduat", "5"], ["Resmi ve diğer", "i", "mevduat", "8"],
+      ["TP", "i", "mevduat", "1", 0], ["YP", "i", "mevduat", "1", 1], ["Takipteki alacaklar", "u", "takipteki", "1"], ["Takip oranı", "o", "takip"], ["Kredi / mevduat (fon)", "o", "km"]];
+    const hucre = (g, s) => {
+      if (s[1] === "o") { const f = s[2] === "takip" ? takipO : kmO, a = f(w0, g), b = f(w1, g); return { b: yz(b, 2), f: pu(b - a), d: b - a, puan: true }; }
+      let a, b; if (s[2] === "kh") { a = hv(w0, g, s[3], "1"); b = kurHaric(w0, w1, g, s[3], "1"); } else { a = hv(w0, g, s[2], s[3], s[4] ?? 2); b = hv(w1, g, s[2], s[3], s[4] ?? 2); }
+      const kb = b;
+      return { b: nf(kb / 1e3, kb / 1e3 >= 1000 ? 0 : 1), f: sg((b - a) / 1e3, Math.abs(b - a) / 1e3 >= 100 ? 0 : 1), d: (b - a), r: deg(b, a) };
+    };
+    // turuncu: katılımın % değişimi sektörün altında (takipteki ve takip oranında tersi)
+    const ters = s => s[2] === "takipteki" || s[2] === "takip";
+    let notlar = [];
+    const govde = S.map(s => { const a = hucre("sektor", s), b = hucre("katilim", s);
+      const geri = s[1] === "o" ? (s[2] === "takip" ? b.d > a.d : false) : ok(a.r) && ok(b.r) && (ters(s) ? b.r > a.r : b.r < a.r);
+      return `<tr class="${s[1]}"><td>${esc(s[0])}</td><td class="bl">${a.b}</td><td class="${cls(a.d)}">${a.f}</td><td class="bl${geri ? " al" : ""}">${b.b}</td><td class="${cls(b.d)}${geri ? " al" : ""}">${b.f}</td></tr>`; }).join("");
+    const r = (g, t, rr, c = 2) => deg(hv(w1, g, t, rr, c), hv(w0, g, t, rr, c));
+    const kS = r("sektor", "krediler", "1"), kK = r("katilim", "krediler", "1"), mS = r("sektor", "mevduat", "1"), mK = r("katilim", "mevduat", "1");
+    const seg = SEG.slice(0, 5).map(([ad, kr]) => ({ ad, k: r("katilim", "krediler", kr), s: r("sektor", "krediler", kr) })).filter(x => ok(x.k));
+    const kotu = seg.slice().sort((a, b) => (a.k - a.s) - (b.k - b.s))[0], iyi = seg.slice().sort((a, b) => (b.k - b.s) - (a.k - a.s))[0];
+    const tlK = r("katilim", "mevduat", "1", 0), tlS = r("sektor", "mevduat", "1", 0);
+    notlar.push([mK >= mS ? "Fonda sektörün önünde" : "Fonda sektörün gerisinde", `Toplanan fon ${pc(mK)} (sektör mevduatı ${pc(mS)}), krediler ${pc(kK)} (sektör ${pc(kS)}).`]);
+    if (kotu) notlar.push([`${kotu.ad}: katılım ${kotu.k < kotu.s ? "geride" : "önde"}`, `${kotu.ad} ${pc(kotu.k)} (sektör ${pc(kotu.s)})${iyi && iyi !== kotu ? `; ${iyi.ad.toLocaleLowerCase("tr")} ${pc(iyi.k)} (sektör ${pc(iyi.s)})` : ""}.`]);
+    notlar.push(["TL fon", `TL fonlar katılımda ${pc(tlK)} (sektör ${pc(tlS)}); YP fonlar ${pc(r("katilim", "mevduat", "1", 1))} (sektör ${pc(r("sektor", "mevduat", "1", 1))}).`]);
+    $("#kDegisim").innerHTML = `<h3>Değişim tablosu</h3><h4>${esc(mK >= mS ? "Fon girişi katılımda daha güçlü" : "Fon artışı sektörde daha güçlü")}${kK < kS ? ", kredide katılım geride" : ", kredide katılım önde"}</h4>
+      <div class="sub">Haftalık değişim: ${gun(tarih(w1))} bakiyesi ve ${gun(tarih(w0))}'e göre fark, milyar TL · turuncu zemin: katılımın sektörün gerisinde kaldığı kalemler</div>
+      <div class="iki"><div class="tw"><table class="bt"><thead><tr><th>Kalem</th><th class="bl">Sektör, bakiye</th><th>Sektör, fark</th><th class="bl">Katılım, bakiye</th><th>Katılım, fark</th></tr></thead><tbody>${govde}</tbody></table></div>
+      <div class="notlar">${notlar.map((n, i) => `<div><b><span class="no" style="color:var(--accent)">${i + 1}</span> ${esc(n[0])}</b>${esc(n[1])}</div>`).join("")}</div></div>
+      <div class="hes">Hesaplama: bakiye = ${gun(tarih(w1))}, milyar TL · fark = ${gun(tarih(w1))} − ${gun(tarih(w0))} · kur hariç: YP önceki haftanın kuruyla (${kurKaynak()}) · oran satırlarında bakiye = oran düzeyi, fark = puan</div>
+      <div class="kay">Kaynak: BDDK Haftalık Bülten, ${gun(tarih(w0))} ve ${gunY(tarih(w1))} (milyon TL) · sektör = tüm bankalar, katılım bankaları dahil</div>`;
+  }
+
+  // TL / YP ayrımı: para = "usd" (dolar cinsinden, kur sabit = TL tutarı önceki kurla) | "tl" (TL cinsinden, kur sabit = döviz önceki kurla)
+  function tlypTablo(para) {
+    const i1 = wi, i0 = wi - 1, iy = ybI(wi), w1 = W[i1], w0 = W[i0], wy = W[iy], k1 = kur(w1), k0 = kur(w0), ky = kur(wy);
+    const B = para === "usd" ? 1e3 : 1e3;   // milyar
+    const satir = (g, t) => {
+      const v = (w, c) => hv(w, g, t, "1", c), tp = w => v(w, 0), yp = w => v(w, 1), top = w => v(w, 2);
+      const x = {};
+      if (para === "usd") {
+        const U = (val, w) => val / kur(w);
+        x.top = [U(top(w1), w1), deg(U(top(w1), w1), U(top(w0), w0)), deg(U(top(w1), w1), U(top(wy), wy))];
+        x.a = [U(tp(w1), w1), deg(U(tp(w1), w1), U(tp(w0), w0)), deg(U(tp(w1), w1), U(tp(wy), wy))];
+        x.b = [U(yp(w1), w1), deg(U(yp(w1), w1), U(yp(w0), w0)), deg(U(yp(w1), w1), U(yp(wy), wy))];
+        const s1 = tp(w1) / k0, sy = tp(w1) / ky;                // TL tutarı önceki kurla
+        x.c = [s1, deg(tp(w1), tp(w0)), deg(tp(w1), tp(wy))];
+        x.e = [s1 + x.b[0], deg(tp(w1) / k0 + yp(w1) / k1, U(top(w0), w0)), deg(tp(w1) / ky + yp(w1) / k1, U(top(wy), wy))];
+        x.d = [x.a[0] - s1, x.top[1] - x.e[1], x.top[2] - x.e[2]];      // tutar: TL'nin dolar karşılığındaki kayıp; %: toplam değişime etkisi (puan)
+        x.ad = ["TL (USD karşılığı)", "YP", "TL, kur sabit kalsaydı", "Kur artışından gelen kayıp", "Toplam, kur sabit kalsaydı"];
+      } else {
+        x.top = [top(w1), deg(top(w1), top(w0)), deg(top(w1), top(wy))];
+        x.a = [tp(w1), deg(tp(w1), tp(w0)), deg(tp(w1), tp(wy))];
+        x.b = [yp(w1), deg(yp(w1), yp(w0)), deg(yp(w1), yp(wy))];
+        const s1 = yp(w1) * k0 / k1;                             // döviz tutarı önceki kurla
+        x.c = [s1, deg(s1, yp(w0)), deg(yp(w1) * ky / k1, yp(wy))];
+        x.e = [tp(w1) + s1, deg(tp(w1) + s1, top(w0)), deg(tp(w1) + yp(w1) * ky / k1, top(wy))];
+        x.d = [yp(w1) - s1, x.top[1] - x.e[1], x.top[2] - x.e[2]];
+        x.ad = ["TL", "YP (TL karşılığı)", "YP, kur sabit kalsaydı", "Kur artışından gelen", "Toplam, kur sabit kalsaydı"];
+      }
+      return x;
+    };
+    const fmtB = (v, g) => nf(v / B, para === "usd" ? 1 : (v / B >= 1000 ? 0 : 1));
+    const sat = (ad, sx, kx, tur, puanMi) => `<tr class="${tur}"><td>${esc(ad)}</td>${[sx, kx].map(x => `<td class="bl">${puanMi ? sg(x[0] / B, 2) : fmtB(x[0])}</td><td class="${cls(x[1])}">${puanMi ? pu(x[1]) : pc(x[1])}</td><td class="${cls(x[2])}">${puanMi ? pu(x[2], 1) : pc(x[2], 1)}</td>`).join("")}</tr>`;
+    let govde = "";
+    [["krediler", "Krediler"], ["mevduat", "Mevduat / toplanan fon"]].forEach(([t, ad]) => {
+      const s = satir("sektor", t), k = satir("katilim", t);
+      govde += sat(ad, s.top, k.top, "u") + sat(s.ad[0], s.a, k.a, "i") + sat(s.ad[1], s.b, k.b, "i") + sat(s.ad[2], s.c, k.c, "i") + sat(s.ad[3], s.d, k.d, "i b", true) + sat(s.ad[4], s.e, k.e, "i");
+    });
+    const birim = para === "usd" ? "mlr USD" : "mlr TL";
+    return { govde, birim, w1, w0, wy, k0, k1, ky };
+  }
+  function kTlyp(para) {
+    const T = tlypTablo(para), el = para === "usd" ? $("#kUsd") : $("#kTlyp");
+    const ms = deg(hv(T.w1, "sektor", "mevduat", "1") / T.k1, hv(T.w0, "sektor", "mevduat", "1") / T.k0), mk = deg(hv(T.w1, "katilim", "mevduat", "1") / T.k1, hv(T.w0, "katilim", "mevduat", "1") / T.k0);
+    const fs = (hv(T.w1, "sektor", "mevduat", "1") / T.k1 - hv(T.w0, "sektor", "mevduat", "1") / T.k0) / 1e3, fk = (hv(T.w1, "katilim", "mevduat", "1") / T.k1 - hv(T.w0, "katilim", "mevduat", "1") / T.k0) / 1e3;
+    const tlK = deg(hv(T.w1, "katilim", "mevduat", "1", 0), hv(T.w0, "katilim", "mevduat", "1", 0)), tlS = deg(hv(T.w1, "sektor", "mevduat", "1", 0), hv(T.w0, "sektor", "mevduat", "1", 0));
+    const ypUK = deg(hv(T.w1, "katilim", "mevduat", "1", 1) / T.k1, hv(T.w0, "katilim", "mevduat", "1", 1) / T.k0);
+    const bas = para === "usd" ? `Dolar bazında: fonlar sektörde ${sg(fs, 1)}, katılımda ${sg(fk, 1)} milyar USD ${fs >= 0 && fk >= 0 ? "arttı" : "değişti"}`
+      : `TL / YP ayrımı: ${tlK > ypUK ? "fon girişi TL'de" : "fon girişi YP'de"}; YP dolar olarak ${ypUK >= 0 ? "arttı" : "azaldı"}`;
+    el.innerHTML = `<h3>${para === "usd" ? "Dolar bazında" : "TL / YP ayrımı"}</h3><h4>${esc(bas)}</h4>
+      <div class="sub">TL ve YP ayrımı, ${para === "usd" ? "dolar" : "TL"} cinsinden · haftalık: ${gun(tarih(T.w0))} → ${gun(tarih(T.w1))} · yılbaşından: ${gunY(tarih(T.wy))} bazlı · kur sabit kalsaydı = ${para === "usd" ? "TL tutarı önceki kurla" : "döviz tutarı önceki kurla"}</div>
+      <div class="tw"><table class="bt"><thead><tr><th rowspan="2">Gösterge</th><th class="g bl" colspan="3" style="--gc:var(--sek)">Bankacılık sektörü</th><th class="g bl" colspan="3" style="--gc:var(--kat)">Katılım bankacılığı</th></tr>
+      <tr>${[0, 1].map(() => `<th class="bl">${gun(tarih(T.w1))}, ${T.birim}</th><th>Haftalık</th><th>Yılbaşından</th>`).join("")}</tr></thead><tbody>${T.govde}</tbody></table></div>
+      <div class="hes">Hesaplama: kur sabit kalsaydı = ${para === "usd" ? "TL tutarı önceki kurla dolara çevrilmiş" : "döviz tutarı önceki kurla TL'ye çevrilmiş"} · kur artışından gelen: % sütununda puan · kur ${nf(T.k0, 2)} → ${nf(T.k1, 2)} (hafta), ${nf(T.ky, 2)} → ${nf(T.k1, 2)} (yılbaşından) · ${kurKaynak()}</div>
+      <div class="kay">Kaynak: BDDK Haftalık Bülten (${gunY(tarih(T.wy))}, ${gun(tarih(T.w0))} ve ${gunY(tarih(T.w1))}) · sektör = tüm bankalar, katılım dahil · TL fon katılımda ${pc(tlK)}, sektörde ${pc(tlS)}</div>`;
+  }
+
+  function kTakip() {
+    const w1 = W[wi], w0 = W[wi - 1], L = W.slice(0, wi + 1);
+    const t1 = { s: takipO(w1, "sektor"), k: takipO(w1, "katilim") }, t0 = { s: takipO(w0, "sektor"), k: takipO(w0, "katilim") };
+    const kart = takipO(w1, "katilim", "7", "7"), yonu = (a, b) => a > b + .005 ? "yükseldi" : a < b - .005 ? "geriledi" : "yatay";
+    const bas = `Aktif kalitesi: takip oranı ${yonu(t1.k, t0.k) === yonu(t1.s, t0.s) ? "iki tarafta " + yonu(t1.k, t0.k) : "katılımda " + yonu(t1.k, t0.k) + ", sektörde " + yonu(t1.s, t0.s)}; katılımda kart ${yz(kart, 2)}`;
+    $("#kTakip").innerHTML = `<h3>Aktif kalitesi</h3><h4>${esc(bas)}</h4><div class="sub">Sol: takip oranı = takipteki / (kredi + takipteki), haftalık (${gunY(tarih(L[0]))} – ${gunY(tarih(w1))}) · sağ: ${gun(tarih(w1))} itibarıyla segment takip oranları</div>
+      <div class="iki"><div><div class="ghead">Takip oranı, %</div><div class="chart" id="gTakip"></div>${lej([["Sektör", SEK], ["Katılım bankaları", KAT]])}</div>
+      <div><div class="ghead">Segment takip oranı, %</div><div class="chart" id="gSeg"></div>${lej([["Sektör", SEK], ["Katılım bankaları", KAT]])}</div></div>
+      <div class="kay">Kaynak: BDDK Haftalık Bülten, ${gunY(tarih(L[0]))} – ${gunY(tarih(w1))} · sektör = tüm bankalar, katılım bankaları dahil</div>`;
+    cizgi($("#gTakip"), { ad: "Takip oranı", seri: [{ ad: "Sektör", renk: SEK, d: L.map((w, i) => [i, takipO(w, "sektor")]) }, { ad: "Katılım", renk: KAT, d: L.map((w, i) => [i, takipO(w, "katilim")]) }],
+      xEt: (i, uzun) => uzun ? gunY(tarih(L[i])) : gun(tarih(L[i])).replace(/(\d+) (\S{3})\S*/, "$1 $2") + (tarih(L[i]).slice(5, 7) === "01" ? " " + tarih(L[i]).slice(2, 4) : ""), y: (v, e) => e ? nf(v, 1) : "%" + nf(v, 2), h: 240 });
+    cubuk($("#gSeg"), { ad: "Segment takip oranları", sat: [["Toplam", "1", "1"], ...SEG].map(([ad, kr, tr]) => ({ ad, v: [takipO(w1, "sektor", kr, tr), takipO(w1, "katilim", kr, tr)] })), y: v => "%" + nf(v, 2) });
+  }
+
+  // ---- aylık
+  const VG = [0, 15, 40, 135, 270, 365];       // dilim günleri: vadesiz, ≤1 ay, 1-3 ay, 3-6 ay, 6-12 ay, 1 yıl+
+  const vade = (m, g, rows, vadeli = true) => { const n = tno("Mevduat Vade İtibarıyla"); if (n == null) return null; const t = [0, 0, 0, 0, 0, 0];
+    for (const r of rows) { const x = A.values[m]?.[g]?.[n]?.[r]; if (!x) return null; for (let i = 0; i < 6; i++) t[i] += x[i] || 0; }
+    const pay = t.reduce((a, v, i) => a + v * VG[i], 0), payda = vadeli ? t.slice(1).reduce((a, b) => a + b, 0) : t.reduce((a, b) => a + b, 0); return payda ? pay / payda : null; };
+  function kVade() {
+    if (!A) { $("#kVade").innerHTML = '<h3>Ortalama mevduat vadesi</h3><div class="note">Aylık bülten verisi yok</div>'; return; }
+    const L = AYLAR.slice(-13), m = L[L.length - 1], yb = AYLAR.find(x => x === (+m.slice(0, 4) - 1) + "-12");
+    const vS = vade(m, "sektor", ["24"]), vK = vade(m, "katilim", ["24"]), tS = vade(m, "sektor", ["24"], false), tK = vade(m, "katilim", ["24"], false);
+    $("#kVade").innerHTML = `<h3>Fonlama · vade</h3><h4>Ortalama mevduat vadesi: sektörde ${nf(tS, 0)}, katılımda ${nf(tK, 0)} gün</h4>
+      <div class="sub">Vadeli mevduat / katılma hesabının ağırlıklı ortalama vadesi, gün · ${ayAd(m)} · BDDK aylık bülten vade dağılımından hesaplanmıştır</div>
+      <div class="iki"><div><div class="ghead">Son 13 ay · ortalama vade, gün</div><div class="chart" id="gVade"></div>
+      ${lej([["Katılım, vadeli", KAT], ["Sektör, vadeli", SEK], ["Sektör, tümü", SEK, 1], ["Katılım, tümü", KAT, 1]])}</div>
+      <div><div class="ghead">${ayAd(m)} · kırılım, gün</div><div class="chart" id="gVadeK"></div>${lej([["Sektör", SEK], ["Katılım bankaları", KAT]])}</div></div>
+      <div class="notlar" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px">
+        <div><b>${vK < vS ? "▼ Katılımda vade daha kısa" : "▲ Katılımda vade daha uzun"}</b>Vadeli fonların ortalama vadesi katılımda ${nf(vK, 0)}, sektörde ${nf(vS, 0)} gün; vadesiz dahil ${nf(tK, 0)} ve ${nf(tS, 0)} gün.</div>
+        ${yb ? `<div><b>${vade(yb, "katilim", ["24"]) > vK ? "▼ Yılbaşından beri kısaldı" : "▲ Yılbaşından beri uzadı"}</b>Katılımda vadeli fonların vadesi ${ayAd(yb)}'te ${nf(vade(yb, "katilim", ["24"]), 0)} gündü; ${AY[+m.slice(5, 7) - 1]}'de ${nf(vK, 0)} gün (sektör ${nf(vade(yb, "sektor", ["24"]), 0)} → ${nf(vS, 0)}).</div>` : ""}
+        <div><b>● TL ve YP</b>TL vadeli fonlarda vade katılımda ${nf(vade(m, "katilim", ["1", "14"]), 0)}, sektörde ${nf(vade(m, "sektor", ["1", "14"]), 0)} gün; YP'de ${nf(vade(m, "katilim", ["5", "9", "17", "20"]), 0)} ve ${nf(vade(m, "sektor", ["5", "9", "17", "20"]), 0)} gün.</div></div>
+      <div class="hes">Hesaplama: ortalama vade = Σ(dilim tutarı × dilim günü) / toplam · dilim günleri: ≤1 ay 15; 1-3 ay 40; 3-6 ay 135; 6-12 ay 270; 1 yıl+ 365; vadesiz 0 · tümü = vadesiz dahil · YP = döviz + altın</div>
+      <div class="kay">Kaynak: BDDK Aylık Bülten, "Mevduat Vade İtibarıyla" tablosu, ${ayAd(L[0])} – ${ayAd(m)} · sektör = tüm bankalar, katılım dahil</div>`;
+    cizgi($("#gVade"), { ad: "Ortalama vade", seri: [
+      { ad: "Katılım, vadeli", renk: KAT, d: L.map((x, i) => [i, vade(x, "katilim", ["24"])]) }, { ad: "Sektör, vadeli", renk: SEK, d: L.map((x, i) => [i, vade(x, "sektor", ["24"])]) },
+      { ad: "Sektör, tümü", renk: SEK, kesik: 1, d: L.map((x, i) => [i, vade(x, "sektor", ["24"], false)]) }, { ad: "Katılım, tümü", renk: KAT, kesik: 1, d: L.map((x, i) => [i, vade(x, "katilim", ["24"], false)]) }],
+      xEt: (i, u) => u ? ayAd(L[i]) : ayK(L[i]), y: v => nf(v, 0), h: 230, ref: yb ? L.indexOf(yb) : null });
+    cubuk($("#gVadeK"), { ad: "Vade kırılımı", sat: [["YP vadeli (döviz + altın)", ["5", "9", "17", "20"]], ["TL vadeli", ["1", "14"]], ["Tüm fonlar (vadesiz dahil)", ["24"], 1], ["Vadeli toplam", ["24"]]]
+      .map(([ad, r, t]) => ({ ad, v: [vade(m, "sektor", r, !t), vade(m, "katilim", r, !t)] })), y: v => nf(v, 0) + " gün" });
+  }
+  // sermaye: orana esas tutarlardan (rasyo tablosu yuvarlanmış yayımlanıyor)
+  const syr = (m, g, cek) => { const n = tno("Sermaye Yeterliliği"); const x = A?.values[m]?.[g]?.[n]; if (!x) return null; const o = x[cek ? "6" : "5"]?.[0], r = x["7"]?.[0]; return ok(o) && ok(r) && r ? o / r * 100 : null; };
+  const AKIM = new Set([7, 8, 9, 10, 11, 12, 13, 15]);      // yıl başından birikimli akım oranları: yıllıklandırılır (× 12 / ay)
+  const ras = (m, g, r) => { const v = av(m, g, "Rasyolar", String(r)); return ok(v) && AKIM.has(+r) ? v * 12 / +m.slice(5, 7) : v; };
+  function kSermaye() {
+    if (!A) { $("#kSermaye").innerHTML = ""; return; }
+    const L = AYLAR, m = L[L.length - 1];
+    const RS = [["Kredi / mevduat", 26], ["Vadesiz / toplam mevduat", 29], ["1 milyon TL+ mevduat payı", 4], ["3 aya kadar faize duyarlı aktif / pasif", 3], ["Takipteki karşılık oranı", 2]];
+    const sS = syr(m, "sektor"), sK = syr(m, "katilim"), cS = syr(m, "sektor", 1), cK = syr(m, "katilim", 1), y0 = L.find(x => x === (+m.slice(0, 4) - 1) + "-12");
+    const bas = `Sermaye yeterliliği: sektörde ${yz(sS, 1)}, katılımda ${yz(sK, 1)}; çekirdek ${yz(cS, 1)} / ${yz(cK, 1)}`;
+    $("#kSermaye").innerHTML = `<h3>Sermaye ve likidite</h3><h4>${esc(bas)}</h4><div class="sub">Sermaye yeterliliği ve çekirdek sermaye oranı · likidite ve faiz riski göstergeleri · aylık bülten, ${ayAd(L[0])} – ${ayAd(m)}</div>
+      <div class="iki"><div><div class="ghead">Sermaye yeterliliği, %</div><div class="chart" id="gSyr"></div>${lej([["SYR sektör", SEK], ["SYR katılım", KAT], ["Çekirdek sektör", SEK, 1], ["Çekirdek katılım", KAT, 1]])}</div>
+      <div><div class="ghead">${ayAd(m)} · likidite ve faiz riski, %</div><div class="chart" id="gRas"></div>${lej([["Sektör", SEK], ["Katılım bankaları", KAT]])}</div></div>
+      <div class="hes">Hesaplama: SYR = yasal özkaynak / risk ağırlıklı kalemler · çekirdek = çekirdek sermaye / risk ağırlıklı kalemler${y0 ? ` · kesikli dikey çizgi: yılbaşı (${ayAd(y0)})` : ""}</div>
+      <div class="kay">Kaynak: BDDK Aylık Bülten, Sermaye Yeterliliği ve Rasyolar tabloları · sektör = tüm bankalar, katılım bankaları dahil</div>`;
+    cizgi($("#gSyr"), { ad: "Sermaye yeterliliği", seri: [
+      { ad: "SYR sektör", renk: SEK, d: L.map((x, i) => [i, syr(x, "sektor")]) }, { ad: "SYR katılım", renk: KAT, d: L.map((x, i) => [i, syr(x, "katilim")]) },
+      { ad: "Çekirdek sektör", renk: SEK, kesik: 1, d: L.map((x, i) => [i, syr(x, "sektor", 1)]) }, { ad: "Çekirdek katılım", renk: KAT, kesik: 1, d: L.map((x, i) => [i, syr(x, "katilim", 1)]) }],
+      xEt: (i, u) => u ? ayAd(L[i]) : ayK(L[i]), y: (v, e) => e ? nf(v, 0) : "%" + nf(v, 1), h: 240, ref: y0 ? L.indexOf(y0) : null });
+    cubuk($("#gRas"), { ad: "Likidite ve faiz riski", sat: RS.map(([ad, r]) => ({ ad, v: [ras(m, "sektor", r), ras(m, "katilim", r)] })), y: v => "%" + nf(v, 1) });
+  }
+  function kKar() {
+    if (!A) { $("#kKar").innerHTML = ""; return; }
+    const L = AYLAR, m = L[L.length - 1];
+    const RS = [["Özkaynak getirisi (net kâr / ort. özkaynak)", 9], ["Aktif getirisi (net kâr / ort. aktif)", 8], ["Net faiz / kâr payı marjı (ort. aktif)", 12], ["Getiri: faiz / kâr payı geliri ÷ getirili aktif", 10], ["Fon maliyeti: gider ÷ maliyetli pasif", 11]];
+    $("#kKar").innerHTML = `<h3>Kârlılık</h3><h4>Özkaynak getirisi katılımda ${yz(ras(m, "katilim", 9), 1)}, sektörde ${yz(ras(m, "sektor", 9), 1)}</h4>
+      <div class="sub">Yıl başından birikimli BDDK oranları, yıllıklandırılmış · ${ayAd(m)}</div>
+      <div class="iki"><div><div class="ghead">Özkaynak getirisi, %</div><div class="chart" id="gRoe"></div>${lej([["Sektör", SEK], ["Katılım bankaları", KAT]])}</div>
+      <div><div class="ghead">${ayAd(m)} · kârlılık oranları, %</div><div class="chart" id="gKar"></div>${lej([["Sektör", SEK], ["Katılım bankaları", KAT]])}</div></div>
+      <div class="kay">Kaynak: BDDK Aylık Bülten, Rasyolar tablosu, ${ayAd(L[0])} – ${ayAd(m)} · sektör = tüm bankalar, katılım bankaları dahil</div>`;
+    cizgi($("#gRoe"), { ad: "Özkaynak getirisi", seri: [{ ad: "Sektör", renk: SEK, d: L.map((x, i) => [i, ras(x, "sektor", 9)]) }, { ad: "Katılım", renk: KAT, d: L.map((x, i) => [i, ras(x, "katilim", 9)]) }],
+      xEt: (i, u) => u ? ayAd(L[i]) : ayK(L[i]), y: (v, e) => e ? nf(v, 0) : "%" + nf(v, 1), h: 230 });
+    cubuk($("#gKar"), { ad: "Kârlılık oranları", sat: RS.map(([ad, r]) => ({ ad, v: [ras(m, "sektor", r), ras(m, "katilim", r)] })), y: v => "%" + nf(v, 1) });
+  }
+  function kPay() {
+    const w1 = W[wi], w0 = W[wi - 1], L = W.slice(0, wi + 1);
+    const pay = (w, t, r = "1", c = 2) => { const k = hv(w, "katilim", t, r, c), s = hv(w, "sektor", t, r, c); return ok(k) && ok(s) && s ? k / s * 100 : null; };
+    const K = [["Krediler", "krediler"], ["Mevduat / fon", "mevduat"], ["Takipteki", "takipteki"]];
+    const d = pay(w1, "mevduat") - pay(w0, "mevduat");
+    $("#kPay").innerHTML = `<h3>Pazar payı</h3><h4>Pazar payı: katılımın fon payı ${yz(pay(w1, "mevduat"), 2)} (${pu(d)}), kredi payı ${yz(pay(w1, "krediler"), 2)}</h4>
+      <div class="sub">Katılım bankaları / sektör toplamı, %, haftalık</div>
+      <div class="iki"><div><div class="chart" id="gPay"></div>${lej([["Krediler", SEK], ["Mevduat / fon", KAT], ["Takipteki", "var(--warn)"]])}</div>
+      <div class="tw"><table class="bt"><thead><tr><th>Pay, %</th><th class="bl">${gun(tarih(w1))}</th><th>Haftalık</th><th>Yılbaşından</th></tr></thead><tbody>
+      ${[...K, ["TL fon", "mevduat", "1", 0], ["YP fon", "mevduat", "1", 1], ["TL kredi", "krediler", "1", 0]].map(([ad, t, r, c]) => { const a = pay(w1, t, r, c);
+        return `<tr><td>${ad}</td><td class="bl">${yz(a, 2)}</td><td class="${cls(a - pay(w0, t, r, c))}">${pu(a - pay(w0, t, r, c))}</td><td class="${cls(a - pay(W[ybI(wi)], t, r, c))}">${pu(a - pay(W[ybI(wi)], t, r, c))}</td></tr>`; }).join("")}</tbody></table></div></div>
+      <div class="kay">Kaynak: BDDK Haftalık Bülten · sektör = tüm bankalar, katılım bankaları dahil</div>`;
+    cizgi($("#gPay"), { ad: "Pazar payı", seri: K.map(([ad, t], j) => ({ ad, renk: [SEK, KAT, "var(--warn)"][j], d: L.map((w, i) => [i, pay(w, t)]) })),
+      xEt: (i, u) => u ? gunY(tarih(L[i])) : gun(tarih(L[i])).replace(/(\d+) (\S{3})\S*/, "$1 $2"), y: (v, e) => e ? nf(v, 1) : "%" + nf(v, 2), h: 220 });
+  }
+  function kYb() {
+    const i1 = wi, iy = ybI(wi), il = yilI(wi), w1 = W[i1], wy = W[iy], wl = W[il];
+    const S = [["Krediler", "krediler", "1"], ["TL krediler", "krediler", "1", 0], ["YP krediler (TL)", "krediler", "1", 1], ["İhtiyaç", "krediler", "6"], ["Konut", "krediler", "4"], ["Taşıt", "krediler", "5"], ["Bireysel kart", "krediler", "7"], ["Ticari ve diğer", "krediler", "10"],
+      ["Mevduat / fon", "mevduat", "1"], ["TL fon", "mevduat", "1", 0], ["YP fon (TL)", "mevduat", "1", 1], ["Takipteki alacaklar", "takipteki", "1"]];
+    const r = (g, t, rr, c, w0) => deg(hv(w1, g, t, rr, c ?? 2), hv(w0, g, t, rr, c ?? 2));
+    const govde = S.map(([ad, t, rr, c]) => { const a = [r("sektor", t, rr, c, wy), r("katilim", t, rr, c, wy), r("sektor", t, rr, c, wl), r("katilim", t, rr, c, wl)];
+      const ters = t === "takipteki", al1 = ters ? a[1] > a[0] : a[1] < a[0], al2 = ters ? a[3] > a[2] : a[3] < a[2];
+      return `<tr><td>${ad}</td><td class="bl">${pc(a[0], 1)}</td><td class="${al1 ? "al" : ""}">${pc(a[1], 1)}</td><td class="bl">${pc(a[2], 1)}</td><td class="${al2 ? "al" : ""}">${pc(a[3], 1)}</td></tr>`; }).join("")
+      + [["Takip oranı", takipO], ["Kredi / mevduat", kmO]].map(([ad, f]) => { const d = [f(w1, "sektor") - f(wy, "sektor"), f(w1, "katilim") - f(wy, "katilim"), f(w1, "sektor") - f(wl, "sektor"), f(w1, "katilim") - f(wl, "katilim")];
+        return `<tr><td>${ad}</td><td class="bl">${pu(d[0])}</td><td>${pu(d[1])}</td><td class="bl">${pu(d[2])}</td><td>${pu(d[3])}</td></tr>`; }).join("");
+    const kK = r("katilim", "krediler", "1", 2, wy), kS = r("sektor", "krediler", "1", 2, wy);
+    $("#kYb").innerHTML = `<h3>Yılbaşı ve son 1 yıl</h3><h4>Krediler yılbaşından bu yana katılımda ${pc(kK, 1)}, sektörde ${pc(kS, 1)}</h4>
+      <div class="sub">Haftalık bülten · yılbaşı = ${gunY(tarih(wy))} · son 1 yıl = ${gunY(tarih(wl))} → ${gunY(tarih(w1))} · turuncu: katılım aleyhine</div>
+      <div class="tw"><table class="bt"><thead><tr><th rowspan="2">Kalem</th><th class="g bl" colspan="2">Yılbaşından</th><th class="g bl" colspan="2">Son 1 yıl</th></tr><tr><th class="bl">Sektör</th><th>Katılım</th><th class="bl">Sektör</th><th>Katılım</th></tr></thead><tbody>${govde}</tbody></table></div>
+      <div class="kay">Kaynak: BDDK Haftalık Bülten (milyon TL) · sektör = tüm bankalar, katılım bankaları dahil</div>`;
+  }
+  // ekler: ayrıntılı tablolar (TP, YP, toplam; fark ve fark %)
+  const EK = [["sektor", "krediler", "Sektör kredileri"], ["sektor", "mevduat", "Sektör mevduatı"], ["sektor", "takipteki", "Sektör takipteki alacakları"],
+    ["katilim", "krediler", "Katılım bankaları kredileri"], ["katilim", "mevduat", "Katılım bankaları toplanan fonları"], ["katilim", "takipteki", "Katılım bankaları takipteki alacakları"]];
+  function kEkler() {
+    const w1 = W[wi], w0 = W[wi - 1];
+    const kap = $("#ekler"); if (!kap.children.length) kap.innerHTML = EK.map(([g, t], i) => `<article class="card" data-card="ek-${g}-${t}" id="ek${i}"></article>`).join("");
+    EK.forEach(([g, t, ad], i) => { const T = H.tables.find(x => x.key === t);
+      const govde = T.rows.map(r => { let a = H.values[w0]?.[g]?.[t]?.[r.id], b = H.values[w1]?.[g]?.[t]?.[r.id]; if (!a || !b) return ""; a = a.map(Math.round); b = b.map(Math.round);
+        const bilgi = /\(Bilgi/.test(r.name);
+        return `<tr class="${r.lvl ? "i" : "u"}${bilgi ? " b" : ""}"><td>${esc(r.name)}</td>${[0, 1, 2].map(c => `<td class="bl">${nf(a[c], 0)}</td><td>${nf(b[c], 0)}</td><td class="${cls(b[c] - a[c])}">${sg(b[c] - a[c], 0)}</td><td class="${cls(b[c] - a[c])}">${a[c] ? pc(deg(b[c], a[c])) : "–"}</td>`).join("")}</tr>`; }).join("");
+      $("#ek" + i).innerHTML = `<h3>Ek ${i + 1}</h3><h4>${esc(ad)}</h4><div class="sub">Milyon TL · fark = ${gun(tarih(w1))} − ${gun(tarih(w0))} · fark % = fark / ${gun(tarih(w0))}</div>
+        <div class="tw"><table class="bt"><thead><tr><th rowspan="2">Kalem</th>${["TP", "YP", "Toplam"].map(x => `<th class="g bl" colspan="4">${x}</th>`).join("")}</tr>
+        <tr>${[0, 1, 2].map(() => `<th class="bl">${gun(tarih(w0))}</th><th>${gun(tarih(w1))}</th><th>Fark</th><th>Fark %</th>`).join("")}</tr></thead><tbody>${govde}</tbody></table></div>
+        <div class="kay">Kaynak: BDDK Haftalık Bülten, ${gun(tarih(w0))} ve ${gunY(tarih(w1))} · italik satırlar bilgi amaçlıdır, toplama dahil değildir</div>`; });
+  }
+
+  function ciz() {
+    KURB = [W[wi], W[wi - 1], W[ybI(wi)]].every(w => ok(BK[w]));
+    $("#altBas").textContent = `Bankacılık ve katılım bankacılığı · ${gun(tarih(W[wi - 1]))} → ${gunY(tarih(W[wi]))} · BDDK haftalık bülten${A ? ` ve aylık bülten (${ayAd(AYLAR[AYLAR.length - 1])})` : ""}`;
+    [kOzet, kDegisim, () => kTlyp("usd"), () => kTlyp("tl"), kTakip, kVade, kSermaye, kKar, kPay, kYb, kEkler].forEach(f => { try { f(); } catch (e) { console.error(e); } });
+  }
+  $("#gate").classList.add("hidden"); $("#icerik").classList.remove("hidden");
+  ciz();
+  let rz, lastW = innerWidth; addEventListener("resize", () => { if (Math.abs(innerWidth - lastW) < 40) return; lastW = innerWidth; clearTimeout(rz); rz = setTimeout(ciz, 150); });
+
+  // ---------------------------------------------------------------- Finansal Raporlama sunumu: kartlardan slaytlar
+  const SLAYT = ["ozet", "degisim", "usd", "tlyp", "takip", "vade", "sermaye", "karlilik", "pay", "yb", ...EK.map(([g, t]) => `ek-${g}-${t}`)];
+  async function olustur(git) {
+    const A_ = window.alcoSunum; if (!A_ || !A_.sunumAc) { alert("Sunum modülü yüklenemedi"); return; }
+    let d = A_.sunumAc("apko-fr");
+    if (d.slaytlar.length && !confirm(`"${d.ad}" sunumunda ${d.slaytlar.length} slayt var. Silinip bu sayfadaki kartlarla yeniden oluşturulsun mu?\n(İptal: mevcut sunum açılır)`)) { if (git) location.href = "./"; return; }
+    d = A_.oku(); d.slaytlar = []; A_.yaz(d);
+    for (const id of SLAYT) { const el = document.querySelector(`[data-card="${id}"]`); if (!el || !el.textContent.trim()) continue;
+      // slayt başlığı kartın bölüm adı (ör. "Değişim tablosu"); haftalık değişen başlık cümlesi kartın içinde kalır
+      const o = A_.ogeYap(el), h3 = (el.querySelector("h3")?.textContent || "").trim(), h4 = (el.querySelector("h4")?.textContent || "").trim();
+      o.ad = id.startsWith("ek-") ? h4 : (h3 || o.ad); A_.ekle(o, false); }
+    d = A_.oku();
+    if (git) location.href = "./"; else alert(`"${d.ad}" sunumu ${d.slaytlar.length} slaytla oluşturuldu`);
+  }
+  $("#olustur").addEventListener("click", () => olustur(true));
+  if (location.hash === "#olustur") { history.replaceState(null, "", location.pathname + location.search); setTimeout(() => olustur(true), 300); }
+})();
+</script>
+</body>
+</html>
