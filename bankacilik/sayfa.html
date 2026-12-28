@@ -86,8 +86,8 @@ header.top{background:transparent}
 .pill{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--ink-2)}
 .pill b{font-family:var(--mono);color:var(--ink);font-weight:500}
 .iconbtn{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:6px 10px;cursor:pointer;font-size:12px}
-nav.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-@media (max-width:700px){nav.tabs{gap:8px}}
+nav.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+@media (max-width:700px){nav.tabs{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}}
 nav.tabs button{font-family:Archivo,var(--sans);font-weight:700;font-size:15px;letter-spacing:.02em;text-transform:uppercase;text-align:center;padding:13px 10px;border:1px solid var(--line);border-bottom:3px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted);cursor:pointer}
 nav.tabs button small{display:block;font-weight:500;font-size:11px;color:var(--muted)}
 nav.tabs button[aria-selected="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-wash)}
@@ -384,6 +384,7 @@ section[data-pane="katilim"]{margin:0 -16px}
       <button role="tab" data-tab="bddk" aria-selected="true">BDDK</button>
       <button role="tab" data-tab="tcmb" aria-selected="false">TCMB</button>
       <button role="tab" data-tab="katilim" aria-selected="false">Katılım Bülteni</button>
+      <button role="tab" data-tab="apko" aria-selected="false">APKO Özet</button>
     </nav>
   </div>
 </header>
@@ -422,6 +423,11 @@ section[data-pane="katilim"]{margin:0 -16px}
     <div class="stack hidden" id="ppPane"></div>
     <div class="hidden" id="rezPane"><iframe class="gomu" data-src="../tcmb/" title="TCMB Rezervler"></iframe></div>
     <div class="hidden" id="zkPane"><iframe class="gomu" data-src="../zk/" title="Zorunlu Karşılık"></iframe></div>
+  </section>
+
+  <!-- ===================== APKO ÖZET (Finansal Raporlama) ===================== -->
+  <section data-pane="apko" class="hidden">
+    <iframe class="gomu" data-src="../apko/" title="APKO Özet"></iframe>
   </section>
 
   <!-- ===================== KATILIM BÜLTENİ ===================== -->
@@ -1755,7 +1761,7 @@ function gomuAc(f) {
   });
   f.src = f.dataset.src + "?v=" + Math.floor(Date.now() / 6e4);
 }
-function renderPane() { if (S.tab === "katilim") { gomuAc($('section[data-pane="katilim"] iframe')); return; } if (D) ({ bddk: renderBddk, tcmb: renderTcmb })[S.tab](); }
+function renderPane() { if (S.tab === "katilim" || S.tab === "apko") { gomuAc($(`section[data-pane="${S.tab}"] iframe`)); return; } if (D) ({ bddk: renderBddk, tcmb: renderTcmb })[S.tab](); }
 // PDF: görünen gömülü sayfa varsa onun kendi PDF düzeni kullanılır
 const anaPdf = window.alcoPdf;
 window.alcoPdf = () => {
