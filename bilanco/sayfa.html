@@ -80,6 +80,20 @@ main.wrap{padding-block:14px 48px}
 .rank .tr i.ust{opacity:1}.rank .tr i.alt{opacity:.55}
 .rank .tr em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--accent);margin-left:-1px}
 .rank .tr .z{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--axis)}
+.rank .tr i,.rank .tr em{cursor:default}
+.rank .tr em::before{content:"";position:absolute;top:0;bottom:0;left:-5px;right:-5px}
+.rank .tr i:hover{filter:brightness(1.12)}
+.rank .tr em:hover{width:3px;margin-left:-1.5px}
+#bTip{position:fixed;z-index:50;pointer-events:none;opacity:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12.5px;line-height:1.45;box-shadow:0 6px 18px rgba(0,0,0,.14);max-width:320px;transition:opacity .08s}
+#bTip b{font-weight:700}#bTip .m{font-family:var(--mono)}#bTip .s{color:var(--muted);font-size:11.5px}
+.secw{position:relative;display:inline-block}
+.secp{position:absolute;z-index:40;top:calc(100% + 6px);left:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.16);padding:10px 12px;width:min(560px,90vw)}
+.secp .ust{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:12.5px;color:var(--muted)}
+.secp .ust button{border:0;background:none;color:var(--accent);cursor:pointer;font-size:12.5px;padding:2px 4px}
+.secp .lst{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:2px 10px;max-height:340px;overflow:auto}
+.secp label{display:flex;align-items:center;gap:7px;font-size:13px;padding:4px 2px;cursor:pointer;border-radius:6px}
+.secp label:hover{background:var(--surface-2)}
+.secp label b{font-family:var(--mono);font-size:11.5px;min-width:30px;color:var(--ink-2)}
 .rank .rv{font-family:var(--mono);text-align:right;font-size:13px}
 .rank .rd{font-family:var(--mono);text-align:right;font-size:11.5px}
 .rank .hd{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-bottom:4px;border-bottom:1px solid var(--line)}
@@ -161,7 +175,7 @@ main.wrap{padding-block:14px 48px}
 <main class="wrap">
   <div id="gate">Veriler yükleniyor…</div>
   <div id="app" class="hidden">
-    <div class="filt"><div class="chips" id="grp" role="group" aria-label="Banka grubu"></div><div id="ekKontrol"></div></div>
+    <div class="filt"><div class="chips" id="grp" role="group" aria-label="Banka grubu"></div><div id="ekKontrol"></div></div><div id="bTip" role="tooltip"></div>
     <div class="banner hidden" id="banner"></div>
 
     <section id="pAnaliz">
@@ -213,7 +227,7 @@ main.wrap{padding-block:14px 48px}
 </main>
 <script>
 (() => {
-const $ = s => document.querySelector(s);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const ok = v => typeof v === "number" && isFinite(v);
 const nf = (v, d = 1) => !ok(v) ? "—" : (v < 0 ? "−" : "") + Math.abs(v).toLocaleString("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -223,8 +237,10 @@ const tl = v => !ok(v) ? "—" : Math.abs(v) >= 1e6 ? nf(v / 1e6, 2) + " Tr ₺"
 const yoy = (a, b) => !(ok(a) && ok(b)) || b === 0 ? null : a < 0 && b < 0 ? (a / b - 1) * 100 : b > 0 ? (a / b - 1) * 100 : (a - b) / Math.abs(b) * 100;   // iki negatif (gider): büyüklükteki değişim
 const AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 const dAd = d => `${d.slice(0, 4)} ${d.slice(5)}. çeyrek`, dKisa = d => `${d.slice(0, 4)} Ç${d.slice(5)}`;
-const GRUP = [["ALL", "Tümü"], ["TOP10", "İlk 10"], ["TOP10_OZEL", "İlk 10 Özel"], ["PEER", "Peer"], ["MEV", "Mevduat"], ["KAT", "Katılım"], ["KAMU", "Kamu"], ["OZEL", "Özel"]];
-const S = { s: "analiz", d: null, g: "ALL", r: "km", cur: 2, gm: "kum", sk: {}, sd: {} };
+const GRUP = [["ALL", "Tümü"], ["TOP10", "İlk 10"], ["TOP10_OZEL", "İlk 10 Özel"], ["PEER", "Peer"], ["MEV", "Mevduat"], ["KAT", "Katılım"], ["KAMU", "Kamu"], ["OZEL", "Özel"], ["SEC", "Seçili bankalar"]];
+const S = { s: "analiz", d: null, g: "ALL", r: "km", cur: 2, gm: "kum", sk: {}, sd: {}, sec: new Set() };
+try { S.sec = new Set(JSON.parse(localStorage.getItem("bilanco-secim") || "[]")); } catch (e) {}
+const secKaydet = () => { try { localStorage.setItem("bilanco-secim", JSON.stringify([...S.sec])); } catch (e) {} };
 try { const h = location.hash.slice(1); if (["gelir", "pasif", "aktif", "fon", "krd", "vade"].includes(h)) S.s = h; } catch (e) {}
 let D, BK = {};
 
@@ -237,7 +253,7 @@ function bankalar(d) {           // seçili dönem + gruptaki bankalar
   const V = D.v[d] || {}, var_ = D.bankalar.filter(b => V[b.k]);
   const buyuk = [...var_].sort((a, b) => (B(V[b.k], "aktif") || 0) - (B(V[a.k], "aktif") || 0));
   const top10 = new Set(buyuk.slice(0, 10).map(b => b.k)), top10o = new Set(buyuk.filter(b => !b.kamu).slice(0, 10).map(b => b.k));
-  const f = { ALL: () => true, TOP10: b => top10.has(b.k), TOP10_OZEL: b => top10o.has(b.k), PEER: b => b.peer, MEV: b => b.tur === "mevduat", KAT: b => b.tur === "katilim", KAMU: b => b.kamu, OZEL: b => !b.kamu }[S.g];
+  const f = { ALL: () => true, TOP10: b => top10.has(b.k), TOP10_OZEL: b => top10o.has(b.k), PEER: b => b.peer, MEV: b => b.tur === "mevduat", KAT: b => b.tur === "katilim", KAMU: b => b.kamu, OZEL: b => !b.kamu, SEC: b => S.sec.has(b.k) }[S.g];
   return var_.filter(f).map(b => ({ ...b, x: V[b.k] }));
 }
 
@@ -286,9 +302,11 @@ function renderAnaliz() {
     k("Banka sayısı", String(rows.length), `${gAd} grubunda verisi olan`),
   ].join("");
   const lo = Math.min(0, ...rows.map(x => x.r)), hi = Math.max(...rows.map(x => x.r), grp || 0) * 1.04 || 1, X = v => (v - lo) / (hi - lo) * 100;
+  const emTip = `<b>${esc(gAd)} · ağırlıklı ortalama</b><br>${esc(R[1])}: <span class="m">${pct(grp, 1)}</span><br><span class="s">Toplam ${esc((R[2].split(" / ")[0] || "pay").toLowerCase())} ${tl(P)} / toplam ${esc((R[2].split(" / ")[1] || "payda").toLowerCase())} ${tl(Q)}</span><br><span class="s">Basit ortalama ${pct(ort_, 1)} · ${rows.length} banka</span>`;
   $("#aRank").innerHTML = `<div class="hd">Banka</div><div class="hd"></div><div class="hd r">Oran</div><div class="hd r">Değişim</div>` + rows.map(x => {
     const d = ok(x.o) ? x.r - x.o : null, a = Math.min(X(0), X(x.r)), w = Math.abs(X(x.r) - X(0));
-    return `<div class="bn"><b>${esc(x.b.k)}</b><span>${esc(x.b.ad)}</span></div><div class="tr" title="${esc(x.b.ad)}: pay ${tl(x.p)} / payda ${tl(x.q)}"><i class="${x.b.tur === "katilim" ? "kat" : ""}" style="left:${a}%;width:${w}%"></i>${lo < 0 ? `<span class="z" style="left:${X(0)}%"></span>` : ""}${ok(grp) ? `<em style="left:${X(grp)}%"></em>` : ""}</div>
+    const pd = R[2].split(" / "), tp = `<b>${esc(x.b.ad)}</b><br>${esc(R[1])}: <span class="m">${pct(x.r, 1)}</span>${ok(d) ? ` <span class="s">(${dKisa(od)}: ${pct(x.o, 1)})</span>` : ""}<br><span class="s">${esc(pd[0] || "Pay")}:</span> <span class="m">${tl(x.p)}</span><br><span class="s">${esc(pd[1] || "Payda")}:</span> <span class="m">${tl(x.q)}</span>${ok(grp) ? `<br><span class="s">${esc(gAd)} ağırlıklı ortalamadan ${x.r - grp >= 0 ? "+" : "−"}${nf(Math.abs(x.r - grp), 1)} puan</span>` : ""}`;
+    return `<div class="bn"><b>${esc(x.b.k)}</b><span>${esc(x.b.ad)}</span></div><div class="tr"><i class="${x.b.tur === "katilim" ? "kat" : ""}" style="left:${a}%;width:${w}%" data-tip="${esc(tp)}"></i>${lo < 0 ? `<span class="z" style="left:${X(0)}%"></span>` : ""}${ok(grp) ? `<em style="left:${X(grp)}%" data-tip="${esc(emTip)}"></em>` : ""}</div>
       <div class="rv">${pct(x.r, 1)}</div><div class="rd ${d > 0.05 ? "pos" : d < -0.05 ? "neg" : ""}">${ok(d) ? (d > 0 ? "+" : d < 0 ? "−" : "") + nf(Math.abs(d), 1) + " pp" : "—"}</div>`;
   }).join("") + `<div class="bn ozel"><b>Σ</b><span>${esc(gAd)} (ağırlıklı)</span></div><div></div><div class="rv ozel">${pct(grp, 1)}</div><div></div>`;
 }
@@ -312,7 +330,8 @@ function renderGelir() {
   const mx = Math.max(...rows.map(x => Math.abs(x.v)), 1), neg = rows.some(x => x.v < 0), z = neg ? 30 : 0, X = v => z + v / mx * (100 - z);
   $("#gRank").innerHTML = `<div class="hd">Banka</div><div class="hd"></div><div class="hd r">Net kâr</div><div class="hd r">Yıllık</div>` + rows.map(x => {
     const y = yoy(x.v, x.o), a = Math.min(X(0), X(x.v)), w = Math.abs(X(x.v) - X(0));
-    return `<div class="bn"><b>${esc(x.b.k)}</b><span>${esc(x.b.ad)}</span></div><div class="tr"><i class="${x.b.tur === "katilim" ? "kat" : ""}" style="left:${a}%;width:${w}%"></i>${neg ? `<span class="z" style="left:${z}%"></span>` : ""}</div>
+    const tp = `<b>${esc(x.b.ad)}</b><br>Net kâr (${esc(donemAd)}): <span class="m">${tl(x.v)}</span><br><span class="s">Geçen yıl aynı dönem:</span> <span class="m">${tl(x.o)}</span>${ok(y) ? ` <span class="s">(${spct(y)})</span>` : ""}<br><span class="s">${esc(gAd)} içindeki payı: ${T ? pct(x.v / T * 100, 1) : "—"}</span>`;
+    return `<div class="bn"><b>${esc(x.b.k)}</b><span>${esc(x.b.ad)}</span></div><div class="tr"><i class="${x.b.tur === "katilim" ? "kat" : ""}" style="left:${a}%;width:${w}%" data-tip="${esc(tp)}"></i>${neg ? `<span class="z" style="left:${z}%"></span>` : ""}</div>
       <div class="rv">${tl(x.v)}</div><div class="rd ${y > 0 ? "pos" : y < 0 ? "neg" : ""}">${spct(y)}</div>`;
   }).join("");
   // gelir tablosu
@@ -519,10 +538,21 @@ function renderVade() {
   $("#vTbl").insertAdjacentHTML("beforeend", eksikNot(Lt, x => x.vd));
 }
 
+function secPanel() {
+  const L = [...D.bankalar].sort((a, b) => a.ad.localeCompare(b.ad, "tr"));
+  return `<div class="secp" role="dialog" aria-label="Banka seçimi"><div class="ust"><span>${S.sec.size ? S.sec.size + " banka seçili" : "Karşılaştırmak istediğiniz bankaları seçin"}</span><span><button type="button" data-sec="kat">Katılım</button><button type="button" data-sec="hepsi">Hepsi</button><button type="button" data-sec="temizle">Temizle</button><button type="button" data-sec="kapat">Kapat ✕</button></span></div>
+    <div class="lst">${L.map(b => `<label><input type="checkbox" data-k="${esc(b.k)}"${S.sec.has(b.k) ? " checked" : ""}><b>${esc(b.k)}</b>${esc(b.ad)}</label>`).join("")}</div></div>`;
+}
+
 function render() {
   document.querySelectorAll("#sTabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === S.s));
   [["analiz", "#pAnaliz"], ["pasif", "#pPasif"], ["aktif", "#pAktif"], ["fon", "#pFon"], ["krd", "#pKrd"], ["vade", "#pVade"], ["gelir", "#pGelir"]].forEach(([k, el]) => $(el).classList.toggle("hidden", S.s !== k));
-  $("#grp").innerHTML = GRUP.map(([k, l]) => `<button class="chip" data-g="${k}" aria-pressed="${k === S.g}">${l}</button>`).join("");
+  if (document.querySelector("#grp .secp")) {       // seçim paneli açıkken listeyi yeniden kurma (kaydırma yeri korunur)
+    $$("#grp button[data-g]").forEach(b => b.setAttribute("aria-pressed", b.dataset.g === S.g));
+    $("#secBtn").setAttribute("aria-pressed", S.g === "SEC"); $("#secBtn").textContent = `Banka seç${S.sec.size ? ` (${S.sec.size})` : ""} ▾`;
+    $(".secp .ust span").textContent = S.sec.size ? S.sec.size + " banka seçili" : "Karşılaştırmak istediğiniz bankaları seçin";
+  } else $("#grp").innerHTML = GRUP.filter(([k]) => k !== "SEC").map(([k, l]) => `<button class="chip" data-g="${k}" aria-pressed="${k === S.g}">${l}</button>`).join("")
+    + `<span class="secw"><button class="chip" id="secBtn" aria-pressed="${S.g === "SEC"}" aria-expanded="false">Banka seç${S.sec.size ? ` (${S.sec.size})` : ""} ▾</button></span>`;
   const dd = D.donemler.find(x => x.d === S.d), V = D.v[S.d] || {}, top = D.bankalar.length;
   const tarihler = Object.values(V).map(x => x.t).sort();
   $("#dInfo").innerHTML = `BDDK solo · ${dd.n}/${top} banka<br>son açıklama ${tarihler.length ? esc(tarihler[tarihler.length - 1].slice(8, 10) + "." + tarihler[tarihler.length - 1].slice(5, 7) + "." + tarihler[tarihler.length - 1].slice(0, 4)) : "—"}`;
@@ -539,9 +569,35 @@ function render() {
     Her banka açıkladığı anda ilgili döneme eklenir; tüm bankaların açıklaması beklenmez. Yıllıklandırılmış rasyolar dönem kârının 12 aya ölçeklenmesiyle, ortalamalar yıl sonu ve dönem sonu bakiyelerinden hesaplanır.`;
 }
 
+document.addEventListener("change", e => {
+  const c = e.target.closest(".secp input[data-k]"); if (!c) return;
+  c.checked ? S.sec.add(c.dataset.k) : S.sec.delete(c.dataset.k); secKaydet();
+  S.g = S.sec.size ? "SEC" : "ALL"; render();
+});
+// çubuk ve ortalama çizgisi üzerine gelince değer
+document.addEventListener("pointerover", e => {
+  const t = e.target.closest("[data-tip]"), tip = $("#bTip"); if (!tip) return;
+  if (!t) { tip.style.opacity = 0; return; }
+  tip.innerHTML = t.dataset.tip; tip.style.opacity = 1;
+});
+document.addEventListener("pointermove", e => {
+  const tip = $("#bTip"); if (!tip || tip.style.opacity !== "1") return;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(innerWidth - w - 8, e.clientX + 14) + "px"; tip.style.top = (e.clientY + 16 + h > innerHeight ? e.clientY - h - 10 : e.clientY + 16) + "px";
+});
 document.addEventListener("click", e => {
   const s = e.target.closest("#sTabs button"); if (s) { S.s = s.dataset.s; try { history.replaceState(null, "", "#" + S.s); } catch (x) {} render(); return; }
-  const g = e.target.closest("#grp button"); if (g) { S.g = g.dataset.g; render(); return; }
+  if (e.target.closest("#secBtn")) { const p = $(".secp");
+    if (p) { p.remove(); $("#secBtn").setAttribute("aria-expanded", "false"); return; }
+    if (S.sec.size) { S.g = "SEC"; render(); }
+    $(".secw").insertAdjacentHTML("beforeend", secPanel()); $("#secBtn").setAttribute("aria-expanded", "true"); return; }
+  const sb = e.target.closest(".secp button[data-sec]");
+  if (sb) { const k = sb.dataset.sec; if (k === "kapat") { $(".secp")?.remove(); $("#secBtn")?.setAttribute("aria-expanded", "false"); return; }
+    S.sec = k === "temizle" ? new Set() : k === "hepsi" ? new Set(D.bankalar.map(b => b.k)) : new Set(D.bankalar.filter(b => b.tur === "katilim").map(b => b.k));
+    secKaydet(); S.g = S.sec.size ? "SEC" : "ALL"; $$(".secp input[data-k]").forEach(c => c.checked = S.sec.has(c.dataset.k)); render(); return; }
+  if (e.target.closest(".secp")) return;
+  if (document.querySelector("#grp .secp") && !e.target.closest(".secw")) { $(".secp").remove(); $("#secBtn")?.setAttribute("aria-expanded", "false"); }
+  const g = e.target.closest("#grp button[data-g]"); if (g) { S.g = g.dataset.g; render(); return; }
   const r = e.target.closest("#rSel button"); if (r) { S.r = r.dataset.r; renderAnaliz(); return; }
   const c = e.target.closest("#curSeg button"); if (c) { S.cur = +c.dataset.c; renderAnaliz(); return; }
   const m = e.target.closest("#gmSeg button"); if (m) { S.gm = m.dataset.m; renderGelir(); return; }
