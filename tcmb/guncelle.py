@@ -49,6 +49,7 @@ GUNLUK = ["TP.AB.A02", "TP.AB.A11", "TP.AB.A13", "TP.AB.A14", "TP.DK.USD.A.YTL",
 HAFTALIK_GR = {"rezerv": "TP.BL0021", "bnk_teminat": "TP.BL128", "bnk_mevduat": "TP.BL137", "bnk_zk": "TP.BL0891",
                "hazine": "TP.BL0823", "yurtdisi": "TP.BL142"}
 HAFTALIK_USD = {"altin": "TP.AB.C1", "doviz": "TP.AB.C2", "toplam": "TP.AB.TOPLAM"}
+HAFTALIK_YD = "TP.BL097"     # haftalık vaziyet P4 Yurt Dışı Bankalar YP (bin TL): net rezervi bu kalem hariç hesaplayanlar için not
 AYLIK = {"k14": "TP.DOVVARNC.K14", "k15": "TP.DOVVARNC.K15", "k19": "TP.DOVVARNC.K19", "k23": "TP.DOVVARNC.K23"}
 
 
@@ -238,7 +239,8 @@ def hesapla(G, H, A, lbma):
             out[k].append(v)
         on = {"t": t, "net": net, "p": p, "al": al, "sa": sa}
 
-    haftalik = {"dates": hft, **{k: [r1(H[t].get(c)) for t in hft] for k, c in HAFTALIK_USD.items()},
+    yd = [None if H[t].get(HAFTALIK_YD) is None or not asof(kur_t, kur, t) else H[t][HAFTALIK_YD] / 1e3 / asof(kur_t, kur, t) for t in hft]
+    haftalik = {"dates": hft, **{k: [r1(H[t].get(c)) for t in hft] for k, c in HAFTALIK_USD.items()}, "yd_bnk": [r1(v) for v in yd],
                 "q_res": [r1(q_res[t], 3) for t in hft], "q_yuk": [r1(q_yuk[t], 3) for t in hft],
                 "q_bnk": [r1(q_bnk[t], 3) for t in hft], "fiyat": [r1(p_cuma.get(t), 2) for t in hft]}
     aylar = sorted(m for m in A if A[m].get(AYLIK["k14"]) is not None)
@@ -267,7 +269,7 @@ def main():
         log("== günlük seriler")
         G = evds(anahtar, GUNLUK, BAS, bugun)
         log("== haftalık seriler")
-        H = evds(anahtar, list(HAFTALIK_GR.values()) + list(HAFTALIK_USD.values()), BAS - dt.timedelta(days=60), bugun, 366 * 3)
+        H = evds(anahtar, list(HAFTALIK_GR.values()) + list(HAFTALIK_USD.values()) + [HAFTALIK_YD], BAS - dt.timedelta(days=60), bugun, 366 * 3)
         log("== aylık seriler")
         A = evds(anahtar, list(AYLIK.values()), BAS - dt.timedelta(days=400), bugun, 366 * 5)
         try:

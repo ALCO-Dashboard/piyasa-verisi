@@ -54,6 +54,7 @@ button.kpi[aria-pressed="true"]{background:var(--accent-wash);border-color:var(-
 .kpi2 .kr{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:4px}
 .kpi2 .kl{font-size:12.5px;font-weight:600;color:var(--ink-2)}.kpi2 .kv{font-family:var(--mono);font-size:22px;color:var(--ink)}
 .kpi .d{font-size:11.5px;color:var(--muted);margin-top:2px}
+.kpi .d.not{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);line-height:1.4}.kpi .d.not b{color:var(--ink-2)}
 .up{color:var(--up)}.down{color:var(--down)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;min-width:0}
 .cardhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
@@ -383,16 +384,19 @@ function renderWf() {
   const g = D.rezerv, i = sonIdx(), j = i - 1, t = g.dates[i], [a] = aralik(), c = a - 1;
   const sw = x => ok(g.shn[x]) && ok(g.net[x]) ? g.shn[x] - g.net[x] : null;
   const k14 = g.k14_ay[i], swap = sw(i), swapP = sw(j);
-  const card = (ad, v, onc, alt, c, inv, k) => { const d = ok(v) && ok(onc) ? v - onc : null;
+  const card = (ad, v, onc, alt, c, inv, k, ek) => { const d = ok(v) && ok(onc) ? v - onc : null;
     return `<div class="kpi" role="button" tabindex="0" data-lv="${k}" aria-pressed="${!!S.lv[k]}" title="Rezerv seviyeleri grafiğinde göster" style="--kc:var(${c});--lc:${lvRenk(k)}"><div class="t">${ad}<i class="ln"></i></div><div class="v sm">${mr(v)} <span style="font-size:13px;color:var(--muted)">mr $</span></div>
-      <div class="s">Günlük <b class="${cl(inv ? -d : d)}">${sg(d)}</b> mn $</div><div class="d">${alt}</div></div>`; };
+      <div class="s">Günlük <b class="${cl(inv ? -d : d)}">${sg(d)}</b> mn $</div><div class="d">${alt}</div>${ek ? `<div class="d not">${ek}</div>` : ""}</div>`; };
+  // not: yurt dışı bankaların TCMB'deki döviz mevduatını yükümlülük saymayanlar (ör. QNB) için net rezerv
+  const H = D.haftalik || {}, hk = (H.dates || []).filter((x, n) => x <= t && ok(H.yd_bnk?.[n])).pop(), yd = hk ? H.yd_bnk[H.dates.indexOf(hk)] : null;
+  const ydNot = ok(yd) && ok(g.net[i]) ? `<span title="Yurt dışı bankaların TCMB'deki döviz mevduatını (haftalık vaziyet P4, ${gunAd(hk)}: ${mr(yd)} mr $) yükümlülük saymayan tanım (ör. QNB). Haftalık vaziyet cuma günleri güncellenir.">Not · yurt dışı banka mevduatı (${mr(yd)}) hariç: <b>${mr(g.net[i] + yd)} mr $</b> · swap hariç ${ok(g.shn[i]) ? mr(g.shn[i] + yd) : "—"} (QNB tanımı)</span>` : "";
   const op = x => `<div class="op" aria-hidden="true">${x}</div>`;
   $("#wfHead").textContent = `Net rezerv hesabı · ${gunAd(t)}${S.t ? " (seçili tarih)" : ""}`;
   $("#wf").innerHTML = card("Brüt (A02)", g.a02[i], g.a02[j], "Dış varlıklar", "--c3", 0, "a02") + op("−") +
     card("Dış yük. (A11)", g.a11[i], g.a11[j], "Dış yükümlülükler", "--c2", 1, "a11") + op("−") +
     card("Kamu dvz (A13)", g.a13[i], g.a13[j], "Kamu ve diğer döviz mevduatı", "--c2", 1, "a13") + op("−") +
     card("Banka dvz (A14)", g.a14[i], g.a14[j], "Bankalar döviz mevduatı", "--c2", 1, "a14") + op("=") +
-    card("Net rezerv", g.net[i], g.net[j], "A02 − A11 − A13 − A14", "--c1", 0, "net") + op("+") +
+    card("Net rezerv", g.net[i], g.net[j], "A02 − A11 − A13 − A14", "--c1", 0, "net", ydNot) + op("+") +
     card("Swap", swap, swapP, k14 ? `${ayAd(k14)} sonu K14 + K23 + günlük TCMB swap stoku değişimi` : "K14 yok", "--c4", 0, "swap") + op("=") +
     card("Swap hariç net", g.shn[i], g.shn[j], "Net rezerv + swap", "--c6", 0, "shn");
   // karşılaştırma şeridi: seçili gün − karşılaştırma tabanı (ayrıştırma dönemiyle aynı)
