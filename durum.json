@@ -1,0 +1,182 @@
+{
+ "katilim": {
+  "son_veri": "2026-12-17",
+  "guncelleme": "2027-01-01T21:12:49.806Z"
+ },
+ "bddk_haftalik": {
+  "son_veri": "2026-12-25",
+  "guncelleme": "2027-01-01T21:12:51Z"
+ },
+ "bddk_aylik": {
+  "son_veri": "2026-11",
+  "guncelleme": "2027-01-01T21:12:51Z"
+ },
+ "evds": {
+  "son_veri": "2026-12-31",
+  "guncelleme": "2027-01-01T21:12:51Z"
+ },
+ "politika": {
+  "son_veri": "2026-12-31",
+  "guncelleme": "2027-01-01T21:12:51Z"
+ },
+ "ppk_sonraki": "2027-01-21",
+ "tefas": {
+  "son_veri": "2026-12-31",
+  "guncelleme": "2027-01-01T21:12:41Z"
+ },
+ "tufe": {
+  "son_veri": "2026-11",
+  "guncelleme": "2027-01-01T20:56:01Z"
+ },
+ "piyasa": {
+  "son_veri": "2026-12-31",
+  "guncelleme": "2027-01-01T20:56:01Z"
+ },
+ "takvim_son": "2027-01-01T23:58+03:00",
+ "rezerv": {
+  "son_veri": "2026-12-30",
+  "guncelleme": "2027-01-01T20:56:21Z"
+ },
+ "hazine": {
+  "son_veri": "2026-12-25",
+  "guncelleme": "2027-01-01T20:57:25Z"
+ },
+ "ekonomi": {
+  "son_veri": "2026-11",
+  "guncelleme": "2027-01-01T20:58:16Z"
+ },
+ "zk": {
+  "son_veri": "2026-12-31",
+  "guncelleme": "2027-01-01T20:56:54Z"
+ },
+ "ozet": {
+  "son_veri": "2027-01-02",
+  "guncelleme": "2027-01-01T21:03:06Z"
+ },
+ "bilanco": {
+  "son_veri": "2026-11-13",
+  "guncelleme": "2027-01-01T21:02:51Z"
+ },
+ "bist": {
+  "son_veri": "2026-12-31",
+  "guncelleme": "2027-01-01T13:15:27Z"
+ },
+ "bolum": {
+  "eko_buyume": {
+   "imza": "2026-Q3",
+   "degisti": "2026-12-18T14:08:31Z"
+  },
+  "eko_istihdam": {
+   "imza": "2026-11",
+   "degisti": "2026-12-30T12:01:41Z"
+  },
+  "eko_uretim": {
+   "imza": "2026-12",
+   "degisti": "2026-12-21T11:57:38Z"
+  },
+  "eko_guven": {
+   "imza": "2026-12",
+   "degisti": "2026-12-21T11:57:38Z"
+  },
+  "eko_butce": {
+   "imza": "2026-11",
+   "degisti": "2026-12-22T11:44:33Z"
+  },
+  "eko_dis": {
+   "imza": "2026-11",
+   "degisti": "2026-12-31T14:16:27Z"
+  },
+  "tcmb_faiz": {
+   "imza": "2026-12-25|2027-01-01",
+   "degisti": "2027-01-01T15:12:22Z"
+  },
+  "tcmb_aylik": {
+   "imza": "2026-11",
+   "degisti": "2026-12-31T12:28:17Z"
+  },
+  "tcmb_haftalik": {
+   "imza": "2026-12-25",
+   "degisti": "2026-12-31T12:28:17Z"
+  },
+  "ps_bbg": {
+   "imza": "2026-12-18",
+   "degisti": "2026-12-20T21:23:56Z"
+  },
+  "ps_swap": {
+   "imza": "2026-12-25",
+   "degisti": "2026-12-31T12:28:17Z"
+  },
+  "ps_borc": {
+   "imza": "2026-12-25|2026-12-21",
+   "degisti": "2026-12-31T12:28:17Z"
+  },
+  "fir": {
+   "imza": "43",
+   "degisti": "2026-12-18T14:08:31Z"
+  },
+  "er": {
+   "imza": "2026-IV",
+   "degisti": "2026-12-18T14:08:31Z"
+  },
+  "d:katilim": {
+   "imza": "2026-12-17",
+   "degisti": "2026-12-25T08:20:59Z"
+  },
+  "d:bddk_haftalik": {
+   "imza": "2026-12-25",
+   "degisti": "2026-12-31T12:28:17Z"
+  },
+  "d:bddk_aylik": {
+   "imza": "2026-11",
+   "degisti": "2026-12-29T11:43:21Z"
+  },
+  "d:evds": {
+   "imza": "2026-12-31",
+   "degisti": "2026-12-31T12:28:17Z"
+  },
+  "d:politika": {
+   "imza": "2026-12-31",
+   "degisti": "2026-12-31T15:20:25Z"
+  },
+  "d:tefas": {
+   "imza": "2026-12-31",
+   "degisti": "2026-12-31T20:10:09Z"
+  },
+  "d:tufe": {
+   "imza": "2026-11",
+   "degisti": "2026-12-18T14:08:31Z"
+  },
+  "d:piyasa": {
+   "imza": "2026-12-31",
+   "degisti": "2026-12-31T14:16:27Z"
+  },
+  "d:rezerv": {
+   "imza": "2026-12-30",
+   "degisti": "2026-12-31T12:28:17Z"
+  },
+  "d:hazine": {
+   "imza": "2026-12-25",
+   "degisti": "2026-12-28T17:20:24Z"
+  },
+  "d:ekonomi": {
+   "imza": "2026-11",
+   "degisti": "2026-12-30T12:01:41Z"
+  },
+  "d:zk": {
+   "imza": "2026-12-31",
+   "degisti": "2026-12-31T12:28:17Z"
+  },
+  "d:ozet": {
+   "imza": "2027-01-01",
+   "degisti": "2026-12-31T21:11:45Z"
+  },
+  "d:bilanco": {
+   "imza": "2026-11-13",
+   "degisti": "2026-12-18T14:08:31Z"
+  },
+  "d:bist": {
+   "imza": "2026-12-31",
+   "degisti": "2027-01-01T12:58:13Z"
+  }
+ }
+}
